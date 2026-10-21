@@ -27,3 +27,15 @@ La subida de archivos no actualiza por sí sola el catálogo de las versiones in
 - Nombre traducido en los 55 idiomas de la app.
 - Archivos, manifiesto y comprobante de subida locales: `out/normal-patterns/flores-geranio/` (excluidos de Git).
 - Verificación: el PDF descargado de WordPress conserva el SHA-256 del original; la portada y el gráfico publicados en Cloudinary conservan los mismos píxeles que los archivos preparados.
+
+## Segundo patrón: Trío de rosas
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-trio-of-roses
+- Referencia DMC: `PAT2172`; clave `flores-trio-de-rosas`, categoría `Flores`.
+- Carpeta de Cloudinary: `Flores/Trío de rosas`, con tres imágenes.
+- Orden: `patron-0_xdec49` (foto original de portada), `patron-1_shhgzt` (gráfico), `patron-2_jrop7j` (caja de colores e hilos propia).
+- Gráfico y leyenda de la página 3 del PDF: 2037 × 2037 y 2313 × 794 píxeles, respectivamente. El gráfico se mantiene entero por su tamaño moderado.
+- WordPress: medio `3083`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-flores-trio-de-rosas.pdf`.
+- Nombre traducido en los 55 idiomas; cuatro pasos en la app: portada, gráfico, leyenda y descarga del PDF.
+- Archivos y manifiesto locales: `out/normal-patterns/flores-trio-de-rosas/`, excluidos de Git.
+- Verificación: el PDF publicado conserva el SHA-256 del original; las tres imágenes de Cloudinary conservan los píxeles de los archivos preparados. Se comprobó visualmente que la carpeta contiene los tres archivos y que el catálogo muestra cuatro pasos.

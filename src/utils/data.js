@@ -252,6 +252,13 @@ export function content(language) {
                     fetch: "Geranio",
                     isNew: true,
                 },
+                {
+                    name: language.t("_dataFloresTrioDeRosas"),
+                    image: getPatternCover("flores-trio-de-rosas"),
+                    steps: getPatternStepCount("flores-trio-de-rosas"),
+                    fetch: "Trio de rosas",
+                    isNew: true,
+                },
             ]
         },
         {

@@ -17,6 +17,7 @@ import PdfDownload from "../src/layout/item/PdfDownload";
 import { getPatternImages } from "../src/utils/pattern-resources";
 
 const PDF_UPLOAD_FOLDERS = {
+    'flores-trio-de-rosas': '2026/10',
     'flores-geranio': '2026/10',
     'bebe-chico': '2026/08',
     'bebe-chica': '2026/08',

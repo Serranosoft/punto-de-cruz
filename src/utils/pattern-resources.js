@@ -1,6 +1,11 @@
 const CLOUDINARY_IMAGE_BASE_URL = 'https://res.cloudinary.com/dvuvk6yrw/image/upload';
 
 const PATTERN_PUBLIC_IDS = {
+    'flores-trio-de-rosas': [
+        'patron-0_xdec49',
+        'patron-1_shhgzt',
+        'patron-2_jrop7j',
+    ],
     'flores-geranio': [
         'patron-0_jxmes8',
         'patron-1_ff2w3e',
