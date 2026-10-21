@@ -1,0 +1,29 @@
+# Alta de patrones normales
+
+Procedimiento indicado por la usuaria y probado con **Flores / Geranio** el 21 de octubre de 2026.
+
+1. Elegir un patrón gratuito de punto de cruz en DMC que no esté ya en `src/utils/data.js`.
+2. Descargar su PDF desde la sesión de DMC. Conservar el contenido original y renombrarlo como `patron-{categoria}-{patron}.pdf` (minúsculas, sin tildes y con guiones).
+3. Descargar la fotografía de portada de la ficha de DMC. Revisarla visualmente para no confundirla con las fotografías de los materiales. Guardarla como `patron-0`.
+4. Revisar todas las páginas del PDF. Renderizar a alta resolución y recortar únicamente los gráficos del patrón, sin los encabezados, instrucciones ni pies de página. Mantener completos los símbolos y las anotaciones del gráfico. Si un gráfico es muy grande, dividirlo por la mitad horizontalmente y ordenar primero la parte superior y después la inferior.
+5. Recortar también la caja de colores e hilos propia de cada patrón: incluir símbolos, referencias DMC, número de hebras e indicaciones de puntadas. Si un PDF incluye varios patrones con leyendas diferentes, guardar la leyenda correspondiente a cada uno. Crear en Cloudinary (`dvuvk6yrw`) la carpeta de categoría y la subcarpeta del patrón (por ejemplo, `Flores/Geranio`) y subir allí la portada y los recortes; no dejarlos en la raíz. Numerarlos desde `patron-0`, con la leyenda después de su gráfico. Registrar los `public_id` realmente devueltos, incluidos sus sufijos automáticos, en el orden de lectura. Comprobar que todos los archivos aparecen en la carpeta correcta y que sus enlaces siguen funcionando después de cualquier movimiento.
+6. Subir el PDF original renombrado a Medios de WordPress. Comprobar previamente que no existe para evitar duplicados. Registrar la URL real y su carpeta de año/mes.
+7. Añadir la lista de imágenes en `src/utils/pattern-resources.js`; la primera imagen se usa como portada. Añadir la entrada en la categoría correspondiente de `src/utils/data.js` con `getPatternCover`, `getPatternStepCount`, `fetch` e `isNew: true`. Crear categorías cuando sean necesarias.
+8. Registrar la carpeta del PDF en `PDF_UPLOAD_FOLDERS` de `app/item.js`. Añadir el nombre en todos los diccionarios de `src/utils/locales/`.
+9. Verificar los archivos publicados, el orden de las imágenes y las traducciones. `data.js` ya añade un paso adicional para descargar el PDF: no sumarlo otra vez al número de imágenes.
+
+La subida de archivos no actualiza por sí sola el catálogo de las versiones instaladas: el catálogo está incluido en la app y requiere distribuir una actualización para que aparezcan las entradas nuevas.
+
+## Primera prueba: Geranio
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-geranium-pattern
+- Referencia DMC: `PAT2170`.
+- Clave: `flores-geranio`; categoría existente `Flores`.
+- Carpeta de Cloudinary: `Flores/Geranio` (los tres archivos están dentro; sus `public_id` y enlaces se conservaron al moverlos).
+- Cloudinary, en orden: `patron-0_jxmes8` (portada), `patron-1_ff2w3e` (gráfico), `patron-2_cg7kyt` (caja de colores e hilos).
+- Gráfico: página 3 del PDF; una imagen de 1859 × 1878 píxeles, sin división.
+- Caja de colores e hilos: página 3 del PDF; una imagen independiente de 2313 × 860 píxeles.
+- WordPress: medio `3082`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-flores-geranio.pdf`.
+- Nombre traducido en los 55 idiomas de la app.
+- Archivos, manifiesto y comprobante de subida locales: `out/normal-patterns/flores-geranio/` (excluidos de Git).
+- Verificación: el PDF descargado de WordPress conserva el SHA-256 del original; la portada y el gráfico publicados en Cloudinary conservan los mismos píxeles que los archivos preparados.

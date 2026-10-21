@@ -1,6 +1,11 @@
 const CLOUDINARY_IMAGE_BASE_URL = 'https://res.cloudinary.com/dvuvk6yrw/image/upload';
 
 const PATTERN_PUBLIC_IDS = {
+    'flores-geranio': [
+        'patron-0_jxmes8',
+        'patron-1_ff2w3e',
+        'patron-2_cg7kyt',
+    ],
     'bebe-chico': [
         'patron_carnt3',
         'patron-3_c7fewl',

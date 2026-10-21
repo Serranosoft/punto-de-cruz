@@ -13,6 +13,7 @@ const additions = 'th bn fil ta te ms ja ko ur zh-TW uk ro nl-NL he-IL zh-CN zh-
 const placeholders = (text) => (text.match(/%\{\w+\}/g) || []).sort();
 // Proper names, loanwords and spellings shared with English can legitimately remain identical.
 const sharedSpellings = new Set([
+    '_dataFloresGeranio',
     '_stashDmcCode', '_dataAnimalesPanda', '_dataHalloween', '_dataAlimentosMaki', '_dataAlimentosSushi',
     '_dataPerrosCaniche', '_dataPerrosCarlino', '_dataPerrosDalmata', '_dataSencilloTorreEiffel',
     '_dataModernosCorazonBff', '_langListHindi', '_langListFarsi', '_dataModernos',

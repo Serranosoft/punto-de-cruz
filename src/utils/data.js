@@ -245,6 +245,13 @@ export function content(language) {
                     steps: 4,
                     fetch: "Girasol"
                 },
+                {
+                    name: language.t("_dataFloresGeranio"),
+                    image: getPatternCover("flores-geranio"),
+                    steps: getPatternStepCount("flores-geranio"),
+                    fetch: "Geranio",
+                    isNew: true,
+                },
             ]
         },
         {
