@@ -366,3 +366,13 @@ de anuncios siguen requiriendo una comprobación en dispositivo.
 La comprobación remota confirmó 38 libros/volúmenes, 709 páginas y 747 archivos
 públicos accesibles. El importador estaba activo, sin errores ni trabajo en curso,
 y las diez publicaciones del lote local ya estaban completamente publicadas.
+
+Tras esas comprobaciones se eliminaron 480 archivos temporales o regenerables
+(295,6 MiB): copias locales de los libros y volúmenes ya publicados, registros del
+lote completado, instaladores generados, exportación Android y salidas de pruebas.
+Se conservaron los informes pequeños de verificación, los archivos finales de
+Geranio y la credencial local cifrada, que sigue excluida de Git. El runtime PHP
+extraído se mantiene porque las pruebas y el instalador lo utilizan; se eliminó
+su ZIP de descarga duplicado. Las carpetas temporales de pruebas y PHP están
+excluidas de Git; las imágenes diminutas de `build-scripts/fixtures` son datos
+sintéticos necesarios para las pruebas y sí forman parte del código versionado.

@@ -40,3 +40,7 @@ yarn-error.*
 /wordpress/*.zip
 /tmp/pattern-book-volumes/
 /tmp/pdfs/
+/tmp/pattern-book-import-tests/
+/tmp/php-runtime/
+/tmp/wordpress-importer-tests/
+/tmp/pattern-book-sort-export/
