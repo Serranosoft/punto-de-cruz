@@ -1,6 +1,27 @@
 const CLOUDINARY_IMAGE_BASE_URL = 'https://res.cloudinary.com/dvuvk6yrw/image/upload';
 
 const PATTERN_PUBLIC_IDS = {
+    'navidad-gato-con-luces': [
+        'patron-0_qmzz9c',
+        'patron-1_msfdka',
+        'patron-2_xmdxoj',
+    ],
+    'perros-jack-russell': [
+        'patron-0_uumtwa',
+        'patron-1_chchtt',
+        'patron-2_uqge3m',
+        'patron-3_nepl0i',
+    ],
+    'modernos-art-deco': [
+        'patron-0_elczas',
+        'patron-1_nxzzof',
+        'patron-2_urqoc2',
+    ],
+    'animales-pluma-de-arrendajo': [
+        'patron-0_y6wbac',
+        'patron-1_exse5h',
+        'patron-2_szfk5q',
+    ],
     'flores-trio-de-rosas': [
         'patron-0_xdec49',
         'patron-1_shhgzt',

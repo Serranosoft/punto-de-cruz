@@ -142,6 +142,13 @@ export function content(language) {
                     steps: getPatternStepCount("modernos-noche-estrellada"),
                     fetch: "Noche estrellada",
                     isNew: true,
+                },
+                {
+                    name: language.t("_dataModernosArtDeco"),
+                    image: getPatternCover("modernos-art-deco"),
+                    steps: getPatternStepCount("modernos-art-deco"),
+                    fetch: "Art deco",
+                    isNew: true,
                 }
             ]
         },
@@ -166,6 +173,13 @@ export function content(language) {
                     image: "https://res.cloudinary.com/dvuvk6yrw/image/upload/Perros/Dalmata/patron-54",
                     steps: 8,
                     fetch: "Dalmata"
+                },
+                {
+                    name: language.t("_dataPerrosJackRussell"),
+                    image: getPatternCover("perros-jack-russell"),
+                    steps: getPatternStepCount("perros-jack-russell"),
+                    fetch: "Jack Russell",
+                    isNew: true,
                 },
             ]
         },
@@ -196,6 +210,13 @@ export function content(language) {
                     image: "https://res.cloudinary.com/dvuvk6yrw/image/upload/v1759225436/navidad/perro-navide%C3%B1o/patron.jpg",
                     steps: 3,
                     fetch: "Perro Navideño"
+                },
+                {
+                    name: language.t("_dataNavidadGatoConLuces"),
+                    image: getPatternCover("navidad-gato-con-luces"),
+                    steps: getPatternStepCount("navidad-gato-con-luces"),
+                    fetch: "Gato con luces",
+                    isNew: true,
                 },
             ]
         },
@@ -300,6 +321,13 @@ export function content(language) {
                     image: "https://res.cloudinary.com/dvuvk6yrw/image/upload/Animales/Tiburones/patron",
                     steps: 8,
                     fetch: "Tiburones"
+                },
+                {
+                    name: language.t("_dataAnimalesPlumaDeArrendajo"),
+                    image: getPatternCover("animales-pluma-de-arrendajo"),
+                    steps: getPatternStepCount("animales-pluma-de-arrendajo"),
+                    fetch: "Pluma de arrendajo",
+                    isNew: true,
                 },
             ]
         },

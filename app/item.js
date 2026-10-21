@@ -17,6 +17,10 @@ import PdfDownload from "../src/layout/item/PdfDownload";
 import { getPatternImages } from "../src/utils/pattern-resources";
 
 const PDF_UPLOAD_FOLDERS = {
+    'modernos-art-deco': '2026/10',
+    'animales-pluma-de-arrendajo': '2026/10',
+    'navidad-gato-con-luces': '2026/10',
+    'perros-jack-russell': '2026/10',
     'flores-trio-de-rosas': '2026/10',
     'flores-geranio': '2026/10',
     'bebe-chico': '2026/08',

@@ -39,3 +39,49 @@ La subida de archivos no actualiza por sí sola el catálogo de las versiones in
 - Nombre traducido en los 55 idiomas; cuatro pasos en la app: portada, gráfico, leyenda y descarga del PDF.
 - Archivos y manifiesto locales: `out/normal-patterns/flores-trio-de-rosas/`, excluidos de Git.
 - Verificación: el PDF publicado conserva el SHA-256 del original; las tres imágenes de Cloudinary conservan los píxeles de los archivos preparados. Se comprobó visualmente que la carpeta contiene los tres archivos y que el catálogo muestra cuatro pasos.
+
+## Lote de cuatro categorías
+
+### Modernos / Art Déco
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-art-deco; referencia `PAT2173`.
+- Clave: `modernos-art-deco`. Carpeta: `Modernos/Art Déco`, con 3 imágenes.
+- Cloudinary, en orden: `patron-0_elczas`, `patron-1_nxzzof`, `patron-2_urqoc2`.
+- Recortes: 2181 × 1908, 2319 × 834 píxeles; gráficos completos y leyenda de hilos al final. Se conserva el gráfico original sin dividir por su tamaño moderado.
+- WordPress: medio `3084`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-modernos-art-deco.pdf`.
+- 4 pasos en la app, incluido el PDF; nombres en los 55 idiomas.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 e imágenes idénticas por píxeles.
+- Archivos y manifiesto locales: `out/normal-patterns/modernos-art-deco/`, excluidos de Git.
+
+### Animales / Pluma de arrendajo
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-jay-feather; referencia `PAT2171`.
+- Clave: `animales-pluma-de-arrendajo`. Carpeta: `Animales/Pluma de arrendajo`, con 3 imágenes.
+- Cloudinary, en orden: `patron-0_y6wbac`, `patron-1_exse5h`, `patron-2_szfk5q`.
+- Recortes: 1953 × 1950, 2319 × 897 píxeles; gráficos completos y leyenda de hilos al final. Se conserva el gráfico original sin dividir por su tamaño moderado.
+- WordPress: medio `3085`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-animales-pluma-de-arrendajo.pdf`.
+- 4 pasos en la app, incluido el PDF; nombres en los 55 idiomas.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 e imágenes idénticas por píxeles.
+- Archivos y manifiesto locales: `out/normal-patterns/animales-pluma-de-arrendajo/`, excluidos de Git.
+
+### Navidad / Gato con luces
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-cat-christmas-lights; referencia `PAT2158`.
+- Clave: `navidad-gato-con-luces`. Carpeta: `Navidad/Gato con luces`, con 3 imágenes.
+- Cloudinary, en orden: `patron-0_qmzz9c`, `patron-1_msfdka`, `patron-2_xmdxoj`.
+- Recortes: 2064 × 2853, 2322 × 2670 píxeles; gráficos completos y leyenda de hilos al final. Se conserva el gráfico original sin dividir por su tamaño moderado.
+- WordPress: medio `3086`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-navidad-gato-con-luces.pdf`.
+- 4 pasos en la app, incluido el PDF; nombres en los 55 idiomas.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 e imágenes idénticas por píxeles.
+- Archivos y manifiesto locales: `out/normal-patterns/navidad-gato-con-luces/`, excluidos de Git.
+
+### Perros / Jack Russell
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-pattern-jacky-the-russell; referencia `PAT2117`.
+- Clave: `perros-jack-russell`. Carpeta: `Perros/Jack Russell`, con 4 imágenes.
+- Cloudinary, en orden: `patron-0_uumtwa`, `patron-1_chchtt`, `patron-2_uqge3m`, `patron-3_nepl0i`.
+- Recortes: 2358 × 2355, 2349 × 2355, 2322 × 2544 píxeles; gráficos completos y leyenda de hilos al final. Se conservan las versiones en color y con símbolos del gráfico.
+- WordPress: medio `3087`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-perros-jack-russell.pdf`.
+- 5 pasos en la app, incluido el PDF; nombres en los 55 idiomas.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 e imágenes idénticas por píxeles.
+- Archivos y manifiesto locales: `out/normal-patterns/perros-jack-russell/`, excluidos de Git.
