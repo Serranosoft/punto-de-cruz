@@ -203,4 +203,5 @@ async function main() {
     else if (process.argv.includes('--apply')) await apply(base);
     else throw new Error('Use --prepare to build and verify PDFs, then --apply to publish the prepared plan.');
 }
-main().catch(error => { console.error(error.message); process.exitCode = 1; });
+if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
+module.exports = { pageFingerprint };

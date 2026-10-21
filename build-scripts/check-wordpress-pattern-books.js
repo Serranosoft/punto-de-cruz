@@ -20,10 +20,11 @@ async function main() {
     assert.equal(response.status, 200, 'Catalog must be accessible without authentication');
     const catalog = await response.json();
     const books = validatePatternBooksCatalog(catalog);
-    assert.equal(books.length, Number(process.env.PATTERN_BOOKS_EXPECTED_COUNT || 18));
-    assert.equal(books.reduce((sum, book) => sum + book.pageCount, 0), Number(process.env.PATTERN_BOOKS_EXPECTED_PAGES || 353));
+    assert.ok(books.length > 0, 'Empty catalog');
+    if (process.env.PATTERN_BOOKS_EXPECTED_COUNT) assert.equal(books.length, Number(process.env.PATTERN_BOOKS_EXPECTED_COUNT));
+    if (process.env.PATTERN_BOOKS_EXPECTED_PAGES) assert.equal(books.reduce((sum, book) => sum + book.pageCount, 0), Number(process.env.PATTERN_BOOKS_EXPECTED_PAGES));
     const unordered = structuredClone(catalog);
-    [unordered.books[0].images[0], unordered.books[0].images[1]] = [unordered.books[0].images[1], unordered.books[0].images[0]];
+    unordered.books[0].images[0].order = 2;
     assert.throws(() => validatePatternBooksCatalog(unordered), /order/);
     const duplicate = structuredClone(catalog);
     duplicate.books.push(duplicate.books[0]);

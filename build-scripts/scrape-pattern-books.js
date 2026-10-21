@@ -3,6 +3,7 @@ const path = require('node:path');
 const { createHash } = require('node:crypto');
 const cheerio = require('cheerio');
 const { PDFDocument } = require('pdf-lib');
+const { importIdFor, baseImportId, wordpressBase, preferredTheme, parseOptions, publishedCatalog, isFullyPublished } = require('./pattern-books-import');
 
 const ROOT = path.resolve(__dirname, '..');
 const BLOG = 'https://revistasgratisdemanualidades.blogspot.com';
@@ -59,27 +60,44 @@ function imageUrls(html, postUrl) {
     });
 }
 
-async function discoverBooks(limit) {
-    let url = `${BLOG}/search?q=punto+de+cruz&max-results=10`;
-    const visited = new Set();
+async function discoverBooks(limit, { theme = 'auto', date = new Date(), excludedIds = new Set(), requestHtml = request, maxSearchPages = 100 } = {}) {
     const posts = new Map();
-    while (url && posts.size < limit) {
-        if (visited.has(url) || visited.size >= 100) throw new Error('La paginación no permite encontrar más publicaciones.');
-        visited.add(url);
-        console.log(`Buscando publicaciones (encontradas: ${posts.size}/${limit})`);
-        const $ = cheerio.load(await request(url));
-        $('.post-title a').each((_, anchor) => {
-            const title = $(anchor).text().replace(/\s+/g, ' ').trim();
-            const labels = $(anchor).closest('.post').find('.post-labels').text();
-            if (!/punto\s*(?:de\s*)?cruz/.test(normalize(`${title} ${labels}`))) return;
-            const postUrl = new URL($(anchor).attr('href'), BLOG).href;
-            if (new URL(postUrl).origin === BLOG && posts.size < limit) posts.set(postUrl, { title, sourceUrl: postUrl });
-        });
-        const next = $('a.blog-pager-older-link').attr('href');
-        url = next ? new URL(next, BLOG).href : null;
-        if (url && new URL(url).origin !== BLOG) throw new Error('Paginación fuera del blog.');
+    const seasonal = preferredTheme(theme, date) === 'halloween';
+    // Search Halloween first, then fill the batch with other cross-stitch books.
+    for (const query of seasonal ? ['halloween', 'punto de cruz'] : ['punto de cruz']) {
+        let url = `${BLOG}/search?${new URLSearchParams({ q: query, 'max-results': '10' })}`;
+        const visited = new Set();
+        while (url && posts.size < limit) {
+            if (visited.has(url)) throw new Error('La paginación del blog se repite.');
+            if (visited.size >= maxSearchPages) {
+                console.warn(`Límite de búsqueda alcanzado para ${query}.`);
+                break;
+            }
+            visited.add(url);
+            console.log(`Buscando ${query} (novedades: ${posts.size}/${limit})`);
+            const $ = cheerio.load(await requestHtml(url));
+            $('.post-title a').each((_, anchor) => {
+                const title = $(anchor).text().replace(/\s+/g, ' ').trim();
+                const labels = $(anchor).closest('.post').find('.post-labels').text();
+                const text = normalize(`${title} ${labels}`);
+                if (!/punto\s*(?:de\s*)?cruz/.test(text)) return;
+                if (query === 'halloween' && !/halloween|noche\s+de\s+brujas/.test(text)) return;
+                const href = $(anchor).attr('href');
+                if (!href) return;
+                const parsed = new URL(href, BLOG);
+                parsed.search = '';
+                parsed.hash = '';
+                const postUrl = parsed.href;
+                if (parsed.origin === BLOG && !excludedIds.has(importIdFor(postUrl)) && posts.size < limit) {
+                    posts.set(postUrl, { title, sourceUrl: postUrl });
+                }
+            });
+            const next = $('a.blog-pager-older-link').attr('href');
+            url = next ? new URL(next, BLOG).href : null;
+            if (url && new URL(url).origin !== BLOG) throw new Error('Paginación fuera del blog.');
+        }
+        if (posts.size >= limit) break;
     }
-    if (posts.size !== limit) throw new Error(`Solo se encontraron ${posts.size} de ${limit} publicaciones de punto de cruz.`);
     return [...posts.values()];
 }
 
@@ -146,31 +164,51 @@ async function archiveBook(post, folder) {
     return metadata;
 }
 
-async function writeCatalog(books) {
-    const catalog = { sourceUrl: BLOG, generatedAt: new Date().toISOString(), books };
-    await fs.writeFile(path.join(OUT, 'catalog.json'), `${JSON.stringify(catalog, null, 2)}\n`);
+async function writeCatalog(books, site) {
+    const catalog = { sourceUrl: BLOG, site, generatedAt: new Date().toISOString(), books };
+    await fs.writeFile(path.join(OUT, 'catalog.json.part'), `${JSON.stringify(catalog, null, 2)}\n`);
+    await fs.rename(path.join(OUT, 'catalog.json.part'), path.join(OUT, 'catalog.json'));
     // Scraping creates local archives only. The app reads the published WordPress
     // catalog; never generate static require() calls for these large files.
 }
 
-async function main() {
-    const args = process.argv.slice(2);
-    if (args.length && (args.length !== 2 || args[0] !== '--limit')) throw new Error('Uso: npm run scrape:pattern-books -- [--limit 10]');
-    const limit = args.length ? Number(args[1]) : 10;
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100) throw new Error('El límite debe estar entre 1 y 100.');
-    const posts = await discoverBooks(limit);
+async function main(options = parseOptions(process.argv.slice(2))) {
+    const base = wordpressBase();
+    const remote = await publishedCatalog(base);
+    const publishedIds = new Set(remote.books.map(book => book.importId));
+    const excludedIds = new Set(remote.books.map(book => baseImportId(book.importId)).filter(Boolean));
+    remote.books.filter(book => book.sourceUrl).forEach(book => excludedIds.add(importIdFor(book.sourceUrl)));
+    let pending = [];
+    try {
+        const previous = JSON.parse(await fs.readFile(path.join(OUT, 'catalog.json'), 'utf8'));
+        if (previous.site && previous.site !== base) throw new Error('El archivo local pertenece a otro WordPress.');
+        pending = previous.books.filter(book => !isFullyPublished(book, publishedIds));
+    } catch (error) { if (error.code !== 'ENOENT') throw error; }
+    // Keep an unfinished batch until it has been published; never lose its later volumes.
+    const posts = pending.length ? pending : await discoverBooks(options.limit, { theme: options.theme, excludedIds });
+    console.log(`Tema preferente: ${preferredTheme(options.theme)}. ${posts.length} publicaciones${pending.length ? ' pendientes de publicar' : ' nuevas'}.`);
+    if (options.dryRun) {
+        posts.forEach(post => console.log(`  ${post.title}: ${post.sourceUrl}`));
+        return;
+    }
+    if (pending.length) {
+        // Resume the exact verified files, even if the blog has changed meanwhile.
+        await writeCatalog(pending, base);
+        console.log('Lote pendiente conservado para reanudar la subida.');
+        return;
+    }
     await fs.mkdir(OUT, { recursive: true });
     const folders = new Set();
     const books = [];
     for (const post of posts) {
-        let folder = folderName(post.title);
+        let folder = post.folder || `${folderName(post.title)} - ${importIdFor(post.sourceUrl)}`;
         if (folders.has(folder.toLowerCase())) folder += ` - ${createHash('sha256').update(post.sourceUrl).digest('hex').slice(0, 8)}`;
         folders.add(folder.toLowerCase());
         books.push(await archiveBook(post, folder));
     }
-    await writeCatalog(books);
+    await writeCatalog(books, base);
     console.log(`Terminado: ${books.length} carpetas, ${books.reduce((count, book) => count + book.pageCount, 0)} imágenes y ${books.length} PDF.`);
 }
 
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });
-module.exports = { folderName, imageUrls, mapConcurrent };
+module.exports = { folderName, imageUrls, mapConcurrent, discoverBooks, main };

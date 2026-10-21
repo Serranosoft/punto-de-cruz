@@ -7,7 +7,7 @@ const { PDFDocument, PDFName, PDFRawStream, decodePDFRawStream } = require('pdf-
 const UPNG = createRequire(require.resolve('pdf-lib'))('@pdf-lib/upng').default;
 const { imageUrls, mapConcurrent } = require('./scrape-pattern-books');
 
-async function main() {
+async function main(out = path.resolve(__dirname, '../out')) {
     // Exercise template images, empty markup and original Blogger resolutions.
     const parsed = imageUrls(`<div class="post-body"><div class="post-thumbb"><img src="cover.jpg"></div><div><a href="https://blogger.googleusercontent.com/scan/s1600/00.jpg"><img src="preview.jpg"></a><img src=""><img src="2.png"></div></div>`, 'https://example.com/post');
     assert.deepEqual(parsed, ['https://blogger.googleusercontent.com/scan/s0/00.jpg', 'https://example.com/2.png']);
@@ -17,13 +17,16 @@ async function main() {
         return item;
     }), [1, 2, 3]);
 
-    const out = path.resolve(__dirname, '../out');
     const catalog = JSON.parse(await fs.readFile(path.join(out, 'catalog.json'), 'utf8'));
-    assert.equal(catalog.books.length, 10, 'Expected ten books');
-    const folders = (await fs.readdir(out, { withFileTypes: true })).filter(item => item.isDirectory()).map(item => item.name);
-    assert.deepEqual(folders.sort(), catalog.books.map(book => book.folder).sort(), 'Output folders differ from catalog');
+    assert.ok(Array.isArray(catalog.books), 'Invalid local catalog');
+    if (process.env.PATTERN_BOOKS_EXPECTED_COUNT) assert.equal(catalog.books.length, Number(process.env.PATTERN_BOOKS_EXPECTED_COUNT));
+    const sources = new Set();
+    const folders = new Set();
     let pages = 0;
     for (const book of catalog.books) {
+        assert.ok(book.pageCount > 0 && !sources.has(book.sourceUrl) && !folders.has(book.folder), 'Empty or duplicate book');
+        sources.add(book.sourceUrl);
+        folders.add(book.folder);
         const directory = path.join(out, book.folder);
         const files = await fs.readdir(directory);
         const imageFiles = files.filter(file => /\.(jpg|png)$/i.test(file));
@@ -64,7 +67,8 @@ async function main() {
         }
         console.log(`OK: ${book.title} (${book.pageCount} páginas)`);
     }
-    console.log(`Verified ten folders and PDFs, ${pages} numbered images, checksums, PDF page order and original dimensions.`);
+    console.log(`Verified ${catalog.books.length} books and PDFs, ${pages} numbered images, checksums, PDF page order and original dimensions.`);
 }
 
-main().catch(error => { console.error(error); process.exitCode = 1; });
+if (require.main === module) main().catch(error => { console.error(error); process.exitCode = 1; });
+module.exports = { main };

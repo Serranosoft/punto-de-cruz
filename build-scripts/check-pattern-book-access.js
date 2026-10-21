@@ -202,6 +202,7 @@ async function main() {
     const lang = React.createContext({ language: { locale: 'es' } });
     const passthrough = tag => ({ children }) => React.createElement(tag, null, children);
     const Screen = load('app/pattern-book.js', {
+        '../src/utils/fonts': { fonts: { regular: 'regular', medium: 'medium', bold: 'bold' } },
         react: {
             ...React,
             useState: initial => {

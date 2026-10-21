@@ -6,6 +6,142 @@ Las imágenes y PDF de `out` no se incluyen en la aplicación: las imágenes se
 cargan por URL y el PDF se guarda en la carpeta de descarga al solicitarlo. La app guarda una
 copia del catálogo para poder mostrar los libros conocidos sin conexión.
 
+## Añadir novedades con un solo comando
+
+```sh
+# Previsualizar títulos y URLs sin descargar ni publicar:
+npm run sync:pattern-books -- --dry-run --limit 3
+
+# Con WP_USERNAME y WP_APP_PASSWORD definidos en el entorno:
+npm run sync:pattern-books -- --limit 3
+```
+
+`sync:pattern-books` busca novedades, descarga y verifica las imágenes y el PDF,
+divide cada publicación en volúmenes de hasta 25 páginas y publica las entradas
+completas en WordPress. La app las recibe al abrir la colección o actualizarla,
+sin recompilar. Cada entrada conserva el sistema existente de anuncio recompensado
+para acceder a sus imágenes y PDF durante 30 días. Cada volumen tiene su propia
+identidad y su propio desbloqueo.
+
+El tema por defecto es `auto`: durante octubre, según la fecha de Europe/Madrid,
+consulta primero Halloween; después completa el lote con otros libros de punto de
+cruz. Solo selecciona publicaciones de punto de cruz; descarta otras manualidades
+y omite las publicaciones ya importadas, incluso si están divididas en volúmenes.
+La prioridad depende de que el título o las etiquetas identifiquen el tema; no
+analiza el contenido visual de las páginas. Si el blog no ofrece suficientes
+novedades, importa las disponibles; cero novedades termina sin publicar nada.
+
+```sh
+npm run sync:pattern-books -- --theme halloween --limit 3
+npm run sync:pattern-books -- --theme all --limit 3
+npm run check:pattern-book-import
+```
+
+`--theme halloween` fuerza la prioridad en cualquier mes y `--theme all` la
+desactiva. `--limit` indica publicaciones de origen, no volúmenes, y admite 1–100
+(10 por defecto). Los libros anteriores conservan su orden, archivos e identidad;
+las novedades se añaden al final. No se vuelve a escribir un libro publicado.
+Los volúmenes comparten la portada, conservan todas sus páginas en orden y no
+repiten la portada dentro de los PDF. El enlace de origen permanece en los
+metadatos locales y no se publica en la app.
+
+Todos los archivos se preparan antes de publicar las entradas. Si una subida se
+interrumpe, la siguiente ejecución conserva y reanuda el lote pendiente antes de
+buscar más novedades. Mantén `out` hasta completar ese lote. Los registros de
+subida y los nombres deterministas permiten reutilizar los adjuntos existentes.
+Un error al consultar WordPress detiene la búsqueda para evitar una importación
+sin comprobar duplicados. Ejecuta una sola sincronización a la vez.
+
+`WP_URL` permite seleccionar otro WordPress; por defecto se usa el catálogo ya
+configurado de Molly Digital. El importador no cambia la URL de la app. Para otro
+catálogo hay que configurar `EXPO_PUBLIC_PATTERN_BOOKS_URL` al compilar.
+No se guardan contraseñas en texto plano. El comando realiza un lote por ejecución;
+no instala ni activa una programación periódica por sí mismo.
+
+### Programación semanal en WordPress
+
+El plugin **Libros de patrones - Importación semanal**, instalado y activo en
+WordPress, sustituye la ejecución local. Está programado los **jueves a las
+10:00, Europe/Madrid**, con ajuste automático de horario de verano. Importa hasta
+dos publicaciones de origen por semana; cada una puede generar varios volúmenes
+de hasta 25 páginas. Halloween tiene prioridad durante octubre y la selección se
+completa con otros temas si faltan novedades de Halloween.
+
+La gestión está en **Libros de patrones → Importación semanal**:
+`https://mollydigital.manu-scholz.com/wp-admin/edit.php?post_type=pdcr_book&page=pdcr-weekly-import`.
+Permite activar o desactivar la programación, consultar el progreso y ejecutar
+una importación manual, que también respeta el límite semanal. Se reservan las
+identidades de los dos libros para impedir ejecuciones duplicadas; un libro
+reanudado en otra semana también consume el cupo de esa semana al publicarse.
+
+El trabajo se ejecuta por pasos cortos en una cola de WP-Cron, con bloqueo entre
+procesos, reintentos acotados y conservación del progreso. La desactivación no
+borra libros, adjuntos ni registros. Los endpoints de administración requieren
+`manage_options`. El catálogo público y el reward independiente de 30 días de
+la app conservan el mismo formato e identificadores.
+
+El servidor no necesita Node ni credenciales de WordPress guardadas en el plugin;
+usa las funciones internas de WordPress. El ordenador local puede estar apagado.
+WP-Cron está habilitado en este servidor: si no hay visitas a WordPress, las
+ejecuciones y sus pasos pueden retrasarse hasta la siguiente visita.
+
+El 15 de octubre de 2026 se completó una prueba real enteramente en el servidor:
+**Winnie Pooh (10 páginas)** y **Cartoon Network (34 páginas, dos volúmenes)**.
+Son **tres entradas y 44 páginas nuevas**; el catálogo pasa a **38 entradas y
+709 páginas**. Se verificaron los hashes de los PDF, dimensiones y orden de
+las páginas, los JPEG incrustados sin recomprimir y la integridad de las 35
+entradas anteriores. La API rechazó un nuevo intento por superar los dos libros
+de la semana y negó el acceso anónimo a la administración. El informe está en
+`out/wordpress-server-import-verification.json`.
+
+Solo después de estas comprobaciones se dejó en estado **PAUSED** la
+automatización de Codex `importar-dos-libros-cada-semana`. La próxima ejecución
+del plugin está prevista para el **22 de octubre de 2026 a las 10:00 de Madrid**.
+El instalador temporal de Code Snippets se eliminó: el nuevo plugin funciona de
+forma independiente y no modifica los snippets anteriores.
+
+El código está en `wordpress/pattern-books-importer` y el ZIP instalable en
+`wordpress/pattern-books-importer.zip`. Incluye FPDF 1.9.0 bajo su licencia original,
+con espacio de nombres propio y un adaptador para conservar la transparencia
+parcial de PNG indexados. `npm run check:wordpress-importer` prueba la cola,
+reanudación, cuotas, horario de Madrid/DST, exclusión de la plantilla de Blogger,
+volúmenes y JPEG; necesita PHP CLI (`PHP_BINARY` permite indicar su ruta). También
+se comparó el renderizado de 26 páginas PNG con sus píxeles y transparencia originales.
+
+### Lanzador local conservado para operaciones manuales
+
+La programación local de Codex está desactivada. El lanzador de PowerShell sigue
+disponible para las importaciones manuales expresamente solicitadas:
+
+```powershell
+powershell.exe -NoProfile -File .\build-scripts\sync-pattern-books.ps1 -Limit 2 -Theme auto
+```
+
+Este comando local no instala ni reactiva la programación de Codex. La cuota del
+plugin se aplica a las ejecuciones de WordPress; evita mezclar importaciones
+manuales locales con el lote semanal salvo que se solicite añadir libros aparte.
+
+El lanzador de PowerShell carga `.wordpress-import.credentials.local.xml`,
+ignorado por Git. Windows DPAPI cifra la contraseña para el usuario de Windows
+y este equipo; la credencial debe regenerarse si se cambia de usuario o equipo.
+No depende de `out`, que contiene los archivos descargados y los registros de
+subida. El lanzador limita las credenciales al proceso de importación y restaura
+las variables de entorno al terminar. La previsualización se puede ejecutar con
+`-DryRun`. El 15 de octubre se comprobó que encuentra dos novedades sin publicar.
+
+### Importación publicada el 15 de octubre de 2026
+
+Se ha ejecutado la sincronización y publicado **10 nuevas publicaciones de origen**
+como **17 libros/volúmenes**, con **312 páginas nuevas**. El catálogo pasa de 18
+a **35 entradas**, con **665 páginas** en total. La búsqueda priorizó Halloween,
+sin encontrar novedades de punto de cruz con ese tema en la fuente actual.
+
+Se comprobó que las 18 entradas anteriores siguen intactas, que los 17 PDF
+publicados coinciden por SHA-256 con los archivos locales y que las nuevas
+identidades aplican el desbloqueo independiente de 30 días. También pasaron los
+12 controles de recompensa y acceso. El informe está en
+`out/import-verification.json`, ignorado por Git; no contiene credenciales.
+
 ## Generar la colección
 
 ```sh
@@ -14,10 +150,10 @@ npm run scrape:pattern-books
 npm run check:pattern-books
 ```
 
-El script consulta la búsqueda pública de
-https://revistasgratisdemanualidades.blogspot.com/ y recorre sus páginas hasta
-encontrar diez publicaciones cuyo título o etiquetas coinciden con punto de
-cruz. Para cada publicación:
+El script consulta el catálogo actual de WordPress y la búsqueda pública de
+https://revistasgratisdemanualidades.blogspot.com/ para preparar hasta diez
+publicaciones nuevas cuyo título o etiquetas coinciden con punto de cruz.
+Aplica la misma prioridad estacional que `sync:pattern-books`. Para cada publicación:
 
 1. Crea `out/<título>/`, adaptando caracteres incompatibles con Windows.
 2. Descarga las imágenes del artículo como `1.jpg`, `2.jpg`, etc. (o `.png`
@@ -37,12 +173,11 @@ descarga fallida detiene el proceso; no se publica un PDF incompleto ni se
 actualiza el catálogo local hasta terminar todos los libros.
 
 Se admiten cuatro descargas simultáneas por libro, con tiempo límite y
-reintentos acotados. El comando permite otro límite con `-- --limit N`; la
-comprobación de esta entrega exige diez libros.
+reintentos acotados. El comando permite otro límite con `-- --limit N`.
 
 ## Comprobaciones
 
-`npm run check:pattern-books` comprueba las diez carpetas, la numeración,
+`npm run check:pattern-books` comprueba los libros del lote local, la numeración,
 las sumas de comprobación, los títulos y el número de páginas de cada PDF.
 También compara cada JPEG incrustado con el archivo correspondiente, de modo
 que verifica directamente el contenido y el orden del PDF. Para los PNG compara
@@ -71,17 +206,17 @@ npm run upload:pattern-books
 npm run check:wordpress-pattern-books
 ```
 
-El script exige el plugin activo antes de subir nada. Crea cada libro en borrador,
+El script admite lotes de cualquier tamaño y exige el plugin activo antes de subir nada. Crea cada libro en borrador,
 sube las imágenes con nombres deterministas y numerados, las vincula al libro,
 sube su PDF y publica el registro completo. Guarda un registro reanudable en
 `out/wordpress-upload-state.json` y busca por identificadores deterministas para
 evitar duplicados. Cada PDF e imagen queda asociado a su libro en Medios, con un
 título que incluye el nombre del libro y el número de página.
 
-Al terminar verifica las diez publicaciones y el orden, dimensiones y acceso
-público de sus archivos. Solo después configura `src/utils/pattern-books-config.js`
-con la URL pública del catálogo. `EXPO_PUBLIC_PATTERN_BOOKS_URL` permite reemplazar
-esa URL al compilar; nunca debe contener credenciales. `out/wordpress-catalog.json`
+Al terminar verifica las publicaciones nuevas y el orden, dimensiones y acceso
+público de sus archivos, además de comprobar que las entradas anteriores siguen
+intactas. `EXPO_PUBLIC_PATTERN_BOOKS_URL` permite reemplazar
+la URL del catálogo al compilar; nunca debe contener credenciales. `out/wordpress-catalog.json`
 guarda la respuesta verificada. Los archivos y registros de `out` están ignorados
 por Git.
 
@@ -176,7 +311,7 @@ de esta colección también ha comparado píxel a píxel el renderizado de las *
 páginas repartidas entre volúmenes** con sus originales. La publicación verifica
 las sumas SHA-256 de todos los PDFs nuevos descargándolos por su URL pública.
 Los archivos originales de WordPress se conservan, pero las entradas de la app
-apuntan a los PDFs de cada volumen. No se ha creado ningún commit.
+apuntan a los PDFs de cada volumen.
 
 ## Ampliar las imágenes
 

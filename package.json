@@ -3,6 +3,9 @@
   "version": "3.0.1",
   "main": "index.js",
   "scripts": {
+    "sync:pattern-books": "node ./build-scripts/sync-pattern-books.js",
+    "check:pattern-book-import": "node --test ./build-scripts/check-pattern-book-import.test.js",
+    "check:wordpress-importer": "node --test ./build-scripts/check-wordpress-importer.test.js",
     "scrape:pattern-books": "node ./build-scripts/scrape-pattern-books.js",
     "check:pattern-books": "node ./build-scripts/check-pattern-books.js",
     "upload:pattern-books": "node ./build-scripts/upload-pattern-books.js",
