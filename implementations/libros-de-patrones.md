@@ -6,6 +6,35 @@ Las imágenes y PDF de `out` no se incluyen en la aplicación: las imágenes se
 cargan por URL y el PDF se guarda en la carpeta de descarga al solicitarlo. La app guarda una
 copia del catálogo para poder mostrar los libros conocidos sin conexión.
 
+## Ordenar la colección
+
+La pantalla de libros incluye un selector **Ordenar por**, con **Más recientes**
+por defecto, **Más antiguos**, **Más páginas**, **Menos páginas**,
+**Desbloqueados primero** y **Título: A–Z**. El orden por antigüedad utiliza la
+fecha de publicación en WordPress (`publishedAt`), que corresponde a la
+incorporación al catálogo y no al año de edición de la revista original.
+Los catálogos antiguos guardados sin fechas utilizan los IDs de creación como
+alternativa hasta que se actualizan desde la red.
+
+La app guarda la preferencia en AsyncStorage, vuelve al principio de la lista al
+elegir un orden y mantiene todos los libros visibles. La opción de desbloqueados
+prioriza solo los accesos vigentes y se recalcula al conceder una recompensa,
+caducar un acceso o volver a la colección. Los empates de páginas se resuelven
+por antigüedad y los títulos se ordenan teniendo en cuenta el idioma y los números.
+
+El importador de WordPress **1.1.0** añade `publishedAt` a las 38 entradas del
+catálogo mediante el filtro REST, sin modificar las imágenes, PDF, identidades,
+rewards ni la programación semanal. El plugin base del repositorio también
+incluye el campo. Las aplicaciones anteriores pueden ignorarlo sin cambios.
+
+El selector es un cambio de interfaz de la app: **requiere una nueva compilación
+para aparecer en una versión instalada que todavía no lo incluya**. La
+automatización del servidor sigue funcionando de manera independiente.
+`npm run check:pattern-book-sort` verifica los seis criterios, accesos que
+caducan, cachés sin fechas, títulos numéricos, persistencia, selecciones rápidas
+y el funcionamiento del selector y la lista. La comprobación del catálogo real
+está en `out/book-sort-verification.json`.
+
 ## Añadir novedades con un solo comando
 
 ```sh
@@ -324,3 +353,16 @@ carga y error con reintento, controles accesibles y cierre con el botón Atrás 
 Android. Utiliza la biblioteca de zoom y gestos ya instalada, con su propia raíz
 de gestos dentro del modal. El acceso se comprueba antes de abrir o cambiar de
 página; al caducar se cierra el visor y vuelve a mostrarse el bloqueo del libro.
+
+## Revisión del 21 de octubre de 2026
+
+Se revisaron los cambios de importación y ordenación antes de separarlos en
+commits. Pasaron las 11 pruebas de importación, cola PHP y ordenación, las 12
+comprobaciones de acceso y anuncios y el análisis de sintaxis de JavaScript y PHP.
+La exportación de producción para Android se completó con Hermes (2240 módulos);
+no incorpora PDF ni páginas descargadas de los libros. Las interacciones nativas
+de anuncios siguen requiriendo una comprobación en dispositivo.
+
+La comprobación remota confirmó 38 libros/volúmenes, 709 páginas y 747 archivos
+públicos accesibles. El importador estaba activo, sin errores ni trabajo en curso,
+y las diez publicaciones del lote local ya estaban completamente publicadas.

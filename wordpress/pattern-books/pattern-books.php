@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Libros de patrones
  * Description: Libros de punto de cruz con imágenes ordenadas, PDF y catálogo público para la app.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Text Domain: pattern-books
@@ -67,6 +67,7 @@ function pdcr_book_catalog_entry($post) {
         'id' => (string) $post->ID,
         'importId' => get_post_meta($post->ID, 'pdcr_import_id', true),
         'title' => get_the_title($post),
+        'publishedAt' => get_post_time('c', true, $post),
         'sourceUrl' => get_post_meta($post->ID, 'pdcr_source_url', true),
         'wordpressUrl' => get_permalink($post), 'pdfUrl' => $pdf_url,
         'coverUrl' => $cover ?: $images[0]['url'],

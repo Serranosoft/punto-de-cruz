@@ -1,5 +1,5 @@
 import { fonts } from "../src/utils/fonts";
-import React, { useCallback, useContext } from 'react';
+import React, { useCallback, useContext, useRef } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,6 +10,8 @@ import { usePatternBooks } from '../src/utils/pattern-books';
 import { formatBookCopy, getPatternBooksCopy } from '../src/utils/pattern-books-copy';
 import { bookAccessKey, formatBookExpiry } from '../src/utils/pattern-book-access';
 import { usePatternBookAccess } from '../src/utils/use-pattern-book-access';
+import { usePatternBookSort } from '../src/utils/use-pattern-book-sort';
+import PatternBookSortPicker from '../src/components/PatternBookSortPicker';
 
 const BookCard = React.memo(function BookCard({ book, copy, onOpen, access, locale }) {
     return (
@@ -41,14 +43,25 @@ export default function PatternBooks() {
     const copy = getPatternBooksCopy(language.locale);
     const { books, loading, error, refresh } = usePatternBooks();
     const { statuses } = usePatternBookAccess(books);
+    const { sortedBooks, sortOrder, selectSortOrder } = usePatternBookSort(books, statuses, language.locale);
+    const listRef = useRef(null);
+    const changeSortOrder = useCallback(order => {
+        selectSortOrder(order);
+        listRef.current?.scrollToOffset({ offset: 0, animated: true });
+    }, [selectSortOrder]);
     const openBook = useCallback(id => router.push({ pathname: '/pattern-book', params: { id } }), [router]);
     const renderBook = useCallback(({ item }) => <BookCard book={item} copy={copy} onOpen={openBook} access={statuses[bookAccessKey(item)]} locale={language.locale} />, [copy, openBook, statuses, language.locale]);
 
     return (
         <View style={styles.screen}>
             <Stack.Screen options={{ title: copy.title, headerBackTitle: '', headerTintColor: '#d35400' }} />
+            <View style={styles.toolbar}>
+                <Text style={styles.count}>{books.length ? formatBookCopy(copy.availableBooks, { count: books.length }) : copy.sortBy}</Text>
+                <PatternBookSortPicker value={sortOrder} onChange={changeSortOrder} copy={copy} />
+            </View>
             <FlatList
-                data={books}
+                ref={listRef}
+                data={sortedBooks}
                 extraData={statuses}
                 renderItem={renderBook}
                 keyExtractor={book => book.id}
@@ -71,6 +84,8 @@ export default function PatternBooks() {
 
 const styles = StyleSheet.create({
     screen: { flex: 1, backgroundColor: '#f8f9fa' },
+    toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingTop: 16 },
+    count: { fontFamily: fonts.regular, fontSize: 12, color: '#666', flexShrink: 1 },
     empty: { paddingVertical: 40, alignItems: 'center', gap: 12 },
     content: { padding: 20, gap: 16 },
     description: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 22, color: '#666', marginBottom: 4 },
