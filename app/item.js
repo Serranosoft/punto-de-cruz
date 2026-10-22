@@ -17,6 +17,17 @@ import PdfDownload from "../src/layout/item/PdfDownload";
 import { getPatternImages } from "../src/utils/pattern-resources";
 
 const PDF_UPLOAD_FOLDERS = {
+    'alimentos-tortitas': '2026/10',
+    'alimentos-cafe': '2026/10',
+    'alimentos-taco': '2026/10',
+    'alimentos-huevo-frito': '2026/10',
+    'alimentos-perrito-caliente': '2026/10',
+    'alimentos-helado': '2026/10',
+    'alimentos-tarta': '2026/10',
+    'alimentos-galleta': '2026/10',
+    'alimentos-queso': '2026/10',
+    'alimentos-refresco': '2026/10',
+    'alimentos-cruasan': '2026/10',
     'cocina-frutas-y-verduras': '2026/10',
     'sencillo-monte-fuji': '2026/10',
     'modernos-el-beso': '2026/10',

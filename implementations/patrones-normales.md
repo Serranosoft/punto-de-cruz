@@ -12,6 +12,8 @@ Procedimiento indicado por la usuaria y probado con **Flores / Geranio** el 21 d
 8. Registrar la carpeta del PDF en `PDF_UPLOAD_FOLDERS` de `app/item.js`. Añadir el nombre en todos los diccionarios de `src/utils/locales/`.
 9. Verificar los archivos publicados, el orden de las imágenes y las traducciones. `data.js` ya añade un paso adicional para descargar el PDF: no sumarlo otra vez al número de imágenes.
 
+Excepción solicitada por la usuaria para **Mini comidas**: publicar cada comida como entrada individual. Omitir los cinco motivos ya publicados (las dos piezas de sushi, la hamburguesa, el donut rosa y la pizza). Esta excepción no se aplica a otros conjuntos, como **Frutas y verduras**. Cada comida nueva conserva su portada y gráfico individuales, las dos hojas de leyendas del PDF y una copia íntegra del PDF original renombrada con el nombre de la comida.
+
 La subida de archivos no actualiza por sí sola el catálogo de las versiones instaladas: el catálogo está incluido en la app y requiere distribuir una actualización para que aparezcan las entradas nuevas.
 
 ## Primera prueba: Geranio
@@ -86,7 +88,19 @@ La subida de archivos no actualiza por sí sola el catálogo de las versiones in
 - Verificado: carpeta correcta, PDF idéntico por SHA-256 e imágenes idénticas por píxeles.
 - Archivos y manifiesto locales: `out/normal-patterns/perros-jack-russell/`, excluidos de Git.
 
-## Segundo lote de tres categorías
+## Segundo lote de cuatro categorías
+
+### Alimentos / Mini comidas
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-pattern-mini-food; referencia `PAT2154`.
+- Clave: `alimentos-mini-comidas`. Carpeta de Cloudinary: `Alimentos/Mini comidas`, con 19 imágenes.
+- Orden: portada original, gráficos y cajas de colores e hilos. Dieciséis motivos individuales de la página 2, en orden de lectura, y dos cajas de colores y puntadas de las páginas 4 y 5.
+- Cloudinary: `patron-0_adatvw`, `patron-1_hgp5fb`, `patron-2_t8mg1z`, `patron-3_wpn4sq`, `patron-4_pphj0p`, `patron-5_smnpkz`, `patron-6_awvz3m`, `patron-7_vmah28`, `patron-8_obfbua`, `patron-9_qgcfu8`, `patron-10_g8sume`, `patron-11_weassj`, `patron-12_ba6bw3`, `patron-13_ttoxtd`, `patron-14_yxifyk`, `patron-15_uawzvt`, `patron-16_dz209w`, `patron-17_ly1deq`, `patron-18_fkwjlz`.
+- Recortes renderizados a 4800 píxeles de lado largo; gráficos completos, sin división horizontal por su tamaño moderado.
+- WordPress: medio `3088`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-alimentos-mini-comidas.pdf`.
+- Este conjunto se preparó inicialmente como una sola entrada y se retiró del catálogo por indicación de la usuaria. Se utiliza como fuente para las once comidas individuales restantes, conforme a la excepción descrita arriba.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 y todas las imágenes idénticas por píxeles.
+- Archivos originales, recortes, manifiesto y comprobantes locales: `out/normal-patterns/alimentos-mini-comidas/`, excluidos de Git.
 
 ### Cocina / Frutas y verduras
 
@@ -123,3 +137,27 @@ La subida de archivos no actualiza por sí sola el catálogo de las versiones in
 - Nombres en los 55 idiomas; 4 pasos en la app, incluido el PDF.
 - Verificado: carpeta correcta, PDF idéntico por SHA-256 y todas las imágenes idénticas por píxeles.
 - Archivos originales, recortes, manifiesto y comprobantes locales: `out/normal-patterns/modernos-el-beso/`, excluidos de Git.
+
+## Comidas individuales restantes
+
+Excepción solicitada para DMC `PAT2154`: once entradas independientes en Alimentos. No se vuelven a añadir los dos sushi, la hamburguesa, el donut rosa ni la pizza, ya publicados por la usuaria. Frutas y verduras conserva su entrada conjunta.
+
+Cada entrada incluye una portada recortada de la imagen original de DMC, su gráfico y las dos leyendas completas de colores y puntadas. Orden de imágenes: `patron-0`, `patron-1`, `patron-2`, `patron-3`; cinco pasos en la app, incluido el PDF. El PDF es el documento original completo, sin modificar y renombrado para cada comida, siguiendo el procedimiento existente.
+
+| Comida | Clave | Medio WordPress | Cloudinary, en orden |
+| --- | --- | --- | --- |
+| Tortitas | `alimentos-tortitas` | `3092` | `patron-0_d3xnkw`, `patron-1_ikvgov`, `patron-2_ewgt1z`, `patron-3_ofcjxj` |
+| Café | `alimentos-cafe` | `3093` | `patron-0_kypidx`, `patron-1_s6de8d`, `patron-2_qnokqg`, `patron-3_ejesn3` |
+| Taco | `alimentos-taco` | `3094` | `patron-0_ukh72r`, `patron-1_nxsbbx`, `patron-2_gmfjsp`, `patron-3_gjsv5y` |
+| Huevo frito | `alimentos-huevo-frito` | `3095` | `patron-0_k97hpr`, `patron-1_c0zarm`, `patron-2_iq8m33`, `patron-3_vbhkyi` |
+| Perrito caliente | `alimentos-perrito-caliente` | `3096` | `patron-0_azmjke`, `patron-1_gg1psi`, `patron-2_fqyvpt`, `patron-3_u5oypv` |
+| Helado | `alimentos-helado` | `3097` | `patron-0_r3orka`, `patron-1_h31o6w`, `patron-2_gp783q`, `patron-3_oqkrsx` |
+| Tarta | `alimentos-tarta` | `3098` | `patron-0_fwzi76`, `patron-1_slydye`, `patron-2_wdzwfd`, `patron-3_duec8y` |
+| Galleta | `alimentos-galleta` | `3099` | `patron-0_pyrq4d`, `patron-1_aa9hmr`, `patron-2_vefqsa`, `patron-3_opofv3` |
+| Queso | `alimentos-queso` | `3100` | `patron-0_jrv4vz`, `patron-1_vq8bg6`, `patron-2_oydwlv`, `patron-3_cwvv1o` |
+| Refresco | `alimentos-refresco` | `3101` | `patron-0_ga1tnb`, `patron-1_ashzpu`, `patron-2_qwzu4e`, `patron-3_wjlmqg` |
+| Cruasán | `alimentos-cruasan` | `3102` | `patron-0_r7mwfd`, `patron-1_tlzitg`, `patron-2_kotfv0`, `patron-3_mrasvg` |
+
+Carpetas de Cloudinary: `Alimentos/<nombre de la comida>`. PDF: `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-<clave>.pdf`.
+
+Verificación: once carpetas con cuatro imágenes cada una; 44 imágenes idénticas por píxeles a los archivos locales; once PDF idénticos por SHA-256 al original; nombres en los 55 idiomas, claves del catálogo, portadas, orden y cinco pasos comprobados. Manifiestos y comprobantes locales: `out/normal-patterns/<clave>/`, excluidos de Git junto con los archivos descargados y las credenciales.

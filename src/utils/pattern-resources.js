@@ -1,6 +1,72 @@
 const CLOUDINARY_IMAGE_BASE_URL = 'https://res.cloudinary.com/dvuvk6yrw/image/upload';
 
 const PATTERN_PUBLIC_IDS = {
+    'alimentos-tortitas': [
+        'patron-0_d3xnkw',
+        'patron-1_ikvgov',
+        'patron-2_ewgt1z',
+        'patron-3_ofcjxj',
+    ],
+    'alimentos-cafe': [
+        'patron-0_kypidx',
+        'patron-1_s6de8d',
+        'patron-2_qnokqg',
+        'patron-3_ejesn3',
+    ],
+    'alimentos-taco': [
+        'patron-0_ukh72r',
+        'patron-1_nxsbbx',
+        'patron-2_gmfjsp',
+        'patron-3_gjsv5y',
+    ],
+    'alimentos-huevo-frito': [
+        'patron-0_k97hpr',
+        'patron-1_c0zarm',
+        'patron-2_iq8m33',
+        'patron-3_vbhkyi',
+    ],
+    'alimentos-perrito-caliente': [
+        'patron-0_azmjke',
+        'patron-1_gg1psi',
+        'patron-2_fqyvpt',
+        'patron-3_u5oypv',
+    ],
+    'alimentos-helado': [
+        'patron-0_r3orka',
+        'patron-1_h31o6w',
+        'patron-2_gp783q',
+        'patron-3_oqkrsx',
+    ],
+    'alimentos-tarta': [
+        'patron-0_fwzi76',
+        'patron-1_slydye',
+        'patron-2_wdzwfd',
+        'patron-3_duec8y',
+    ],
+    'alimentos-galleta': [
+        'patron-0_pyrq4d',
+        'patron-1_aa9hmr',
+        'patron-2_vefqsa',
+        'patron-3_opofv3',
+    ],
+    'alimentos-queso': [
+        'patron-0_jrv4vz',
+        'patron-1_vq8bg6',
+        'patron-2_oydwlv',
+        'patron-3_cwvv1o',
+    ],
+    'alimentos-refresco': [
+        'patron-0_ga1tnb',
+        'patron-1_ashzpu',
+        'patron-2_qwzu4e',
+        'patron-3_wjlmqg',
+    ],
+    'alimentos-cruasan': [
+        'patron-0_r7mwfd',
+        'patron-1_tlzitg',
+        'patron-2_kotfv0',
+        'patron-3_mrasvg',
+    ],
     'cocina-frutas-y-verduras': [
         'patron-0_yjbrwf',
         'patron-1_jjhvdy',
