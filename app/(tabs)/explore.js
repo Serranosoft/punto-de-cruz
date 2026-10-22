@@ -1,11 +1,11 @@
 import { fonts } from "../../src/utils/fonts";
-import { useState, useMemo, useCallback, useContext } from 'react';
+import { useState, useMemo, useCallback, useContext, useEffect, useRef } from 'react';
 import { View, Text, StyleSheet, TextInput, FlatList, TouchableOpacity, Platform } from 'react-native';
 import { Image } from 'expo-image';
 import { Feather } from '@expo/vector-icons';
 import { LangContext } from '../../src/utils/LangContext';
 import { content } from '../../src/utils/data';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AdBanner from '../../src/components/AdBanner';
@@ -58,12 +58,24 @@ export default function Explore() {
     const { language } = useContext(LangContext);
 
     const router = useRouter();
+    const { category } = useLocalSearchParams();
+    const requestedCategory = Array.isArray(category) ? category[0] : category;
+    const categoryListRef = useRef(null);
     const booksCopy = getPatternBooksCopy(language.locale);
 
-    const [searchQuery, setSearchQuery] = useState("");
-    const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
-
     const allCategories = useMemo(() => content(language), [language, language.locale]);
+    const [searchQuery, setSearchQuery] = useState("");
+    const [activeCategory, setActiveCategory] = useState(() =>
+        allCategories.some(item => item.fetch === requestedCategory) ? requestedCategory : ALL_CATEGORY
+    );
+
+    useEffect(() => {
+        if (!requestedCategory) return;
+
+        setActiveCategory(allCategories.some(item => item.fetch === requestedCategory) ? requestedCategory : ALL_CATEGORY);
+        setSearchQuery('');
+        router.setParams({ category: undefined });
+    }, [requestedCategory, allCategories, router]);
 
     // Flatten all patterns
     const allPatterns = useMemo(() => {
@@ -95,6 +107,15 @@ export default function Explore() {
             ...orderedCategories.map(c => ({ id: c.fetch, name: c.name, isNew: c.isNew }))
         ];
     }, [allCategories, language, language.locale]);
+
+    const scrollToActiveCategory = useCallback(() => {
+        const index = pillCategories.findIndex(item => item.id === activeCategory);
+        if (index >= 0) {
+            categoryListRef.current?.scrollToIndex({ index, animated: true, viewPosition: 0.5 });
+        }
+    }, [activeCategory, pillCategories]);
+
+    useEffect(scrollToActiveCategory, [scrollToActiveCategory]);
 
     // Filter logic
     const filteredPatterns = useMemo(() => {
@@ -166,12 +187,17 @@ export default function Explore() {
 
             <View style={styles.pillsContainer}>
                 <FlatList
+                    ref={categoryListRef}
                     horizontal
                     showsHorizontalScrollIndicator={false}
                     data={pillCategories}
                     keyExtractor={(item) => item.id}
                     extraData={activeCategory + language.locale}
                     contentContainerStyle={styles.pillsScroll}
+                    onContentSizeChange={scrollToActiveCategory}
+                    onScrollToIndexFailed={({ averageItemLength, index }) => {
+                        categoryListRef.current?.scrollToOffset({ offset: averageItemLength * index, animated: true });
+                    }}
                     renderItem={({ item }) => {
                         const isActive = activeCategory === item.id;
                         return (
