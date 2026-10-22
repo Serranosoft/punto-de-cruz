@@ -1,6 +1,37 @@
 const CLOUDINARY_IMAGE_BASE_URL = 'https://res.cloudinary.com/dvuvk6yrw/image/upload';
 
 const PATTERN_PUBLIC_IDS = {
+    'cocina-frutas-y-verduras': [
+        'patron-0_yjbrwf',
+        'patron-1_jjhvdy',
+        'patron-2_sqwsxn',
+        'patron-3_kv5onu',
+        'patron-4_i1llno',
+        'patron-5_xl3xcd',
+        'patron-6_mm52sf',
+        'patron-7_tczyq5',
+        'patron-8_kea8xk',
+        'patron-9_aoqefs',
+        'patron-10_ejw9g1',
+        'patron-11_uimlss',
+        'patron-12_ozedwy',
+        'patron-13_ojxfhc',
+        'patron-14_krqepj',
+        'patron-15_cbvona',
+        'patron-16_q46w8t',
+        'patron-17_pecikf',
+        'patron-18_y7wlqp',
+    ],
+    'sencillo-monte-fuji': [
+        'patron-0_dg4as6',
+        'patron-1_ghh6uj',
+        'patron-2_gd02il',
+    ],
+    'modernos-el-beso': [
+        'patron-0_awnohd',
+        'patron-1_cn9o28',
+        'patron-2_yyppcs',
+    ],
     'navidad-gato-con-luces': [
         'patron-0_qmzz9c',
         'patron-1_msfdka',

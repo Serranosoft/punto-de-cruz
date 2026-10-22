@@ -54,7 +54,14 @@ export function content(language) {
                     image: "https://res.cloudinary.com/dvuvk6yrw/image/upload/Sencillo/Torre Eiffel/patron-5",
                     steps: 5,
                     fetch: "Torre eiffel"
-                }
+                },
+                {
+                    name: language.t("_dataSencilloMonteFuji"),
+                    image: getPatternCover("sencillo-monte-fuji"),
+                    steps: getPatternStepCount("sencillo-monte-fuji"),
+                    fetch: "Monte Fuji",
+                    isNew: true,
+                },
             ]
         },
         {
@@ -149,7 +156,14 @@ export function content(language) {
                     steps: getPatternStepCount("modernos-art-deco"),
                     fetch: "Art deco",
                     isNew: true,
-                }
+                },
+                {
+                    name: language.t("_dataModernosElBeso"),
+                    image: getPatternCover("modernos-el-beso"),
+                    steps: getPatternStepCount("modernos-el-beso"),
+                    fetch: "El beso",
+                    isNew: true,
+                },
             ]
         },
         {
@@ -364,7 +378,14 @@ export function content(language) {
                     image: "https://res.cloudinary.com/dvuvk6yrw/image/upload/v1759225373/cocina/naranjas/patron.jpg",
                     steps: 4,
                     fetch: "Naranjas"
-                }
+                },
+                {
+                    name: language.t("_dataCocinaFrutasYVerduras"),
+                    image: getPatternCover("cocina-frutas-y-verduras"),
+                    steps: getPatternStepCount("cocina-frutas-y-verduras"),
+                    fetch: "Frutas y verduras",
+                    isNew: true,
+                },
             ]
         },
         {

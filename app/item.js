@@ -17,6 +17,9 @@ import PdfDownload from "../src/layout/item/PdfDownload";
 import { getPatternImages } from "../src/utils/pattern-resources";
 
 const PDF_UPLOAD_FOLDERS = {
+    'cocina-frutas-y-verduras': '2026/10',
+    'sencillo-monte-fuji': '2026/10',
+    'modernos-el-beso': '2026/10',
     'modernos-art-deco': '2026/10',
     'animales-pluma-de-arrendajo': '2026/10',
     'navidad-gato-con-luces': '2026/10',

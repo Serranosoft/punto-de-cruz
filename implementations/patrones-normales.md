@@ -85,3 +85,41 @@ La subida de archivos no actualiza por sí sola el catálogo de las versiones in
 - 5 pasos en la app, incluido el PDF; nombres en los 55 idiomas.
 - Verificado: carpeta correcta, PDF idéntico por SHA-256 e imágenes idénticas por píxeles.
 - Archivos y manifiesto locales: `out/normal-patterns/perros-jack-russell/`, excluidos de Git.
+
+## Segundo lote de tres categorías
+
+### Cocina / Frutas y verduras
+
+- Ficha: https://www.dmc.com/ES/es/products/cross-stitch-pattern-mini-fruit-vegetables; referencia `PAT2153`.
+- Clave: `cocina-frutas-y-verduras`. Carpeta de Cloudinary: `Cocina/Frutas y verduras`, con 19 imágenes.
+- Orden: portada original, gráficos y cajas de colores e hilos. Dieciséis motivos individuales de la página 2, en orden de lectura, y dos cajas de colores y puntadas de las páginas 4 y 5.
+- Cloudinary: `patron-0_yjbrwf`, `patron-1_jjhvdy`, `patron-2_sqwsxn`, `patron-3_kv5onu`, `patron-4_i1llno`, `patron-5_xl3xcd`, `patron-6_mm52sf`, `patron-7_tczyq5`, `patron-8_kea8xk`, `patron-9_aoqefs`, `patron-10_ejw9g1`, `patron-11_uimlss`, `patron-12_ozedwy`, `patron-13_ojxfhc`, `patron-14_krqepj`, `patron-15_cbvona`, `patron-16_q46w8t`, `patron-17_pecikf`, `patron-18_y7wlqp`.
+- Recortes renderizados a 4800 píxeles de lado largo; gráficos completos, sin división horizontal por su tamaño moderado.
+- WordPress: medio `3089`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-cocina-frutas-y-verduras.pdf`.
+- Nombres en los 55 idiomas; 20 pasos en la app, incluido el PDF.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 y todas las imágenes idénticas por píxeles.
+- Archivos originales, recortes, manifiesto y comprobantes locales: `out/normal-patterns/cocina-frutas-y-verduras/`, excluidos de Git.
+
+### Sencillo / Monte Fuji
+
+- Ficha: https://www.dmc.com/ES/es/products/mini-cross-stitch-red-fuji; referencia `PAT2184`.
+- Clave: `sencillo-monte-fuji`. Carpeta de Cloudinary: `Sencillo/Monte Fuji`, con 3 imágenes.
+- Orden: portada original, gráficos y cajas de colores e hilos. Gráfico de la página 2 y caja de colores y puntadas de la página 4.
+- Cloudinary: `patron-0_dg4as6`, `patron-1_ghh6uj`, `patron-2_gd02il`.
+- Recortes renderizados a 4800 píxeles de lado largo; gráficos completos, sin división horizontal por su tamaño moderado.
+- WordPress: medio `3090`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-sencillo-monte-fuji.pdf`.
+- Nombres en los 55 idiomas; 4 pasos en la app, incluido el PDF.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 y todas las imágenes idénticas por píxeles.
+- Archivos originales, recortes, manifiesto y comprobantes locales: `out/normal-patterns/sencillo-monte-fuji/`, excluidos de Git.
+
+### Modernos / El beso
+
+- Ficha: https://www.dmc.com/ES/es/products/mini-cross-stitch-the-kiss; referencia `PAT2182`.
+- Clave: `modernos-el-beso`. Carpeta de Cloudinary: `Modernos/El beso`, con 3 imágenes.
+- Orden: portada original, gráficos y cajas de colores e hilos. Gráfico con símbolos de la página 3 y caja de colores y puntadas de la página 5.
+- Cloudinary: `patron-0_awnohd`, `patron-1_cn9o28`, `patron-2_yyppcs`.
+- Recortes renderizados a 4800 píxeles de lado largo; gráficos completos, sin división horizontal por su tamaño moderado.
+- WordPress: medio `3091`, `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-modernos-el-beso.pdf`.
+- Nombres en los 55 idiomas; 4 pasos en la app, incluido el PDF.
+- Verificado: carpeta correcta, PDF idéntico por SHA-256 y todas las imágenes idénticas por píxeles.
+- Archivos originales, recortes, manifiesto y comprobantes locales: `out/normal-patterns/modernos-el-beso/`, excluidos de Git.
