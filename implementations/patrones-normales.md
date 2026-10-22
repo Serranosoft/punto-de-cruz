@@ -2,7 +2,7 @@
 
 Procedimiento indicado por la usuaria y probado con **Flores / Geranio** el 21 de octubre de 2026.
 
-1. Elegir un patrón gratuito de punto de cruz en DMC que no esté ya en `src/utils/data.js`.
+1. Elegir un patrón gratuito de punto de cruz en DMC que no esté ya en `src/utils/data.js`. Comparar también el diseño y la referencia DMC: un título distinto no garantiza que sea un patrón nuevo.
 2. Descargar su PDF desde la sesión de DMC. Conservar el contenido original y renombrarlo como `patron-{categoria}-{patron}.pdf` (minúsculas, sin tildes y con guiones).
 3. Descargar la fotografía de portada de la ficha de DMC. Revisarla visualmente para no confundirla con las fotografías de los materiales. Guardarla como `patron-0`.
 4. Revisar todas las páginas del PDF. Renderizar a alta resolución y recortar únicamente los gráficos del patrón, sin los encabezados, instrucciones ni pies de página. Mantener completos los símbolos y las anotaciones del gráfico. Si un gráfico es muy grande, dividirlo por la mitad horizontalmente y ordenar primero la parte superior y después la inferior.
@@ -13,6 +13,8 @@ Procedimiento indicado por la usuaria y probado con **Flores / Geranio** el 21 d
 9. Verificar los archivos publicados, el orden de las imágenes y las traducciones. `data.js` ya añade un paso adicional para descargar el PDF: no sumarlo otra vez al número de imágenes.
 
 Excepción solicitada por la usuaria para **Mini comidas**: publicar cada comida como entrada individual. Omitir los cinco motivos ya publicados (las dos piezas de sushi, la hamburguesa, el donut rosa y la pizza). Esta excepción no se aplica a otros conjuntos, como **Frutas y verduras**. Cada comida nueva conserva su portada y gráfico individuales, las dos hojas de leyendas del PDF y una copia íntegra del PDF original renombrada con el nombre de la comida.
+
+Duplicados de Halloween identificados por la usuaria: **Spooky Season (`PAT1922`) corresponde a Gorro de bruja** y **Wicked Cute (`PAT1923`) corresponde a Fantasma**. No volver a importarlos.
 
 La subida de archivos no actualiza por sí sola el catálogo de las versiones instaladas: el catálogo está incluido en la app y requiere distribuir una actualización para que aparezcan las entradas nuevas.
 
@@ -161,3 +163,31 @@ Cada entrada incluye una portada recortada de la imagen original de DMC, su grá
 Carpetas de Cloudinary: `Alimentos/<nombre de la comida>`. PDF: `https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-<clave>.pdf`.
 
 Verificación: once carpetas con cuatro imágenes cada una; 44 imágenes idénticas por píxeles a los archivos locales; once PDF idénticos por SHA-256 al original; nombres en los 55 idiomas, claves del catálogo, portadas, orden y cinco pasos comprobados. Manifiestos y comprobantes locales: `out/normal-patterns/<clave>/`, excluidos de Git junto con los archivos descargados y las credenciales.
+
+## Lote de ocho patrones de Halloween
+
+Ocho patrones añadidos a la categoría Halloween el 22 de octubre de 2026, conservando sus tres entradas anteriores. Spooky Season y Wicked Cute quedan excluidos.
+
+Orden por patrón: portada original de la ficha DMC (`patron-0`); mitad superior e inferior del gráfico en color (`patron-1` y `patron-2`); mitad superior e inferior del gráfico con símbolos (`patron-3` y `patron-4`); cajas de punto de cruz y de otras puntadas (`patron-5` y `patron-6`). Los cortes se alinean con la cuadrícula y comparten una fila de píxeles para conservar la línea de unión. Los tres gráficos con textos se giran 90° para leerlos en la misma orientación que su portada. Son siete imágenes y ocho pasos en la app, incluido el PDF original completo y renombrado, sin modificar.
+
+| Patrón DMC | Nombre en español | Referencia | Clave | Medio WordPress |
+| --- | --- | --- | --- | --- |
+| Too Cute to Spook | Demasiado adorable para asustar | `PAT1920` | `halloween-too-cute-to-spook` | `3132` |
+| One Cool Ghoul | Fantasma genial | `PAT1921` | `halloween-one-cool-ghoul` | `3133` |
+| Ghoul Gang | Pandilla de fantasmas | `PAT1924` | `halloween-ghoul-gang` | `3134` |
+| Calavera de animal | Calavera de animal | `PAT1768` | `halloween-calavera-de-animal` | `3135` |
+| Pitón silbante | Pitón silbante | `PAT1767` | `halloween-piton-silbante` | `3136` |
+| Calavera con flores | Calavera con flores | `PAT1770` | `halloween-calavera-con-flores` | `3137` |
+| Gato esqueleto | Gato esqueleto | `PAT1769` | `halloween-gato-esqueleto` | `3138` |
+| Peace | Paz | `PAT0796` | `halloween-peace` | `3139` |
+
+- **Too Cute to Spook**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-too-cute-to-spook; carpeta `Halloween/Too Cute to Spook`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-too-cute-to-spook.pdf. Cloudinary, en orden: `patron-0_yyck59`, `patron-1_seb7oj`, `patron-2_tricof`, `patron-3_evi8jk`, `patron-4_vuihdy`, `patron-5_csr9og`, `patron-6_ztkvjj`.
+- **One Cool Ghoul**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-one-cool-ghoul; carpeta `Halloween/One Cool Ghoul`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-one-cool-ghoul.pdf. Cloudinary, en orden: `patron-0_avesjw`, `patron-1_hcdst2`, `patron-2_v3myyh`, `patron-3_psjazp`, `patron-4_rnw3it`, `patron-5_a76oem`, `patron-6_rjaz5y`.
+- **Ghoul Gang**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-ghoul-gang; carpeta `Halloween/Ghoul Gang`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-ghoul-gang.pdf. Cloudinary, en orden: `patron-0_hptgvr`, `patron-1_c1zjiu`, `patron-2_hebpcl`, `patron-3_craoce`, `patron-4_hdhvid`, `patron-5_nac7d3`, `patron-6_os3llg`.
+- **Calavera de animal**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-animal-skull; carpeta `Halloween/Calavera de animal`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-calavera-de-animal.pdf. Cloudinary, en orden: `patron-0_wuiip4`, `patron-1_h0flzu`, `patron-2_b8xf6o`, `patron-3_jt2qki`, `patron-4_eib0ld`, `patron-5_mk3qkq`, `patron-6_aatuwf`.
+- **Pitón silbante**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-hissing-python; carpeta `Halloween/Pitón silbante`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-piton-silbante.pdf. Cloudinary, en orden: `patron-0_ze8f1q`, `patron-1_oynjf0`, `patron-2_ngbdzh`, `patron-3_sadghj`, `patron-4_gps5wd`, `patron-5_feq6iw`, `patron-6_elxnuv`.
+- **Calavera con flores**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-wild-skull; carpeta `Halloween/Calavera con flores`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-calavera-con-flores.pdf. Cloudinary, en orden: `patron-0_jnowa6`, `patron-1_lzvpgo`, `patron-2_yiu9uw`, `patron-3_i6wy8e`, `patron-4_t9drbi`, `patron-5_kobnv6`, `patron-6_jifrv6`.
+- **Gato esqueleto**: ficha https://www.dmc.com/ES/es/products/cross-stitch-pattern-skeletal-cat; carpeta `Halloween/Gato esqueleto`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-gato-esqueleto.pdf. Cloudinary, en orden: `patron-0_rgvffj`, `patron-1_zisxu6`, `patron-2_yoh0sx`, `patron-3_mneiya`, `patron-4_ss01c8`, `patron-5_wcztc7`, `patron-6_zbadtt`.
+- **Peace**: ficha https://www.dmc.com/ES/es/products/peace; carpeta `Halloween/Peace`; PDF https://mollydigital.manu-scholz.com/wp-content/uploads/2026/10/patron-halloween-peace.pdf. Cloudinary, en orden: `patron-0_fkgfep`, `patron-1_vyahiv`, `patron-2_jn6k8b`, `patron-3_opqm17`, `patron-4_qy66hm`, `patron-5_bjytub`, `patron-6_wzz6es`.
+
+Verificado: ocho carpetas con siete imágenes cada una; 56 imágenes idénticas por píxeles a los archivos preparados; ocho PDF idénticos por SHA-256 al original; nombres en los 55 idiomas; claves, portadas, orden y ocho pasos correctos. Manifiestos, comprobantes y archivos locales: `out/normal-patterns/<clave>/`, excluidos de Git. Las credenciales y los enlaces privados temporales no se añaden al repositorio.

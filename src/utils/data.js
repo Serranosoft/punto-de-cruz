@@ -333,6 +333,62 @@ export function content(language) {
                     steps: 8,
                     fetch: "Gorro de Bruja"
                 },
+                {
+                    name: language.t("_dataHalloweenTooCuteToSpook"),
+                    image: getPatternCover("halloween-too-cute-to-spook"),
+                    steps: getPatternStepCount("halloween-too-cute-to-spook"),
+                    fetch: "Too Cute to Spook",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenOneCoolGhoul"),
+                    image: getPatternCover("halloween-one-cool-ghoul"),
+                    steps: getPatternStepCount("halloween-one-cool-ghoul"),
+                    fetch: "One Cool Ghoul",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenGhoulGang"),
+                    image: getPatternCover("halloween-ghoul-gang"),
+                    steps: getPatternStepCount("halloween-ghoul-gang"),
+                    fetch: "Ghoul Gang",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenCalaveraDeAnimal"),
+                    image: getPatternCover("halloween-calavera-de-animal"),
+                    steps: getPatternStepCount("halloween-calavera-de-animal"),
+                    fetch: "Calavera de animal",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenPitonSilbante"),
+                    image: getPatternCover("halloween-piton-silbante"),
+                    steps: getPatternStepCount("halloween-piton-silbante"),
+                    fetch: "Piton silbante",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenCalaveraConFlores"),
+                    image: getPatternCover("halloween-calavera-con-flores"),
+                    steps: getPatternStepCount("halloween-calavera-con-flores"),
+                    fetch: "Calavera con flores",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenGatoEsqueleto"),
+                    image: getPatternCover("halloween-gato-esqueleto"),
+                    steps: getPatternStepCount("halloween-gato-esqueleto"),
+                    fetch: "Gato esqueleto",
+                    isNew: true,
+                },
+                {
+                    name: language.t("_dataHalloweenPeace"),
+                    image: getPatternCover("halloween-peace"),
+                    steps: getPatternStepCount("halloween-peace"),
+                    fetch: "Peace",
+                    isNew: true,
+                },
             ]
         },
         {

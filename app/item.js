@@ -17,6 +17,14 @@ import PdfDownload from "../src/layout/item/PdfDownload";
 import { getPatternImages } from "../src/utils/pattern-resources";
 
 const PDF_UPLOAD_FOLDERS = {
+    'halloween-too-cute-to-spook': '2026/10',
+    'halloween-one-cool-ghoul': '2026/10',
+    'halloween-ghoul-gang': '2026/10',
+    'halloween-calavera-de-animal': '2026/10',
+    'halloween-piton-silbante': '2026/10',
+    'halloween-calavera-con-flores': '2026/10',
+    'halloween-gato-esqueleto': '2026/10',
+    'halloween-peace': '2026/10',
     'alimentos-tortitas': '2026/10',
     'alimentos-cafe': '2026/10',
     'alimentos-taco': '2026/10',
