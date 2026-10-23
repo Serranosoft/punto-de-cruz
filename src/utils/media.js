@@ -25,19 +25,21 @@ export async function convertToPdf(image) {
 };
 
 
-/** Encargado de solicitar los permisos necesarios para almacenar el resultado en la galería del dispositivo */
+/** Guarda la conversión solicitando únicamente acceso de escritura cuando es necesario. */
 export async function requestPermissions(conversion, messages) {
     try {
-        // iOS only needs add-only access here. Requesting read access exposes the
-        // user's whole library and prevents the write-only save flow from working
-        // as intended when access is limited.
-        const writeOnly = Platform.OS === "ios";
-        const { status } = await MediaLibrary.requestPermissionsAsync(writeOnly, ["photo"]);
-        if (status === "granted") {
-            await save(conversion, messages);
-        } else {
-            showMessage(messages.PERMISSION_DENIED);
+        // Android 13+ can insert our own images through MediaStore without
+        // permission to read the user's photos. Older Android and iOS use
+        // write-only access; never request general gallery access here.
+        const canSaveWithoutPermission = Platform.OS === "android" && Number(Platform.Version) >= 33;
+        if (!canSaveWithoutPermission) {
+            const { status } = await MediaLibrary.requestPermissionsAsync(true, []);
+            if (status !== "granted") {
+                showMessage(messages.PERMISSION_DENIED);
+                return;
+            }
         }
+        await save(conversion, messages);
     } catch (error) {
         console.warn("Could not request media-library permission", error);
         showMessage(messages.PERMISSION_DENIED);
@@ -53,13 +55,9 @@ async function save(conversion, messages) {
             return;
         }
 
-        const asset = await MediaLibrary.createAssetAsync(conversion);
-        let album = await MediaLibrary.getAlbumAsync(messages.ALBUM_NAME);
-        if (!album) {
-            album = await MediaLibrary.createAlbumAsync(messages.ALBUM_NAME, asset, false);
-        } else {
-            await MediaLibrary.addAssetsToAlbumAsync([asset], album, false);
-        }
+        // Insert the local file directly into its destination album. Looking up
+        // existing albums/assets first would require broad read permissions.
+        await MediaLibrary.createAlbumAsync(messages.ALBUM_NAME, undefined, false, conversion);
         showMessage(messages.SUCCESS);
 
     } catch (error) {
