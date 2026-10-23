@@ -12,7 +12,7 @@ module.exports = function withAndroidResourceLocales(config) {
 
     let foundResourceConfigurations = false;
     gradleConfig.modResults.contents = gradleConfig.modResults.contents.replace(
-      /resourceConfigurations\s*\+=\s*\[[^\]]*\]/,
+      /resourceConfigurations\s*\+=\s*\[[^\]]*\]/g,
       (resourceConfigurations) => {
         foundResourceConfigurations = true;
         return resourceConfigurations.replace(
