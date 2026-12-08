@@ -52,6 +52,7 @@ yarn-error.*
 /tmp/wordpress-importer-tests/
 /tmp/pattern-book-sort-export/
 /tmp/firebase-cli/
+/tmp/ump-export/
 /tmp/build-android-*.ps1
 /tmp/build-v*-backup/
 

@@ -6,7 +6,7 @@ const { transformSync } = require('@babel/core');
 
 function loadService(service, consent = null) {
     const calls = [];
-    const state = { consent, failRead: false, failWrite: false, failEnable: false };
+    const state = { consent, umpValue: null, failRead: false, failWrite: false, failEnable: false };
     const instance = {};
     const storage = {
         async getItem(key) {
@@ -45,6 +45,19 @@ function loadService(service, consent = null) {
     new Function('require', 'module', 'exports', code)(name => {
         if (name === '@react-native-async-storage/async-storage') return storage;
         if (name === `@react-native-firebase/${service === 'analytics' ? service : 'crashlytics'}`) return sdk;
+        if (name === './ump-consent') return {
+            getAnalyticsStorageValue: async () => state.umpValue,
+        };
+        if (name === './analytics-consent-policy') {
+            const policyFilename = path.resolve(__dirname, '../src/utils/analytics-consent-policy.js');
+            const { code: policyCode } = transformSync(fs.readFileSync(policyFilename, 'utf8'), {
+                filename: policyFilename, configFile: false, babelrc: false,
+                plugins: ['@babel/plugin-transform-modules-commonjs'],
+            });
+            const policyModule = { exports: {} };
+            new Function('module', 'exports', policyCode)(policyModule, policyModule.exports);
+            return policyModule.exports;
+        }
         throw new Error(`Unexpected dependency: ${name}`);
     }, module, module.exports);
     return { api: module.exports, calls, state };
@@ -126,16 +139,43 @@ test('Analytics sends no events before acceptance or after revocation', async ()
     assert.deepEqual(calls, []);
 });
 
-test('Analytics never grants advertising consent', async () => {
+test('Analytics leaves advertising consent to AdMob', async () => {
     const { api, calls } = loadService('analytics', 'granted');
     await api.initializeAnalytics();
     await api.updateAnalyticsConsent(false);
     await api.updateAnalyticsConsent(true);
     for (const [, consent] of calls.filter(call => call[0] === 'consent')) {
-        assert.equal(consent.ad_storage, false);
-        assert.equal(consent.ad_user_data, false);
-        assert.equal(consent.ad_personalization, false);
+        assert.deepEqual(Object.keys(consent), ['analytics_storage']);
     }
+});
+
+for (const [umpValue, shouldEnable] of [
+    ['1', true], ['2', false], ['3', true], ['0', false], ['4', false], [null, false],
+]) {
+    test(`Analytics follows AdMob analytics_storage ${umpValue}`, async () => {
+        const { api, calls, state } = loadService('analytics');
+        state.umpValue = umpValue;
+        await api.initializeAnalytics(true);
+        const result = await api.syncAnalyticsFromAdMobConsent();
+        assert.equal(result.enabled, shouldEnable);
+        assert.equal(calls.some(call => call[0] === 'collect' && call[1]), shouldEnable);
+    });
+}
+
+test('AdMob refusal overrides a previous Analytics acceptance', async () => {
+    const { api, state } = loadService('analytics', 'granted');
+    state.umpValue = '2';
+    await api.initializeAnalytics(true);
+    const result = await api.syncAnalyticsFromAdMobConsent();
+    assert.equal(result.enabled, false);
+});
+
+test('An explicit Analytics opt-out persists when AdMob permits analytics', async () => {
+    const { api, state } = loadService('analytics', 'denied');
+    state.umpValue = '1';
+    await api.initializeAnalytics(true);
+    const result = await api.syncAnalyticsFromAdMobConsent();
+    assert.equal(result.enabled, false);
 });
 
 test('Analytics cannot log events when native initialization fails', async () => {

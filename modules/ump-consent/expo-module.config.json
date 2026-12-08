@@ -1,0 +1,6 @@
+{
+  "platforms": ["android"],
+  "android": {
+    "modules": ["com.paulaymanu113.umpconsent.UmpConsentModule"]
+  }
+}

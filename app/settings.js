@@ -35,8 +35,12 @@ export default function Settings() {
                     <View style={styles.privacyBox}>
                         <Text style={[ui.h4, ui.black]}>{spanish ? 'Estadísticas de uso' : 'Usage analytics'}</Text>
                         <Text style={[ui.text, ui.black]}>{spanish
-                            ? 'Con tu permiso, medimos pantallas, búsquedas y acciones de la app sin enviar lo que escribes, fotos ni datos de tu inventario. Puedes cambiar tu elección cuando quieras.'
-                            : 'With your permission, we measure screens, searches and app actions without sending what you type, photos or inventory data. You can change your choice at any time.'}</Text>
+                            ? (Platform.OS === 'android'
+                                ? 'En Android usamos la decisión de estadísticas del formulario de AdMob. Fuera de las regiones donde se exige consentimiento, las estadísticas pueden estar activadas inicialmente. Puedes desactivarlas aquí cuando quieras. No enviamos términos de búsqueda, fotos ni datos de tu inventario.'
+                                : 'Con tu permiso, medimos pantallas, búsquedas y acciones de la app sin enviar lo que escribes, fotos ni datos de tu inventario. Puedes cambiar tu elección cuando quieras.')
+                            : (Platform.OS === 'android'
+                                ? 'On Android, the AdMob form controls analytics consent. Outside regions that require consent, analytics may start enabled. You can turn it off here at any time. We do not send search terms, photos or inventory data.'
+                                : 'With your permission, we measure screens, searches and app actions without sending what you type, photos or inventory data. You can change your choice at any time.')}</Text>
                         <View style={styles.row}>
                             <Text style={[ui.text, ui.black]}>{spanish ? 'Permitir estadísticas de uso' : 'Allow usage analytics'}</Text>
                             <Switch

@@ -1,0 +1,15 @@
+plugins {
+  id 'com.android.library'
+  id 'expo-module-gradle-plugin'
+}
+
+group = 'com.paulaymanu113.umpconsent'
+version = '1.0.0'
+
+android {
+  namespace 'com.paulaymanu113.umpconsent'
+}
+
+dependencies {
+  implementation 'androidx.preference:preference:1.2.1'
+}

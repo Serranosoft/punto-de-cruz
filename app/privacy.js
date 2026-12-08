@@ -11,7 +11,7 @@ import { CrashReportingContext } from '../src/utils/CrashReportingContext';
 const policy = {
     es: {
         title: 'Privacidad y datos',
-        updated: 'Última actualización: 30 de octubre de 2026',
+        updated: 'Última actualización: 8 de diciembre de 2026',
         intro: 'Punto de Cruz no requiere una cuenta y no vende datos personales. Esta política explica qué información utiliza la aplicación y con qué finalidad.',
         sections: [
             ['Datos guardados en el dispositivo', 'Las preferencias de idioma y notificaciones, el progreso, los logros y el inventario se guardan localmente en el dispositivo. No se asocian a una cuenta remota.'],
@@ -23,6 +23,7 @@ const policy = {
         ],
         analyticsTitle: 'Estadísticas de uso',
         analyticsBody: 'Solo si lo aceptas, Firebase Analytics registra las pantallas visitadas, el uso de búsquedas y acciones de la app. No enviamos lo que escribes, fotos, nombres de patrones ni datos de tu inventario. Puedes cambiar tu elección aquí o en Ajustes cuando quieras.',
+        analyticsBodyAndroid: 'En Android, el consentimiento de AdMob determina si Firebase Analytics registra pantallas, búsquedas y acciones. En regiones donde no se exige consentimiento puede estar activado inicialmente. No enviamos lo que escribes, fotos, nombres de patrones ni datos del inventario. Puedes desactivarlo aquí o en Ajustes.',
         analyticsToggle: 'Permitir estadísticas de uso',
         crashTitle: 'Informes de errores',
         crashBody: 'Si lo autorizas, Firebase Crashlytics recibe informes cuando la aplicación falla. Pueden incluir el mensaje del error, la versión de la app, el modelo y sistema del dispositivo e identificadores de instalación. No añadimos fotos ni datos del inventario a estos informes. Puedes retirar tu permiso aquí; el cambio puede requerir reiniciar la app.',
@@ -32,7 +33,7 @@ const policy = {
     },
     en: {
         title: 'Privacy and Data',
-        updated: 'Last updated: October 30, 2026',
+        updated: 'Last updated: December 8, 2026',
         intro: 'Punto de Cruz does not require an account and does not sell personal data. This policy explains what information the app uses and why.',
         sections: [
             ['Data stored on the device', 'Language and notification preferences, progress, achievements, and inventory are stored locally on the device. They are not linked to a remote account.'],
@@ -44,6 +45,7 @@ const policy = {
         ],
         analyticsTitle: 'Usage analytics',
         analyticsBody: 'Only if you accept, Firebase Analytics records visited screens, search use and app actions. We do not send what you type, photos, pattern names or inventory data. You can change your choice here or in Settings at any time.',
+        analyticsBodyAndroid: 'On Android, the AdMob consent form determines whether Firebase Analytics records screens, search use and app actions. It may start enabled in regions where consent is not required. We do not send search terms, photos, pattern names or inventory data. You can turn it off here or in Settings.',
         analyticsToggle: 'Allow usage analytics',
         crashTitle: 'Crash reports',
         crashBody: 'If you allow it, Firebase Crashlytics receives reports when the app crashes. They may include the error message, app version, device model and operating system, and installation identifiers. We do not add photos or inventory data to these reports. You can withdraw permission here; the change may require restarting the app.',
@@ -100,7 +102,7 @@ export default function Privacy() {
                 {Platform.OS !== 'web' && (
                     <View style={styles.section}>
                         <Text style={styles.sectionTitle}>{copy.analyticsTitle}</Text>
-                        <Text style={styles.body}>{copy.analyticsBody}</Text>
+                        <Text style={styles.body}>{Platform.OS === 'android' ? copy.analyticsBodyAndroid : copy.analyticsBody}</Text>
                         <View style={styles.analyticsRow}>
                             <Text style={[styles.body, styles.analyticsLabel]}>{copy.analyticsToggle}</Text>
                             <Switch

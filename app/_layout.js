@@ -19,7 +19,7 @@ import Toast from 'react-native-toast-message';
 import { AchievementsProvider } from '../src/utils/AchievementsContext';
 import { AnalyticsContext } from '../src/utils/AnalyticsContext';
 import AnalyticsScreenTracker from '../src/components/AnalyticsScreenTracker';
-import { initializeAnalytics, updateAnalyticsConsent } from '../src/utils/analytics';
+import { getAnalyticsStorageValue, initializeAnalytics, syncAnalyticsFromAdMobConsent, updateAnalyticsConsent } from '../src/utils/analytics';
 import { CrashReportingContext } from '../src/utils/CrashReportingContext';
 import { initializeCrashReporting, updateCrashReportingConsent } from '../src/utils/crash-reporting';
 
@@ -48,32 +48,48 @@ export default function Layout() {
     const [analyticsReady, setAnalyticsReady] = useState(false);
     const [analyticsDecided, setAnalyticsDecided] = useState(true);
     const [analyticsPromptDone, setAnalyticsPromptDone] = useState(false);
+    const analyticsInitializationRef = useRef(Promise.resolve());
     const [crashReportingEnabled, setCrashReportingEnabled] = useState(false);
     const [crashReportingReady, setCrashReportingReady] = useState(false);
     const [crashReportingDecided, setCrashReportingDecided] = useState(true);
 
     useEffect(() => {
         let mounted = true;
-        initializeAnalytics()
+        const initialization = initializeAnalytics(Platform.OS === 'android');
+        analyticsInitializationRef.current = initialization;
+        initialization
             .then(({ enabled, decided }) => {
                 if (mounted) {
                     setAnalyticsEnabled(enabled);
-                    setAnalyticsDecided(decided);
-                    setAnalyticsPromptDone(decided);
+                    if (Platform.OS === 'ios') {
+                        setAnalyticsDecided(decided);
+                        setAnalyticsPromptDone(decided);
+                    }
                 }
             })
             .catch(error => {
                 console.warn('[analytics] initialization_failed', error);
-                if (mounted) setAnalyticsPromptDone(true);
+                if (mounted && Platform.OS === 'ios') setAnalyticsPromptDone(true);
             })
             .finally(() => { if (mounted) setAnalyticsReady(true); });
         return () => { mounted = false; };
     }, []);
 
     const changeAnalyticsConsent = useCallback(async allow => {
+        if (allow && Platform.OS === 'android' && await getAnalyticsStorageValue() === '2') {
+            await adsHandlerRef.current?.showPrivacyOptionsForm();
+            if (await getAnalyticsStorageValue() === '2') return;
+        }
         await updateAnalyticsConsent(allow);
         setAnalyticsEnabled(allow);
-        setAnalyticsDecided(true);
+        if (Platform.OS === 'ios') setAnalyticsDecided(true);
+    }, []);
+
+    const syncAdMobAnalyticsConsent = useCallback(async () => {
+        if (Platform.OS !== 'android') return;
+        await analyticsInitializationRef.current;
+        const { enabled } = await syncAnalyticsFromAdMobConsent();
+        setAnalyticsEnabled(enabled);
     }, []);
 
     useEffect(() => {
@@ -82,7 +98,7 @@ export default function Layout() {
             .then(({ enabled, decided }) => {
                 if (mounted) {
                     setCrashReportingEnabled(enabled);
-                    setCrashReportingDecided(decided);
+                    if (Platform.OS === 'ios') setCrashReportingDecided(decided);
                 }
             })
             .catch(error => console.warn('[crashlytics] initialization_failed', error))
@@ -93,11 +109,11 @@ export default function Layout() {
     const changeCrashReportingConsent = useCallback(async allow => {
         await updateCrashReportingConsent(allow);
         setCrashReportingEnabled(allow);
-        setCrashReportingDecided(true);
+        if (Platform.OS === 'ios') setCrashReportingDecided(true);
     }, []);
 
     useEffect(() => {
-        if (Platform.OS === 'web' || !analyticsReady || analyticsDecided || !langRdy || !adsBootstrapComplete) return;
+        if (Platform.OS !== 'ios' || !analyticsReady || analyticsDecided || !langRdy || !adsBootstrapComplete) return;
         setAnalyticsDecided(true);
         const spanish = language.startsWith('es');
         Alert.alert(
@@ -114,7 +130,7 @@ export default function Layout() {
     }, [analyticsReady, analyticsDecided, langRdy, adsBootstrapComplete, language, changeAnalyticsConsent]);
 
     useEffect(() => {
-        if (Platform.OS === 'web' || !crashReportingReady || crashReportingDecided || !analyticsPromptDone || !langRdy || !adsBootstrapComplete) return;
+        if (Platform.OS !== 'ios' || !crashReportingReady || crashReportingDecided || !analyticsPromptDone || !langRdy || !adsBootstrapComplete) return;
         setCrashReportingDecided(true);
         const spanish = language.startsWith('es');
         Alert.alert(
@@ -221,14 +237,17 @@ export default function Layout() {
                         <AnalyticsContext.Provider value={analyticsContextValue}>
                             <CrashReportingContext.Provider value={crashReportingContextValue}>
                                 <AchievementsProvider>
-                                    <AdsHandler
-                                        ref={adsHandlerRef}
-                                        adRequestOptions={adRequestOptions}
-                                        setAdRequestOptions={setAdRequestOptions}
-                                        setAdsLoaded={setAdsLoaded}
-                                        setPrivacyOptionsRequired={setPrivacyOptionsRequired}
-                                        onColdStartComplete={completeAdsBootstrap}
-                                    />
+                                    {analyticsReady && (
+                                        <AdsHandler
+                                            ref={adsHandlerRef}
+                                            adRequestOptions={adRequestOptions}
+                                            setAdRequestOptions={setAdRequestOptions}
+                                            setAdsLoaded={setAdsLoaded}
+                                            setPrivacyOptionsRequired={setPrivacyOptionsRequired}
+                                            onColdStartComplete={completeAdsBootstrap}
+                                            onConsentResolved={syncAdMobAnalyticsConsent}
+                                        />
+                                    )}
                                     <GestureHandlerRootView style={styles.wrapper}>
                                         <AnalyticsScreenTracker />
                                         <Stack>

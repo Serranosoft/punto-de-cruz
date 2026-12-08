@@ -7,26 +7,40 @@ import {
     setAnalyticsCollectionEnabled,
     setConsent,
 } from '@react-native-firebase/analytics';
+import { getAnalyticsStorageValue } from './ump-consent';
+import { shouldCollectAnalytics } from './analytics-consent-policy';
 
 const PREFERENCE_KEY = 'analytics_consent';
 let enabled = false;
 
-export async function initializeAnalytics() {
+export async function initializeAnalytics(deferToAdMob = false) {
     enabled = false;
     const analytics = getAnalytics();
     await setAnalyticsCollectionEnabled(analytics, false);
     const savedConsent = await AsyncStorage.getItem(PREFERENCE_KEY);
-    const shouldEnable = savedConsent === 'granted';
+    const shouldEnable = !deferToAdMob && savedConsent === 'granted';
     await setConsent(analytics, {
         analytics_storage: shouldEnable,
-        ad_storage: false,
-        ad_user_data: false,
-        ad_personalization: false,
     });
     await setAnalyticsCollectionEnabled(analytics, shouldEnable);
     enabled = shouldEnable;
     return { enabled, decided: savedConsent === 'granted' || savedConsent === 'denied' };
 }
+
+export async function syncAnalyticsFromAdMobConsent() {
+    const umpValue = await getAnalyticsStorageValue();
+    const savedChoice = await AsyncStorage.getItem(PREFERENCE_KEY);
+    const shouldEnable = shouldCollectAnalytics(umpValue, savedChoice);
+    const analytics = getAnalytics();
+    if (!shouldEnable) enabled = false;
+    await setConsent(analytics, { analytics_storage: shouldEnable });
+    await setAnalyticsCollectionEnabled(analytics, shouldEnable);
+    if (!shouldEnable) await resetAnalyticsData(analytics);
+    enabled = shouldEnable;
+    return { enabled, umpValue };
+}
+
+export { getAnalyticsStorageValue };
 
 export async function updateAnalyticsConsent(allow) {
     const analytics = getAnalytics();
@@ -35,9 +49,6 @@ export async function updateAnalyticsConsent(allow) {
         await AsyncStorage.setItem(PREFERENCE_KEY, 'granted');
         await setConsent(analytics, {
             analytics_storage: true,
-            ad_storage: false,
-            ad_user_data: false,
-            ad_personalization: false,
         });
         await setAnalyticsCollectionEnabled(analytics, true);
         enabled = true;
@@ -50,9 +61,6 @@ export async function updateAnalyticsConsent(allow) {
             await setAnalyticsCollectionEnabled(analytics, false);
             await setConsent(analytics, {
                 analytics_storage: false,
-                ad_storage: false,
-                ad_user_data: false,
-                ad_personalization: false,
             });
             await resetAnalyticsData(analytics);
         }

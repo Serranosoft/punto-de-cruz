@@ -117,6 +117,7 @@ const AdsHandler = forwardRef((props, ref) => {
                 await AdsConsent.loadAndShowConsentFormIfRequired();
                 consentInfo = await AdsConsent.getConsentInfo();
                 updatePrivacyOptionsState(consentInfo);
+                await syncFirebaseAnalyticsConsent();
 
                 if (Platform.OS === "ios") {
                     await requestTrackingIfNeeded();
@@ -133,6 +134,7 @@ const AdsHandler = forwardRef((props, ref) => {
                 } catch (consentInfoError) {
                     console.warn("[ads] cached_consent_unavailable", getErrorDetails(consentInfoError));
                 }
+                await syncFirebaseAnalyticsConsent();
 
                 if (!cancelled) {
                     try {
@@ -183,6 +185,14 @@ const AdsHandler = forwardRef((props, ref) => {
         const isRequired = consentInfo?.privacyOptionsRequirementStatus ===
             AdsConsentPrivacyOptionsRequirementStatus.REQUIRED;
         props.setPrivacyOptionsRequired(isRequired);
+    }
+
+    async function syncFirebaseAnalyticsConsent() {
+        try {
+            await props.onConsentResolved?.();
+        } catch (error) {
+            console.warn("[ads] analytics_consent_sync_failed", getErrorDetails(error));
+        }
     }
 
     async function syncAdRequestOptionsWithConsent() {
@@ -661,6 +671,7 @@ const AdsHandler = forwardRef((props, ref) => {
     async function showPrivacyOptionsForm() {
         const consentInfo = await AdsConsent.showPrivacyOptionsForm();
         updatePrivacyOptionsState(consentInfo);
+        await syncFirebaseAnalyticsConsent();
 
         if (consentInfo.canRequestAds) {
             await startGoogleMobileAdsSDK();
