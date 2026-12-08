@@ -1,5 +1,5 @@
 import { Stack } from "expo-router";
-import { ActivityIndicator, Image, View, StyleSheet } from "react-native";
+import { ActivityIndicator, Alert, Image, Platform, View, StyleSheet } from "react-native";
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useCallback, useEffect, useState, useMemo, useRef } from "react";
@@ -17,6 +17,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { userPreferences } from "../src/utils/user-preferences";
 import Toast from 'react-native-toast-message';
 import { AchievementsProvider } from '../src/utils/AchievementsContext';
+import { AnalyticsContext } from '../src/utils/AnalyticsContext';
+import AnalyticsScreenTracker from '../src/components/AnalyticsScreenTracker';
+import { initializeAnalytics, updateAnalyticsConsent } from '../src/utils/analytics';
+import { CrashReportingContext } from '../src/utils/CrashReportingContext';
+import { initializeCrashReporting, updateCrashReportingConsent } from '../src/utils/crash-reporting';
 
 export default function Layout() {
 
@@ -39,6 +44,103 @@ export default function Layout() {
     const [privacyOptionsRequired, setPrivacyOptionsRequired] = useState(false);
     const [adsBootstrapComplete, setAdsBootstrapComplete] = useState(false);
     const adsHandlerRef = useRef(null);
+    const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+    const [analyticsReady, setAnalyticsReady] = useState(false);
+    const [analyticsDecided, setAnalyticsDecided] = useState(true);
+    const [analyticsPromptDone, setAnalyticsPromptDone] = useState(false);
+    const [crashReportingEnabled, setCrashReportingEnabled] = useState(false);
+    const [crashReportingReady, setCrashReportingReady] = useState(false);
+    const [crashReportingDecided, setCrashReportingDecided] = useState(true);
+
+    useEffect(() => {
+        let mounted = true;
+        initializeAnalytics()
+            .then(({ enabled, decided }) => {
+                if (mounted) {
+                    setAnalyticsEnabled(enabled);
+                    setAnalyticsDecided(decided);
+                    setAnalyticsPromptDone(decided);
+                }
+            })
+            .catch(error => {
+                console.warn('[analytics] initialization_failed', error);
+                if (mounted) setAnalyticsPromptDone(true);
+            })
+            .finally(() => { if (mounted) setAnalyticsReady(true); });
+        return () => { mounted = false; };
+    }, []);
+
+    const changeAnalyticsConsent = useCallback(async allow => {
+        await updateAnalyticsConsent(allow);
+        setAnalyticsEnabled(allow);
+        setAnalyticsDecided(true);
+    }, []);
+
+    useEffect(() => {
+        let mounted = true;
+        initializeCrashReporting()
+            .then(({ enabled, decided }) => {
+                if (mounted) {
+                    setCrashReportingEnabled(enabled);
+                    setCrashReportingDecided(decided);
+                }
+            })
+            .catch(error => console.warn('[crashlytics] initialization_failed', error))
+            .finally(() => { if (mounted) setCrashReportingReady(true); });
+        return () => { mounted = false; };
+    }, []);
+
+    const changeCrashReportingConsent = useCallback(async allow => {
+        await updateCrashReportingConsent(allow);
+        setCrashReportingEnabled(allow);
+        setCrashReportingDecided(true);
+    }, []);
+
+    useEffect(() => {
+        if (Platform.OS === 'web' || !analyticsReady || analyticsDecided || !langRdy || !adsBootstrapComplete) return;
+        setAnalyticsDecided(true);
+        const spanish = language.startsWith('es');
+        Alert.alert(
+            spanish ? 'Estadísticas de uso' : 'Usage analytics',
+            spanish
+                ? '¿Permites que Firebase Analytics registre las pantallas que visitas, el uso de búsquedas, la cantidad de resultados y las acciones principales de la app para mejorarla? No enviamos lo que escribes, fotos ni datos de tu inventario. Puedes cambiar tu elección en Ajustes.'
+                : 'Allow Firebase Analytics to record visited screens, search use, result counts and main app actions to help improve the app? We do not send what you type, photos or inventory data. You can change your choice in Settings.',
+            [
+                { text: spanish ? 'Rechazar' : 'Decline', onPress: () => changeAnalyticsConsent(false).catch(error => console.warn('[analytics] consent_change_failed', error)).finally(() => setAnalyticsPromptDone(true)) },
+                { text: spanish ? 'Aceptar' : 'Accept', onPress: () => changeAnalyticsConsent(true).catch(error => console.warn('[analytics] consent_change_failed', error)).finally(() => setAnalyticsPromptDone(true)) },
+            ],
+            { cancelable: false }
+        );
+    }, [analyticsReady, analyticsDecided, langRdy, adsBootstrapComplete, language, changeAnalyticsConsent]);
+
+    useEffect(() => {
+        if (Platform.OS === 'web' || !crashReportingReady || crashReportingDecided || !analyticsPromptDone || !langRdy || !adsBootstrapComplete) return;
+        setCrashReportingDecided(true);
+        const spanish = language.startsWith('es');
+        Alert.alert(
+            spanish ? 'Informes de errores' : 'Crash reports',
+            spanish
+                ? '¿Nos permites recibir informes cuando la app falle? Incluyen el error y datos técnicos del dispositivo para poder solucionarlo. Puedes cambiarlo después en Privacidad.'
+                : 'May we receive reports when the app crashes? They include the error and technical device data so we can fix it. You can change this later in Privacy.',
+            [
+                { text: spanish ? 'Ahora no' : 'Not now', onPress: () => changeCrashReportingConsent(false).catch(error => console.warn('[crashlytics] consent_change_failed', error)) },
+                { text: spanish ? 'Permitir' : 'Allow', onPress: () => changeCrashReportingConsent(true).catch(error => console.warn('[crashlytics] consent_change_failed', error)) },
+            ],
+            { cancelable: false }
+        );
+    }, [crashReportingReady, crashReportingDecided, analyticsPromptDone, langRdy, adsBootstrapComplete, language, changeCrashReportingConsent]);
+
+    const analyticsContextValue = useMemo(() => ({
+        enabled: analyticsEnabled,
+        ready: analyticsReady,
+        setEnabled: changeAnalyticsConsent,
+    }), [analyticsEnabled, analyticsReady, changeAnalyticsConsent]);
+
+    const crashReportingContextValue = useMemo(() => ({
+        enabled: crashReportingEnabled,
+        ready: crashReportingReady,
+        setEnabled: changeCrashReportingConsent,
+    }), [crashReportingEnabled, crashReportingReady, changeCrashReportingConsent]);
 
     useEffect(() => {
         getUserPreferences().catch(e => console.error('getUserPreferences error:', e));
@@ -116,23 +218,28 @@ export default function Layout() {
             <View style={styles.container}>
                 <AdsContext.Provider value={adsContextValue}>
                     <LangContext.Provider value={{ setLanguage: setLanguage, language: i18n }}>
-                        <AchievementsProvider>
-                            <AdsHandler
-                                ref={adsHandlerRef}
-                                adRequestOptions={adRequestOptions}
-                                setAdRequestOptions={setAdRequestOptions}
-                                setAdsLoaded={setAdsLoaded}
-                                setPrivacyOptionsRequired={setPrivacyOptionsRequired}
-                                onColdStartComplete={completeAdsBootstrap}
-                            />
-                            <GestureHandlerRootView style={styles.wrapper}>
-                                <Stack>
-                                    <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                                </Stack>
-                                <StatusBar style="dark" />
-                            </GestureHandlerRootView>
-                            <UpdatesModal />
-                        </AchievementsProvider>
+                        <AnalyticsContext.Provider value={analyticsContextValue}>
+                            <CrashReportingContext.Provider value={crashReportingContextValue}>
+                                <AchievementsProvider>
+                                    <AdsHandler
+                                        ref={adsHandlerRef}
+                                        adRequestOptions={adRequestOptions}
+                                        setAdRequestOptions={setAdRequestOptions}
+                                        setAdsLoaded={setAdsLoaded}
+                                        setPrivacyOptionsRequired={setPrivacyOptionsRequired}
+                                        onColdStartComplete={completeAdsBootstrap}
+                                    />
+                                    <GestureHandlerRootView style={styles.wrapper}>
+                                        <AnalyticsScreenTracker />
+                                        <Stack>
+                                            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                                        </Stack>
+                                        <StatusBar style="dark" />
+                                    </GestureHandlerRootView>
+                                    <UpdatesModal />
+                                </AchievementsProvider>
+                            </CrashReportingContext.Provider>
+                        </AnalyticsContext.Provider>
                     </LangContext.Provider>
                 </AdsContext.Provider>
                 <Toast />

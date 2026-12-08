@@ -8,6 +8,7 @@ import { Stack, useRouter } from "expo-router";
 import Constants from 'expo-constants';
 import { AchievementsContext } from '../src/utils/AchievementsContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { recordEvent } from '../src/utils/usage-events';
 
 export default function CalculatorScreen() {
     const { language } = useContext(LangContext);
@@ -97,7 +98,7 @@ export default function CalculatorScreen() {
                             <TouchableOpacity 
                                 key={c} 
                                 style={[styles.countPill, fabricCount === c && styles.countPillActive]}
-                                onPress={() => setFabricCount(c)}
+                                onPress={() => { recordEvent('ui_action', { screen: 'calculadora', action: 'fabric_count_select' }); setFabricCount(c); }}
                             >
                                 <Text style={[styles.countPillText, fabricCount === c && styles.countPillTextActive]}>{c} ct</Text>
                             </TouchableOpacity>

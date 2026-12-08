@@ -8,6 +8,7 @@ import { LangContext } from '../../src/utils/LangContext';
 import LangList from '../../src/components/lang-list';
 import { useRouter } from 'expo-router';
 import { AchievementsContext, ACHIEVEMENTS_DATA } from '../../src/utils/AchievementsContext';
+import { recordEvent } from '../../src/utils/usage-events';
 
 
 export default function Profile() {
@@ -95,6 +96,17 @@ export default function Profile() {
                         <View style={styles.langListWrapper}>
                             <LangList />
                         </View>
+                    </View>
+
+                    <View style={styles.settingsCard}>
+                        <TouchableOpacity
+                            style={styles.settingActionRow}
+                            onPress={() => { recordEvent('ui_action', { screen: 'perfil', action: 'open_settings' }); router.push('/settings'); }}
+                        >
+                            <Feather name="settings" size={20} color="#555" />
+                            <Text style={styles.settingLabel}>{language.t('_settingsTitle')}</Text>
+                            <Feather name="chevron-right" size={20} color="#ccc" />
+                        </TouchableOpacity>
                     </View>
 
                     <View style={styles.settingsCard}>

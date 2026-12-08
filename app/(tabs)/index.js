@@ -19,6 +19,7 @@ import {
 } from '../../src/utils/notifications';
 import { getPatternBooksCopy } from '../../src/utils/pattern-books-copy';
 import HalloweenHome from '../../src/layout/home/halloween-home';
+import { recordEvent } from '../../src/utils/usage-events';
 
 export default function Inicio() {
     const { language } = useContext(LangContext);
@@ -114,6 +115,7 @@ export default function Inicio() {
 
     const handleContinue = () => {
         if (lastProject) {
+            recordEvent('ui_action', { screen: 'inicio', action: 'continue_pattern' });
             router.push({
                 pathname: "/item",
                 params: {
@@ -130,6 +132,7 @@ export default function Inicio() {
 
     const handleNotificationToggle = async () => {
         if (notificationBusy) return;
+        recordEvent('ui_action', { screen: 'inicio', action: notificationsEnabled ? 'notifications_off' : 'notifications_on' });
 
         setNotificationBusy(true);
         try {
@@ -259,7 +262,7 @@ export default function Inicio() {
             {/* Revistas y libros de punto de cruz */}
             <TouchableOpacity
                 style={styles.booksCard}
-                onPress={() => router.push('/pattern-books')}
+                onPress={() => { recordEvent('ui_action', { screen: 'inicio', action: 'open_books' }); router.push('/pattern-books'); }}
                 accessibilityRole="button"
                 accessibilityLabel={booksCopy.title}
             >
@@ -291,6 +294,7 @@ export default function Inicio() {
                         key={index}
                         style={[styles.categoryCard, index === 0 && { marginLeft: 20 }]}
                         onPress={() => {
+                            recordEvent('pattern_open', { source: 'inicio' });
                             router.push({
                                 pathname: "/item",
                                 params: {
@@ -319,7 +323,7 @@ export default function Inicio() {
             </ScrollView>
 
             {/* Scanner Banner Redirecting to Tools */}
-            <TouchableOpacity style={styles.banner} accessibilityRole="button" onPress={() => router.navigate('/tools')}>
+            <TouchableOpacity style={styles.banner} accessibilityRole="button" onPress={() => { recordEvent('ui_action', { screen: 'inicio', action: 'open_tools' }); router.navigate('/tools'); }}>
                 <View style={styles.bannerIconContainer}>
                     <Feather name="layers" size={20} color="#fff" />
                 </View>

@@ -14,6 +14,7 @@ import { usePatternBookAccess } from '../src/utils/use-pattern-book-access';
 import { usePatternBookReward } from '../src/utils/use-pattern-book-reward';
 import { downloadBookPdf } from '../src/utils/pattern-book-download';
 import PatternBookImageViewer from '../src/components/PatternBookImageViewer';
+import { recordEvent } from '../src/utils/usage-events';
 
 export default function PatternBook() {
     const { id } = useLocalSearchParams();
@@ -44,7 +45,7 @@ export default function PatternBook() {
     const openPage = useCallback(async index => {
         if (!book?.images[index]) return;
         try {
-            if (await checkAccess()) setSelectedPage(index);
+            if (await checkAccess()) { recordEvent('ui_action', { screen: 'libro_de_patrones', action: 'view_page' }); setSelectedPage(index); }
         } catch {
             Alert.alert(copy.locked, copy.accessError);
         }
@@ -53,6 +54,7 @@ export default function PatternBook() {
 
     const savePdf = useCallback(async () => {
         if (!book || busyRef.current) return;
+        recordEvent('ui_action', { screen: 'libro_de_patrones', action: 'download_pdf' });
         busyRef.current = true;
         setBusy(true);
         setShowOpenAd?.(false);
@@ -132,7 +134,7 @@ export default function PatternBook() {
                             </>
                         ) : (
                             <>
-                                <TouchableOpacity style={[styles.pdfButton, rewardBusy && styles.disabled]} onPress={unlock} disabled={rewardBusy} accessibilityRole="button" accessibilityState={{ disabled: rewardBusy, busy: rewardBusy }}>
+                                <TouchableOpacity style={[styles.pdfButton, rewardBusy && styles.disabled]} onPress={() => { recordEvent('ui_action', { screen: 'libro_de_patrones', action: 'unlock' }); unlock(); }} disabled={rewardBusy} accessibilityRole="button" accessibilityState={{ disabled: rewardBusy, busy: rewardBusy }}>
                                     {rewardBusy ? <ActivityIndicator color="#fff" /> : <Ionicons name="play-circle-outline" size={24} color="#fff" />}
                                     <Text style={styles.pdfText}>{phase === 'loading' ? copy.loadingAd : phase === 'showing' ? copy.showingAd : phase === 'saving' ? copy.savingAccess : phase === 'ready' ? copy.unlock : copy.retry}</Text>
                                 </TouchableOpacity>

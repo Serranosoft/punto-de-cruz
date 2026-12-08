@@ -11,6 +11,7 @@ import { AdsContext } from "../src/utils/AdsContext";
 import { Feather } from '@expo/vector-icons';
 import { AchievementsContext } from '../src/utils/AchievementsContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { recordEvent } from '../src/utils/usage-events';
 
 const CONVERSION_STARTED_MESSAGE = "conversionStarted";
 
@@ -159,11 +160,13 @@ const MyWebComponent = ({ setColors, webviewKey, setShowOpenAd, setIsPageLoading
                 if (message === "keepAlive") {
                     return;
                 } else if (message === CONVERSION_STARTED_MESSAGE) {
+                    recordEvent('ui_action', { screen: 'conversor', action: 'conversion_start' });
                     setIsConverting(true);
                 } else {
                     try {
                         setShowOpenAd(false);
                         setColors(JSON.parse(message));
+                        recordEvent('ui_action', { screen: 'conversor', action: 'conversion_complete' });
                         setIsConverting(false);
                     } catch (e) {
                         console.error('onMessage parse error:', e);
@@ -253,6 +256,7 @@ export default function Converter() {
                             style={[styles.actionBtn, renderColors && styles.actionBtnDisabled]} 
                             disabled={renderColors}
                             onPress={() => {
+                                recordEvent('ui_action', { screen: 'conversor', action: 'save_jpg' });
                                 unlockAchievement('hacedor');
                                 ref.current.capture().then(uri => {
                                     requestPermissions(uri, messages)
@@ -267,6 +271,7 @@ export default function Converter() {
                             style={[styles.actionBtn, renderColors && styles.actionBtnDisabled]} 
                             disabled={renderColors}
                             onPress={() => {
+                                recordEvent('ui_action', { screen: 'conversor', action: 'save_pdf' });
                                 unlockAchievement('hacedor');
                                 ref.current.capture()
                                     .then(uri => convertToPdf(uri))
@@ -281,7 +286,7 @@ export default function Converter() {
                     <View style={[styles.secondaryRow, isCompact && styles.controlsRowCompact]}>
                         <TouchableOpacity 
                             style={styles.outlineBtn}
-                            onPress={() => setRenderColors(!renderColors)}
+                            onPress={() => { recordEvent('ui_action', { screen: 'conversor', action: 'toggle_view' }); setRenderColors(!renderColors); }}
                         >
                             <Feather name={renderColors ? "eye-off" : "droplet"} size={18} color="#d35400" />
                             <Text style={styles.outlineText}>{renderColors ? language.t('_convViewPattern') : language.t('_convViewColors')}</Text>
@@ -290,6 +295,7 @@ export default function Converter() {
                         <TouchableOpacity 
                             style={[styles.outlineBtn, { borderColor: '#e74c3c' }]}
                             onPress={() => {
+                                recordEvent('ui_action', { screen: 'conversor', action: 'restart' });
                                 setWebviewKey((key) => key + 1);
                                 setColors(null); 
                                 setRenderColors(false);

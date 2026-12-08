@@ -2,7 +2,7 @@
   "expo": {
     "name": "Punto de Cruz",
     "slug": "punto-de-cruz",
-    "version": "3.2.2",
+    "version": "3.2.4",
     "orientation": "portrait",
     "icon": "./assets/icono-punto-de-cruz-movil.png",
     "userInterfaceStyle": "light",
@@ -17,6 +17,7 @@
       "supportsTablet": false,
       "buildNumber": "8",
       "bundleIdentifier": "com.paulaymanu113.puntodecruz",
+      "googleServicesFile": "./GoogleService-Info.plist",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
         "UIFileSharingEnabled": true,
@@ -30,7 +31,7 @@
         "foregroundImage": "./assets/icono-punto-de-cruz-movil.png",
         "backgroundColor": "#F7F0EC"
       },
-      "versionCode": 20,
+      "versionCode": 22,
       "blockedPermissions": [
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO",
@@ -38,7 +39,8 @@
         "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
         "android.permission.READ_EXTERNAL_STORAGE"
       ],
-      "package": "com.paulaymanu113.puntodecruz"
+      "package": "com.paulaymanu113.puntodecruz",
+      "googleServicesFile": "./google-services.json"
     },
     "locales": {
       "en": "./languages/english.json",
@@ -105,6 +107,9 @@
       }
     },
     "plugins": [
+      "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
+      "./plugins/with-crashlytics-symbols",
       "./plugins/with-gradle-memory",
       "./plugins/with-android-resource-locales",
       "expo-asset",
@@ -253,6 +258,9 @@
         {
           "android": {
             "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; }"
+          },
+          "ios": {
+            "useFrameworks": "dynamic"
           }
         }
       ],

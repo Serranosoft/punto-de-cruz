@@ -148,6 +148,7 @@ test('collection displays sorted books, updates on access changes and scrolls to
     let picker;
     let scrolled = false;
     let navigated;
+    const events = [];
     const entries = books.map(book => ({ ...book, coverUrl: 'https://example.com/cover.jpg', images: [{ url: 'https://example.com/page.jpg' }] }));
     const statuses = { [access.bookAccessKey(entries[1])]: { isActive: true } };
     const useSort = load('src/utils/use-pattern-book-sort.js', {
@@ -172,6 +173,7 @@ test('collection displays sorted books, updates on access changes and scrolls to
         '../src/utils/pattern-books-copy': copy, '../src/utils/pattern-book-access': access,
         '../src/utils/use-pattern-book-access': { usePatternBookAccess: () => ({ statuses }) },
         '../src/utils/use-pattern-book-sort': useSort,
+        '../src/utils/usage-events': { recordEvent: (...args) => events.push(args) },
         '../src/components/PatternBookSortPicker': { __esModule: true, default: props => { picker = props; return null; } },
     }).default;
     renderToStaticMarkup(React.createElement(Screen));
@@ -181,6 +183,7 @@ test('collection displays sorted books, updates on access changes and scrolls to
     assert.deepEqual(ids(displayed), ['1', '3', '2']);
     picker.onChange('oldest');
     assert.equal(scrolled, true);
+    assert.deepEqual(events, [['ui_action', { screen: 'libros_de_patrones', action: 'sort_change' }]]);
     renderToStaticMarkup(React.createElement(Screen));
     assert.deepEqual(ids(displayed), ['2', '3', '1']);
     assert.equal(navigated, undefined, 'Sorting must not navigate away from the collection');

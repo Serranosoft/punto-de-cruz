@@ -10,6 +10,7 @@ import React from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import AdBanner from '../../src/components/AdBanner';
 import { getPatternBooksCopy } from '../../src/utils/pattern-books-copy';
+import { recordEvent } from '../../src/utils/usage-events';
 
 const PatternCard = React.memo(({ item, onPress }) => {
     // Determine difficulty badge roughly by steps
@@ -136,7 +137,17 @@ export default function Explore() {
         return result;
     }, [allPatterns, activeCategory, searchQuery]);
 
+    useEffect(() => {
+        if (!searchQuery.trim()) return;
+        const timer = setTimeout(() => recordEvent('search_used', {
+            screen: 'explorar',
+            result_count: filteredPatterns.length,
+        }), 800);
+        return () => clearTimeout(timer);
+    }, [searchQuery, filteredPatterns.length]);
+
     const handlePressItem = useCallback((item) => {
+        recordEvent('pattern_open', { source: 'explorar' });
         router.push({
             pathname: "/item",
             params: {
@@ -203,7 +214,7 @@ export default function Explore() {
                         return (
                             <TouchableOpacity
                                 style={[styles.pill, isActive && styles.pillActive]}
-                                onPress={() => setActiveCategory(item.id)}
+                                onPress={() => { recordEvent('category_select', { screen: 'explorar' }); setActiveCategory(item.id); }}
                                 accessibilityState={{ selected: isActive }}
                             >
                                 <View style={styles.pillContent}>
@@ -222,7 +233,7 @@ export default function Explore() {
 
             <TouchableOpacity
                 style={styles.booksLink}
-                onPress={() => router.push('/pattern-books')}
+                onPress={() => { recordEvent('ui_action', { screen: 'explorar', action: 'open_books' }); router.push('/pattern-books'); }}
                 accessibilityRole="button"
             >
                 <Feather name="book-open" size={22} color="#d35400" />

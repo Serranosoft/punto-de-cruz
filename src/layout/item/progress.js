@@ -5,6 +5,7 @@ import ArrowRight from "../../components/arrow-right";
 import { TouchableOpacity } from "react-native";
 import { useContext } from "react";
 import { LangContext } from "../../utils/LangContext";
+import { recordEvent } from '../../utils/usage-events';
 
 export default function Progress({ current, qty, setCurrent, setAdTrigger }) {
 
@@ -21,6 +22,7 @@ export default function Progress({ current, qty, setCurrent, setAdTrigger }) {
                 }
                 disabled={current < 2}
                 onPress={() => {
+                    recordEvent('ui_action', { screen: 'patron', action: 'previous_step' });
                     setCurrent((current) => current - 1)
                     setAdTrigger((prev) => prev + 1);
                 }}
@@ -40,6 +42,7 @@ export default function Progress({ current, qty, setCurrent, setAdTrigger }) {
                     ]
                 }
                 onPress={() => {
+                    recordEvent('ui_action', { screen: 'patron', action: 'next_step' });
                     setCurrent((current) => current + 1);
                     setAdTrigger((prev) => prev + 1);
                 }}

@@ -1,5 +1,5 @@
 import { fonts } from "../../src/utils/fonts";
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
@@ -9,6 +9,7 @@ import { useContext } from 'react';
 import { LangContext } from '../../src/utils/LangContext';
 import { AchievementsContext } from '../../src/utils/AchievementsContext';
 import { DMC_COLORS } from '../../src/utils/dmc';
+import { recordEvent } from '../../src/utils/usage-events';
 
 // Muestra reducida de colores DMC para el inventario
 // DMC_COLORS is now imported from src/utils/dmc.js
@@ -60,6 +61,7 @@ export default function Stash() {
     );
 
     const updateInventory = async (code, increment) => {
+        recordEvent('ui_action', { screen: 'alijo', action: increment > 0 ? 'inventory_add' : 'inventory_remove' });
         const newQty = Math.max(0, (inventory[code] || 0) + increment);
         const newInventory = { ...inventory, [code]: newQty };
         setInventory(newInventory);
@@ -72,6 +74,7 @@ export default function Stash() {
     };
 
     const toggleShoppingList = async (code) => {
+        recordEvent('ui_action', { screen: 'alijo', action: shoppingList[code] ? 'shopping_remove' : 'shopping_add' });
         const newShopping = { ...shoppingList };
         if (newShopping[code]) {
             delete newShopping[code];
@@ -96,6 +99,15 @@ export default function Stash() {
         }
         return list;
     }, [searchQuery, activeTab, shoppingList]);
+
+    useEffect(() => {
+        if (!searchQuery.trim()) return;
+        const timer = setTimeout(() => recordEvent('search_used', {
+            screen: 'alijo',
+            result_count: filteredThreads.length,
+        }), 800);
+        return () => clearTimeout(timer);
+    }, [searchQuery, filteredThreads.length]);
 
     const renderThreadItem = ({ item }) => {
         const qty = inventory[item.code] || 0;
@@ -147,7 +159,7 @@ export default function Stash() {
                         <TouchableOpacity
                             key={tab.id}
                             style={[styles.tabBtn, activeTab === tab.id && styles.tabBtnActive]}
-                            onPress={() => { setActiveTab(tab.id); setSearchQuery(''); }}
+                            onPress={() => { recordEvent('ui_action', { screen: 'alijo', action: tab.id === 'Compra' ? 'shopping_tab' : 'threads_tab' }); setActiveTab(tab.id); setSearchQuery(''); }}
                         >
                             <Text style={[styles.tabText, activeTab === tab.id && styles.tabTextActive]}>{tab.label}</Text>
                         </TouchableOpacity>

@@ -12,6 +12,7 @@ import { bookAccessKey, formatBookExpiry } from '../src/utils/pattern-book-acces
 import { usePatternBookAccess } from '../src/utils/use-pattern-book-access';
 import { usePatternBookSort } from '../src/utils/use-pattern-book-sort';
 import PatternBookSortPicker from '../src/components/PatternBookSortPicker';
+import { recordEvent } from '../src/utils/usage-events';
 
 const BookCard = React.memo(function BookCard({ book, copy, onOpen, access, locale }) {
     return (
@@ -46,10 +47,11 @@ export default function PatternBooks() {
     const { sortedBooks, sortOrder, selectSortOrder } = usePatternBookSort(books, statuses, language.locale);
     const listRef = useRef(null);
     const changeSortOrder = useCallback(order => {
+        recordEvent('ui_action', { screen: 'libros_de_patrones', action: 'sort_change' });
         selectSortOrder(order);
         listRef.current?.scrollToOffset({ offset: 0, animated: true });
     }, [selectSortOrder]);
-    const openBook = useCallback(id => router.push({ pathname: '/pattern-book', params: { id } }), [router]);
+    const openBook = useCallback(id => { recordEvent('book_open'); router.push({ pathname: '/pattern-book', params: { id } }); }, [router]);
     const renderBook = useCallback(({ item }) => <BookCard book={item} copy={copy} onOpen={openBook} access={statuses[bookAccessKey(item)]} locale={language.locale} />, [copy, openBook, statuses, language.locale]);
 
     return (

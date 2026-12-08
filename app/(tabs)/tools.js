@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LangContext } from '../../src/utils/LangContext';
 import { useContext } from 'react';
 import AdBanner from '../../src/components/AdBanner';
+import { recordEvent } from '../../src/utils/usage-events';
 
 export default function ToolsHub() {
     const insets = useSafeAreaInsets();
@@ -57,7 +58,7 @@ export default function ToolsHub() {
                             key={tool.id}
                             style={styles.toolCard}
                             activeOpacity={0.7}
-                            onPress={() => tool.route ? router.push(tool.route) : null}
+                            onPress={() => { recordEvent('tool_used', { tool: tool.id }); if (tool.route) router.push(tool.route); }}
                         >
                             <View style={[styles.iconContainer, { backgroundColor: tool.bg }]}>
                                 <Ionicons name={tool.icon} size={28} color={tool.color} />

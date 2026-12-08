@@ -15,6 +15,7 @@ import AdBanner from "../src/components/AdBanner";
 
 import PdfDownload from "../src/layout/item/PdfDownload";
 import { getPatternImages } from "../src/utils/pattern-resources";
+import { recordEvent } from '../src/utils/usage-events';
 
 const PDF_UPLOAD_FOLDERS = {
     'halloween-too-cute-to-spook': '2026/10',
@@ -147,6 +148,7 @@ export default function Item() {
             console.error('handleDownload: categoryFetch o subcategoryFetch faltantes');
             return;
         }
+        recordEvent('ui_action', { screen: 'patron', action: 'download_pdf' });
         const patternSlug = `${slugify(categoryFetch)}-${slugify(subcategoryFetch)}`;
         const uploadFolder = PDF_UPLOAD_FOLDERS[patternSlug] || '2024/12';
         Linking.openURL(`https://mollydigital.manu-scholz.com/wp-content/uploads/${uploadFolder}/patron-${patternSlug}.pdf`)

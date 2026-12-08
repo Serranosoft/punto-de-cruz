@@ -1,6 +1,6 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Platform, ScrollView, StyleSheet, Switch, Text, View } from "react-native";
 import { layout, padding, ui } from "../src/utils/styles";
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import LangList from "../src/components/lang-list";
 import { LangContext } from "../src/utils/LangContext";
 import { Stack } from "expo-router";
@@ -8,11 +8,15 @@ import Header from "../src/components/header";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AdsContext } from "../src/utils/AdsContext";
 import Button from "../src/components/button";
+import { AnalyticsContext } from '../src/utils/AnalyticsContext';
 
 export default function Settings() {
 
     const { language } = useContext(LangContext);
     const { privacyOptionsRequired, showPrivacyOptions } = useContext(AdsContext);
+    const { enabled: analyticsEnabled, ready: analyticsReady, setEnabled: setAnalyticsEnabled } = useContext(AnalyticsContext);
+    const [savingAnalytics, setSavingAnalytics] = useState(false);
+    const spanish = language.locale?.startsWith('es');
     const insets = useSafeAreaInsets();
 
     return (
@@ -27,6 +31,28 @@ export default function Settings() {
                     <Text style={[ui.text, ui.black]}>{language.t("_settingsLang")}</Text>
                     <LangList />
                 </View>
+                {Platform.OS !== 'web' && (
+                    <View style={styles.privacyBox}>
+                        <Text style={[ui.h4, ui.black]}>{spanish ? 'Estadísticas de uso' : 'Usage analytics'}</Text>
+                        <Text style={[ui.text, ui.black]}>{spanish
+                            ? 'Con tu permiso, medimos pantallas, búsquedas y acciones de la app sin enviar lo que escribes, fotos ni datos de tu inventario. Puedes cambiar tu elección cuando quieras.'
+                            : 'With your permission, we measure screens, searches and app actions without sending what you type, photos or inventory data. You can change your choice at any time.'}</Text>
+                        <View style={styles.row}>
+                            <Text style={[ui.text, ui.black]}>{spanish ? 'Permitir estadísticas de uso' : 'Allow usage analytics'}</Text>
+                            <Switch
+                                value={analyticsEnabled}
+                                disabled={!analyticsReady || savingAnalytics}
+                                accessibilityLabel={spanish ? 'Permitir estadísticas de uso' : 'Allow usage analytics'}
+                                onValueChange={async value => {
+                                    setSavingAnalytics(true);
+                                    try { await setAnalyticsEnabled(value); }
+                                    catch (error) { console.warn('[analytics] preference_change_failed', error); }
+                                    finally { setSavingAnalytics(false); }
+                                }}
+                            />
+                        </View>
+                    </View>
+                )}
                 {privacyOptionsRequired && (
                     <View style={styles.privacyBox}>
                         <Text style={[ui.h4, ui.black]}>{language.t("_settingsPrivacy")}</Text>

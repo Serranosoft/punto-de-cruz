@@ -14,6 +14,7 @@
     "check:pattern-book-sort": "node --test ./build-scripts/check-pattern-book-sort.test.js",
     "split:wordpress-pattern-books": "node ./build-scripts/split-wordpress-pattern-books.js",
     "check:locales": "node ./build-scripts/check-locales.js",
+    "check:firebase": "node --test ./build-scripts/check-firebase-consent.test.js ./build-scripts/check-firebase-config.test.js",
     "eas-build-pre-install": "node ./build-scripts/prepare-eas-dependencies.js",
     "start": "expo start",
     "android": "expo run:android",
@@ -23,6 +24,9 @@
   "dependencies": {
     "@likashefqet/react-native-image-zoom": "^4.2.0",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "@react-native-firebase/analytics": "^23.8.8",
+    "@react-native-firebase/app": "^23.8.8",
+    "@react-native-firebase/crashlytics": "^23.8.8",
     "expo": "~54.0.37",
     "expo-build-properties": "~1.0.10",
     "expo-constants": "~18.0.14",
