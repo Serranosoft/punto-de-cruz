@@ -1,7 +1,12 @@
 import { requireNativeModule } from 'expo-modules-core';
 
-const UmpConsent = requireNativeModule('PuntoDeCruzUmpConsent');
-
 export async function getAnalyticsStorageValue() {
-    return UmpConsent.getAnalyticsStorageValue();
+    try {
+        return await requireNativeModule('PuntoDeCruzUmpConsent').getAnalyticsStorageValue();
+    } catch (error) {
+        // An older development client does not include this native module.
+        // Keep Analytics disabled until the Android app is rebuilt.
+        console.warn('[analytics] ump_consent_unavailable', error);
+        return null;
+    }
 }

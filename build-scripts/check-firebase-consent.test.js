@@ -170,6 +170,14 @@ test('AdMob refusal overrides a previous Analytics acceptance', async () => {
     assert.equal(result.enabled, false);
 });
 
+test('A previous Analytics acceptance does not bypass an unavailable AdMob decision', async () => {
+    const { api, state } = loadService('analytics', 'granted');
+    state.umpValue = null;
+    await api.initializeAnalytics(true);
+    const result = await api.syncAnalyticsFromAdMobConsent();
+    assert.equal(result.enabled, false);
+});
+
 test('An explicit Analytics opt-out persists when AdMob permits analytics', async () => {
     const { api, state } = loadService('analytics', 'denied');
     state.umpValue = '1';

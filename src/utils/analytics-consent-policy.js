@@ -4,5 +4,5 @@ export function shouldCollectAnalytics(umpValue, savedChoice) {
     if (umpValue === '2') return false;
     if (savedChoice === 'denied') return false;
     if (umpValue === '1' || umpValue === '3') return true;
-    return savedChoice === 'granted';
+    return false;
 }

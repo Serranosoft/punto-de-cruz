@@ -76,9 +76,13 @@ export default function Layout() {
     }, []);
 
     const changeAnalyticsConsent = useCallback(async allow => {
-        if (allow && Platform.OS === 'android' && await getAnalyticsStorageValue() === '2') {
-            await adsHandlerRef.current?.showPrivacyOptionsForm();
-            if (await getAnalyticsStorageValue() === '2') return;
+        if (allow && Platform.OS === 'android') {
+            let umpValue = await getAnalyticsStorageValue();
+            if (umpValue === '2') {
+                await adsHandlerRef.current?.showPrivacyOptionsForm();
+                umpValue = await getAnalyticsStorageValue();
+            }
+            if (umpValue !== '1' && umpValue !== '3') return;
         }
         await updateAnalyticsConsent(allow);
         setAnalyticsEnabled(allow);
