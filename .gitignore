@@ -5,7 +5,9 @@ node_modules/
 
 # Expo
 .expo/
+/.firebase/
 dist/
+/artifacts/
 web-build/
 
 # Native
@@ -33,6 +35,8 @@ yarn-error.*
 # local env files
 .env*.local
 /credentials.json
+/google-services.json
+/GoogleService-Info.plist
 /.wordpress-import.credentials.local.xml
 
 # typescript
@@ -47,3 +51,13 @@ yarn-error.*
 /tmp/php-runtime/
 /tmp/wordpress-importer-tests/
 /tmp/pattern-book-sort-export/
+/tmp/firebase-cli/
+/tmp/build-android-*.ps1
+/tmp/build-v*-backup/
+
+# Local mobile build outputs and Firebase administrative credentials
+*.aab
+*.apk
+*.ipa
+*firebase-adminsdk*.json
+*service-account*.json
