@@ -315,7 +315,7 @@ export default function Inicio() {
             {/* Daily Inspiration / Sugeridas */}
             <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitleInHeader}>{language.t('_homeDailyInspiration')}</Text>
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel={language.t('_homeViewDesigns')} onPress={() => router.navigate('/explore')}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={language.t('_homeViewDesigns')} onPress={() => router.navigate({ pathname: '/explore', params: { category: 'all_patterns' } })}>
                     <Text style={styles.viewAllText}>{language.t('_homeExplore')}</Text>
                 </TouchableOpacity>
             </View>

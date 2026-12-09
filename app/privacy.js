@@ -7,6 +7,7 @@ import { LangContext } from '../src/utils/LangContext';
 import Header from '../src/components/header';
 import { AnalyticsContext } from '../src/utils/AnalyticsContext';
 import { CrashReportingContext } from '../src/utils/CrashReportingContext';
+import { AdsContext } from '../src/utils/AdsContext';
 
 const policy = {
     es: {
@@ -16,15 +17,16 @@ const policy = {
         sections: [
             ['Datos guardados en el dispositivo', 'Las preferencias de idioma y notificaciones, el progreso, los logros y el inventario se guardan localmente en el dispositivo. No se asocian a una cuenta remota.'],
             ['Conversión de imágenes', 'La fotografía seleccionada se utiliza en el conversor integrado. La aplicación no la publica ni la comparte con otros usuarios. Solo se accede a Fotos cuando eliges una imagen o guardas un resultado. No enviamos la imagen a Firebase Analytics ni a Crashlytics.'],
-            ['Publicidad', 'La aplicación utiliza Google AdMob y su plataforma de consentimiento. Según tu región y tus decisiones, Google puede tratar identificadores del dispositivo, dirección IP, interacciones con anuncios y datos de diagnóstico. Cuando se ofrecen opciones de privacidad publicitaria, puedes revisarlas desde Ajustes.'],
+            ['Publicidad', 'La aplicación utiliza Google AdMob y su plataforma de consentimiento. Según tu región y tus decisiones, Google puede tratar identificadores del dispositivo, dirección IP, interacciones con anuncios y datos de diagnóstico. Cuando se ofrecen opciones de privacidad publicitaria, puedes revisarlas aquí.'],
             ['Servicios externos', 'Cloudinary aloja imágenes estáticas de patrones; Vercel y cdnjs sirven el código del conversor; Molly Digital aloja archivos PDF; y Google presta los servicios de publicidad, consentimiento, estadísticas de uso e informes de errores autorizados. Estos proveedores pueden recibir datos técnicos básicos, como la dirección IP, necesarios para entregar sus recursos.'],
             ['Notificaciones', 'Los recordatorios semanales son opcionales. Solo se programan después de pulsar la campana y aceptar el permiso del sistema, y se pueden desactivar desde la misma campana o desde los ajustes del dispositivo.'],
             ['Conservación y control', 'Puedes eliminar los datos locales desinstalando la aplicación. Los permisos de Fotos y notificaciones se pueden modificar en los ajustes del dispositivo.'],
         ],
         analyticsTitle: 'Estadísticas de uso',
-        analyticsBody: 'Solo si lo aceptas, Firebase Analytics registra las pantallas visitadas, el uso de búsquedas y acciones de la app. No enviamos lo que escribes, fotos, nombres de patrones ni datos de tu inventario. Puedes cambiar tu elección aquí o en Ajustes cuando quieras.',
-        analyticsBodyAndroid: 'En Android, el consentimiento de AdMob determina si Firebase Analytics registra pantallas, búsquedas y acciones. En regiones donde no se exige consentimiento puede estar activado inicialmente. No enviamos lo que escribes, fotos, nombres de patrones ni datos del inventario. Puedes desactivarlo aquí o en Ajustes.',
+        analyticsBody: 'Solo si lo aceptas, Firebase Analytics registra las pantallas visitadas, el uso de búsquedas y acciones de la app. No enviamos lo que escribes, fotos, nombres de patrones ni datos de tu inventario. Puedes cambiar tu elección aquí cuando quieras.',
+        analyticsBodyAndroid: 'En Android, el consentimiento de AdMob determina si Firebase Analytics registra pantallas, búsquedas y acciones. En regiones donde no se exige consentimiento puede estar activado inicialmente. No enviamos lo que escribes, fotos, nombres de patrones ni datos del inventario. Puedes desactivarlo aquí.',
         analyticsToggle: 'Permitir estadísticas de uso',
+        adPrivacyOptions: 'Opciones de privacidad publicitaria',
         crashTitle: 'Informes de errores',
         crashBody: 'Si lo autorizas, Firebase Crashlytics recibe informes cuando la aplicación falla. Pueden incluir el mensaje del error, la versión de la app, el modelo y sistema del dispositivo e identificadores de instalación. No añadimos fotos ni datos del inventario a estos informes. Puedes retirar tu permiso aquí; el cambio puede requerir reiniciar la app.',
         crashToggle: 'Permitir informes de errores',
@@ -38,15 +40,16 @@ const policy = {
         sections: [
             ['Data stored on the device', 'Language and notification preferences, progress, achievements, and inventory are stored locally on the device. They are not linked to a remote account.'],
             ['Image conversion', 'The selected photo is used in the embedded converter. The app does not publish it or share it with other users. Photos access is only used when you choose an image or save a result. We do not send the image to Firebase Analytics or Crashlytics.'],
-            ['Advertising', 'The app uses Google AdMob and its consent platform. Depending on your region and choices, Google may process device identifiers, IP address, ad interactions, and diagnostic data. When advertising privacy options are available, you can review them in Settings.'],
+            ['Advertising', 'The app uses Google AdMob and its consent platform. Depending on your region and choices, Google may process device identifiers, IP address, ad interactions, and diagnostic data. When advertising privacy options are available, you can review them here.'],
             ['External services', 'Cloudinary hosts static pattern images; Vercel and cdnjs deliver the converter code; Molly Digital hosts PDF files; and Google provides advertising, consent, permitted usage analytics, and crash reporting services. These providers may receive basic technical data, such as the IP address, required to deliver their resources.'],
             ['Notifications', 'Weekly reminders are optional. They are only scheduled after you tap the bell and grant system permission, and can be disabled from the same bell or from device settings.'],
             ['Retention and control', 'You can remove locally stored data by uninstalling the app. Photos and notification permissions can be changed in device settings.'],
         ],
         analyticsTitle: 'Usage analytics',
-        analyticsBody: 'Only if you accept, Firebase Analytics records visited screens, search use and app actions. We do not send what you type, photos, pattern names or inventory data. You can change your choice here or in Settings at any time.',
-        analyticsBodyAndroid: 'On Android, the AdMob consent form determines whether Firebase Analytics records screens, search use and app actions. It may start enabled in regions where consent is not required. We do not send search terms, photos, pattern names or inventory data. You can turn it off here or in Settings.',
+        analyticsBody: 'Only if you accept, Firebase Analytics records visited screens, search use and app actions. We do not send what you type, photos, pattern names or inventory data. You can change your choice here at any time.',
+        analyticsBodyAndroid: 'On Android, the AdMob consent form determines whether Firebase Analytics records screens, search use and app actions. It may start enabled in regions where consent is not required. We do not send search terms, photos, pattern names or inventory data. You can turn it off here.',
         analyticsToggle: 'Allow usage analytics',
+        adPrivacyOptions: 'Advertising privacy options',
         crashTitle: 'Crash reports',
         crashBody: 'If you allow it, Firebase Crashlytics receives reports when the app crashes. They may include the error message, app version, device model and operating system, and installation identifiers. We do not add photos or inventory data to these reports. You can withdraw permission here; the change may require restarting the app.',
         crashToggle: 'Allow crash reports',
@@ -59,6 +62,7 @@ export default function Privacy() {
     const { language } = useContext(LangContext);
     const { enabled, ready, setEnabled } = useContext(AnalyticsContext);
     const { enabled: crashEnabled, ready: crashReady, setEnabled: setCrashEnabled } = useContext(CrashReportingContext);
+    const { privacyOptionsRequired, showPrivacyOptions } = useContext(AdsContext);
     const [savingAnalytics, setSavingAnalytics] = useState(false);
     const [savingCrash, setSavingCrash] = useState(false);
     const copy = language.locale?.startsWith('es') ? policy.es : policy.en;
@@ -98,6 +102,19 @@ export default function Privacy() {
                         <Text style={styles.body}>{body}</Text>
                     </View>
                 ))}
+
+                {privacyOptionsRequired && (
+                    <TouchableOpacity
+                        style={styles.link}
+                        accessibilityRole="button"
+                        onPress={() => showPrivacyOptions().catch((error) => {
+                            console.warn('[ads] privacy options could not be shown', error);
+                        })}
+                    >
+                        <Feather name="shield" size={18} color="#d35400" />
+                        <Text style={styles.linkText}>{copy.adPrivacyOptions}</Text>
+                    </TouchableOpacity>
+                )}
 
                 {Platform.OS !== 'web' && (
                     <View style={styles.section}>
