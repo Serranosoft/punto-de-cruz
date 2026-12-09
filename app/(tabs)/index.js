@@ -18,7 +18,7 @@ import {
     getWeeklyNotificationEnabled,
 } from '../../src/utils/notifications';
 import { getPatternBooksCopy } from '../../src/utils/pattern-books-copy';
-import HalloweenHome from '../../src/layout/home/halloween-home';
+import ChristmasHome from '../../src/layout/home/christmas-home';
 import { recordEvent } from '../../src/utils/usage-events';
 
 export default function Inicio() {
@@ -179,7 +179,7 @@ export default function Inicio() {
             {/* Banner Ad Adaptive Superior */}
             <AdBanner placement="home" embedded />
 
-            <HalloweenHome />
+            <ChristmasHome />
 
             {/* Mi Bastidor (Último Proyecto o Recomendación) */}
             <View style={styles.section}>

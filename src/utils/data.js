@@ -278,6 +278,19 @@ export function content(language) {
             name: language.t("_dataNavidad"),
             fetch: "Navidad",
             subcategories: [
+                ...[
+                    ['santa-claus-christmas', 'Papá Noel sonriente', 'Smiling Santa Claus'],
+                    ['nativity-star-silhouette', 'Belén bajo la estrella', 'Nativity under the star'],
+                    ['christmas-tree-star', 'Árbol de Navidad con estrella', 'Christmas tree with a star'],
+                    ['christmas-wreath-bow', 'Corona de Navidad con lazo', 'Christmas wreath with a bow'],
+                    ['gingerbread-cottage', 'Casita de jengibre', 'Gingerbread cottage'],
+                ].map(([slug, nameEs, nameEn]) => ({
+                    name: language.locale?.startsWith('es') ? nameEs : nameEn,
+                    image: getPatternCover(`navidad-${slug}`),
+                    steps: getPatternStepCount(`navidad-${slug}`),
+                    fetch: slug,
+                    isNew: true,
+                })),
                 {
                     name: language.t("_dataNavidadBolaDeNieve"),
                     image: "https://res.cloudinary.com/dvuvk6yrw/image/upload/Navidad/Bola de nieve/patron-10",
@@ -309,19 +322,6 @@ export function content(language) {
                     fetch: "Gato con luces",
                     isNew: true,
                 },
-                ...[
-                    ['santa-claus-christmas', 'Papá Noel sonriente', 'Smiling Santa Claus'],
-                    ['nativity-star-silhouette', 'Belén bajo la estrella', 'Nativity under the star'],
-                    ['christmas-tree-star', 'Árbol de Navidad con estrella', 'Christmas tree with a star'],
-                    ['christmas-wreath-bow', 'Corona de Navidad con lazo', 'Christmas wreath with a bow'],
-                    ['gingerbread-cottage', 'Casita de jengibre', 'Gingerbread cottage'],
-                ].map(([slug, nameEs, nameEn]) => ({
-                    name: language.locale?.startsWith('es') ? nameEs : nameEn,
-                    image: getPatternCover(`navidad-${slug}`),
-                    steps: getPatternStepCount(`navidad-${slug}`),
-                    fetch: slug,
-                    isNew: true,
-                })),
             ]
         },
         {

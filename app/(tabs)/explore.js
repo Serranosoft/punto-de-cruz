@@ -231,15 +231,17 @@ export default function Explore() {
                 />
             </View>
 
-            <TouchableOpacity
-                style={styles.booksLink}
-                onPress={() => { recordEvent('ui_action', { screen: 'explorar', action: 'open_books' }); router.push('/pattern-books'); }}
-                accessibilityRole="button"
-            >
-                <Feather name="book-open" size={22} color="#d35400" />
-                <Text style={styles.booksLinkText}>{booksCopy.title}</Text>
-                <Feather name="chevron-right" size={20} color="#d35400" />
-            </TouchableOpacity>
+            <View style={styles.booksLinkContainer}>
+                <TouchableOpacity
+                    style={styles.booksLink}
+                    onPress={() => { recordEvent('ui_action', { screen: 'explorar', action: 'open_books' }); router.push('/pattern-books'); }}
+                    accessibilityRole="button"
+                >
+                    <Feather name="book-open" size={22} color="#d35400" />
+                    <Text style={styles.booksLinkText}>{booksCopy.title}</Text>
+                    <Feather name="chevron-right" size={20} color="#d35400" />
+                </TouchableOpacity>
+            </View>
 
             <FlatList
                 data={filteredPatterns}
@@ -260,9 +262,13 @@ export default function Explore() {
 }
 
 const styles = StyleSheet.create({
+    booksLinkContainer: {
+        backgroundColor: '#fff',
+        paddingTop: 12,
+        paddingBottom: 16,
+    },
     booksLink: {
         marginHorizontal: 20,
-        marginTop: 12,
         minHeight: 56,
         padding: 14,
         borderRadius: 16,
