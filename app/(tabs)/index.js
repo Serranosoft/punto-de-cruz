@@ -302,17 +302,13 @@ export default function Inicio() {
                 accessibilityRole="button"
                 accessibilityLabel={booksCopy.title}
             >
-                <View style={styles.booksTopRow}>
-                    <View style={styles.booksIcon}>
-                        <Ionicons name="book-outline" size={24} color="#a94524" />
+                <Text style={styles.booksTitle}>{booksCopy.homeTitle}</Text>
+                <View style={styles.booksBottomRow}>
+                    <View style={styles.booksCta}>
+                        <Text style={styles.booksCtaText}>{booksCopy.homeCta}</Text>
+                        <Ionicons name="arrow-forward" size={18} color="#fff" />
                     </View>
                     <BooksStitchMotif />
-                </View>
-                <Text style={styles.booksTitle}>{booksCopy.homeTitle}</Text>
-                <Text style={styles.booksSubtitle}>{booksCopy.description}</Text>
-                <View style={styles.booksCta}>
-                    <Text style={styles.booksCtaText}>{booksCopy.homeCta}</Text>
-                    <Ionicons name="arrow-forward" size={18} color="#fff" />
                 </View>
             </TouchableOpacity>
 
@@ -440,7 +436,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     booksCard: {
-        minHeight: 238,
         marginHorizontal: 20,
         marginBottom: 26,
         borderRadius: 24,
@@ -462,21 +457,11 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         backgroundColor: '#fffdf8',
     },
-    booksTopRow: {
+    booksBottomRow: {
         flexDirection: 'row',
-        alignItems: 'center',
+        alignItems: 'flex-end',
         justifyContent: 'space-between',
-        marginBottom: 20,
-    },
-    booksIcon: {
-        width: 48,
-        height: 48,
-        borderRadius: 16,
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#fff',
-        borderWidth: 1,
-        borderColor: '#e7d5b9',
+        gap: 12,
     },
     booksTitle: {
         maxWidth: 310,
@@ -484,28 +469,21 @@ const styles = StyleSheet.create({
         fontFamily: fonts.bold,
         fontSize: 21,
         lineHeight: 28,
-        marginBottom: 7,
-    },
-    booksSubtitle: {
-        maxWidth: 315,
-        color: '#6b5b4c',
-        fontFamily: fonts.regular,
-        fontSize: 12,
-        lineHeight: 18,
-        marginBottom: 17,
+        marginBottom: 14,
     },
     booksCta: {
         minHeight: 48,
-        alignSelf: 'flex-start',
+        flexShrink: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 8,
-        paddingHorizontal: 15,
+        gap: 6,
+        paddingHorizontal: 12,
         paddingVertical: 10,
         borderRadius: 16,
         backgroundColor: '#a94524',
     },
     booksCtaText: {
+        flexShrink: 1,
         color: '#fff',
         fontFamily: fonts.bold,
         fontSize: 12,
