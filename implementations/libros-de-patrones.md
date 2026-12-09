@@ -53,8 +53,8 @@ para acceder a sus imágenes y PDF durante 30 días. Cada volumen tiene su propi
 identidad y su propio desbloqueo.
 
 El tema por defecto es `auto`: durante octubre, según la fecha de Europe/Madrid,
-consulta primero Halloween; después completa el lote con otros libros de punto de
-cruz. Solo selecciona publicaciones de punto de cruz; descarta otras manualidades
+consulta primero Halloween y durante diciembre consulta primero Navidad; después
+completa el lote con otros libros de punto de cruz. Solo selecciona publicaciones de punto de cruz; descarta otras manualidades
 y omite las publicaciones ya importadas, incluso si están divididas en volúmenes.
 La prioridad depende de que el título o las etiquetas identifiquen el tema; no
 analiza el contenido visual de las páginas. Si el blog no ofrece suficientes
@@ -62,12 +62,13 @@ novedades, importa las disponibles; cero novedades termina sin publicar nada.
 
 ```sh
 npm run sync:pattern-books -- --theme halloween --limit 3
+npm run sync:pattern-books -- --theme christmas --limit 5
 npm run sync:pattern-books -- --theme all --limit 3
 npm run check:pattern-book-import
 ```
 
-`--theme halloween` fuerza la prioridad en cualquier mes y `--theme all` la
-desactiva. `--limit` indica publicaciones de origen, no volúmenes, y admite 1–100
+`--theme halloween` y `--theme christmas` fuerzan la prioridad en cualquier mes;
+`--theme all` la desactiva. `--limit` indica publicaciones de origen, no volúmenes, y admite 1–100
 (10 por defecto). Los libros anteriores conservan su orden, archivos e identidad;
 las novedades se añaden al final. No se vuelve a escribir un libro publicado.
 Los volúmenes comparten la portada, conservan todas sus páginas en orden y no
@@ -93,8 +94,8 @@ El plugin **Libros de patrones - Importación semanal**, instalado y activo en
 WordPress, sustituye la ejecución local. Está programado los **jueves a las
 10:00, Europe/Madrid**, con ajuste automático de horario de verano. Importa hasta
 dos publicaciones de origen por semana; cada una puede generar varios volúmenes
-de hasta 25 páginas. Halloween tiene prioridad durante octubre y la selección se
-completa con otros temas si faltan novedades de Halloween.
+de hasta 25 páginas. Halloween tiene prioridad durante octubre y Navidad durante
+diciembre. La selección se completa con otros temas si faltan novedades del tema preferente.
 
 La gestión está en **Libros de patrones → Importación semanal**:
 `https://mollydigital.manu-scholz.com/wp-admin/edit.php?post_type=pdcr_book&page=pdcr-weekly-import`.

@@ -14,7 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import AdBanner from "../src/components/AdBanner";
 
 import PdfDownload from "../src/layout/item/PdfDownload";
-import { getPatternImages } from "../src/utils/pattern-resources";
+import { getPatternImages, getPatternPdfUrl, getPatternAttribution } from "../src/utils/pattern-resources";
 import { recordEvent } from '../src/utils/usage-events';
 
 const PDF_UPLOAD_FOLDERS = {
@@ -74,6 +74,8 @@ export default function Item() {
     const [current, setCurrent] = useState(0);
 
     const isLastStep = (current + 1) === stepsNum;
+    const patternSlug = categoryFetch && subcategoryFetch ? `${slugify(categoryFetch)}-${slugify(subcategoryFetch)}` : '';
+    const attribution = getPatternAttribution(patternSlug);
 
     // Guardar en AsyncStorage inmediatamente al entrar al patrón y en cada avance
     useEffect(() => {
@@ -150,6 +152,11 @@ export default function Item() {
         }
         recordEvent('ui_action', { screen: 'patron', action: 'download_pdf' });
         const patternSlug = `${slugify(categoryFetch)}-${slugify(subcategoryFetch)}`;
+        const tutorialPdfUrl = getPatternPdfUrl(patternSlug);
+        if (tutorialPdfUrl) {
+            Linking.openURL(tutorialPdfUrl).catch((error) => console.error('handleDownload: no se pudo abrir el PDF', error));
+            return;
+        }
         const uploadFolder = PDF_UPLOAD_FOLDERS[patternSlug] || '2024/12';
         Linking.openURL(`https://mollydigital.manu-scholz.com/wp-content/uploads/${uploadFolder}/patron-${patternSlug}.pdf`)
             .catch((error) => console.error('handleDownload: no se pudo abrir el PDF', error));
@@ -171,6 +178,12 @@ export default function Item() {
                             <Text style={[ui.muted, ui.center]}>{language.t("_itemPdfInfo")}</Text>
                         </View>
                     </>
+                )}
+
+                {attribution && (
+                    <Text style={[ui.muted, ui.center]} onPress={() => Linking.openURL(attribution.url)}>
+                        {attribution.name}
+                    </Text>
                 )}
 
                 <AdBanner placement="pattern" embedded />

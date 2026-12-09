@@ -50,7 +50,9 @@ const copy = {
         sortShortest: 'Menos páginas',
         sortUnlocked: 'Desbloqueados primero',
         sortTitle: 'Título: A–Z',
-        availableBooks: '%{count} disponibles',
+        searchPlaceholder: 'Buscar revistas y libros...',
+        clearSearch: 'Borrar búsqueda',
+        noSearchResults: 'No se encontraron revistas ni libros.',
     },
     en: {
         title: 'Cross-stitch magazines and books',
@@ -103,7 +105,9 @@ const copy = {
         sortShortest: 'Fewest pages',
         sortUnlocked: 'Unlocked first',
         sortTitle: 'Title: A–Z',
-        availableBooks: '%{count} available',
+        searchPlaceholder: 'Search magazines and books...',
+        clearSearch: 'Clear search',
+        noSearchResults: 'No magazines or books found.',
     },
 };
 

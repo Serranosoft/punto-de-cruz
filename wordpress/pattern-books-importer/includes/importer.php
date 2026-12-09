@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 class PDCR_Weekly_Importer {
-    const VERSION = '1.1.0';
+    const VERSION = '1.2.0';
     const BLOG = 'https://revistasgratisdemanualidades.blogspot.com';
     const CONFIG = 'pdcr_weekly_import_config';
     const STATE = 'pdcr_weekly_import_state';
@@ -46,7 +46,8 @@ class PDCR_Weekly_Importer {
 
     public static function theme($timestamp = null) {
         $date = new DateTimeImmutable('@' . ($timestamp === null ? time() : $timestamp));
-        return $date->setTimezone(new DateTimeZone('Europe/Madrid'))->format('m') === '10' ? 'halloween' : 'all';
+        $month = $date->setTimezone(new DateTimeZone('Europe/Madrid'))->format('m');
+        return $month === '10' ? 'halloween' : ($month === '12' ? 'christmas' : 'all');
     }
 
     public static function week($timestamp = null) {
@@ -114,8 +115,8 @@ class PDCR_Weekly_Importer {
                 $theme = self::theme();
                 $state = array('id' => wp_generate_uuid4(), 'started_at' => gmdate('c'), 'week' => self::week(),
                     'running' => true, 'phase' => 'discover', 'limit' => $remaining, 'theme' => $theme,
-                    'query' => $theme === 'halloween' ? 'halloween' : 'punto de cruz',
-                    'search_url' => self::search_url($theme === 'halloween' ? 'halloween' : 'punto de cruz'),
+                    'query' => $theme === 'halloween' ? 'halloween' : ($theme === 'christmas' ? 'navidad' : 'punto de cruz'),
+                    'search_url' => self::search_url($theme === 'halloween' ? 'halloween' : ($theme === 'christmas' ? 'navidad' : 'punto de cruz')),
                     'visited' => array(), 'candidates' => array(), 'book_index' => 0, 'current' => null,
                     'completed' => array(), 'retries' => 0, 'error' => '');
             }
@@ -193,7 +194,8 @@ class PDCR_Weekly_Importer {
         return new DOMXPath($dom);
     }
 
-    public static function parse_search($html, $base, $halloween = false) {
+    public static function parse_search($html, $base, $theme = 'all') {
+        if (is_bool($theme)) $theme = $theme ? 'halloween' : 'all';
         $xpath = self::dom($html);
         $class = function($name) { return "contains(concat(' ',normalize-space(@class),' '),' $name ')"; };
         $posts = array();
@@ -204,7 +206,8 @@ class PDCR_Weekly_Importer {
             $title = trim(preg_replace('/\s+/u', ' ', $anchor->textContent));
             $text = strtolower(remove_accents($title . ' ' . $labels));
             if (!preg_match('/punto\s*(?:de\s*)?cruz/', $text)) continue;
-            if ($halloween && !preg_match('/halloween|noche\s+de\s+brujas/', $text)) continue;
+            if ($theme === 'halloween' && !preg_match('/halloween|noche\s+de\s+brujas/', $text)) continue;
+            if ($theme === 'christmas' && !preg_match('/navidad|naviden|nochebuena|santa\s+claus|papa\s+noel|christmas/', $text)) continue;
             $url = preg_replace('/[?#].*$/', '', self::absolute($anchor->getAttribute('href'), $base));
             if (self::is_blog_url($url)) $posts[$url] = array('title' => $title, 'source_url' => $url, 'import_id' => self::identity($url));
         }
@@ -241,7 +244,7 @@ class PDCR_Weekly_Importer {
         if ($state['phase'] === 'discover') {
             $url = $state['search_url'];
             if (in_array($url, $state['visited'], true)) throw new RuntimeException('La paginación del blog se repite.');
-            $page = self::parse_search(self::html($url), $url, $state['query'] === 'halloween');
+            $page = self::parse_search(self::html($url), $url, $state['query'] === 'halloween' ? 'halloween' : ($state['query'] === 'navidad' ? 'christmas' : 'all'));
             $state['visited'][] = $url;
             $known = self::known_ids();
             foreach ($page['posts'] as $post) {
@@ -251,7 +254,7 @@ class PDCR_Weekly_Importer {
             }
             if (count($state['candidates']) >= $state['limit']) self::select_candidates($state);
             elseif ($page['next'] && count($state['visited']) < 100) $state['search_url'] = $page['next'];
-            elseif ($state['query'] === 'halloween') {
+            elseif (in_array($state['query'], array('halloween', 'navidad'), true)) {
                 $state['query'] = 'punto de cruz';
                 $state['search_url'] = self::search_url('punto de cruz');
                 $state['visited'] = array();

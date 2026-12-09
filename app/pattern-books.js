@@ -1,8 +1,8 @@
 import { fonts } from "../src/utils/fonts";
-import React, { useCallback, useContext, useRef } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, FlatList, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Image } from 'expo-image';
-import { Ionicons } from '@expo/vector-icons';
+import { Feather, Ionicons } from '@expo/vector-icons';
 import { Stack, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LangContext } from '../src/utils/LangContext';
@@ -12,6 +12,7 @@ import { bookAccessKey, formatBookExpiry } from '../src/utils/pattern-book-acces
 import { usePatternBookAccess } from '../src/utils/use-pattern-book-access';
 import { usePatternBookSort } from '../src/utils/use-pattern-book-sort';
 import PatternBookSortPicker from '../src/components/PatternBookSortPicker';
+import { filterPatternBooks } from '../src/utils/pattern-books-search';
 import { recordEvent } from '../src/utils/usage-events';
 
 const BookCard = React.memo(function BookCard({ book, copy, onOpen, access, locale }) {
@@ -45,7 +46,13 @@ export default function PatternBooks() {
     const { books, loading, error, refresh } = usePatternBooks();
     const { statuses } = usePatternBookAccess(books);
     const { sortedBooks, sortOrder, selectSortOrder } = usePatternBookSort(books, statuses, language.locale);
+    const [searchQuery, setSearchQuery] = useState('');
+    const visibleBooks = useMemo(() => filterPatternBooks(sortedBooks, searchQuery), [sortedBooks, searchQuery]);
     const listRef = useRef(null);
+    const changeSearch = useCallback(value => {
+        setSearchQuery(value);
+        listRef.current?.scrollToOffset({ offset: 0, animated: false });
+    }, []);
     const changeSortOrder = useCallback(order => {
         recordEvent('ui_action', { screen: 'libros_de_patrones', action: 'sort_change' });
         selectSortOrder(order);
@@ -57,13 +64,31 @@ export default function PatternBooks() {
     return (
         <View style={styles.screen}>
             <Stack.Screen options={{ title: copy.title, headerBackTitle: '', headerTintColor: '#d35400' }} />
+            <View style={styles.searchBar}>
+                <Feather name="search" size={20} color="#888" style={styles.searchIcon} />
+                <TextInput
+                    style={styles.searchInput}
+                    placeholder={copy.searchPlaceholder}
+                    placeholderTextColor="#aaa"
+                    value={searchQuery}
+                    onChangeText={changeSearch}
+                    clearButtonMode="while-editing"
+                    accessibilityLabel={copy.searchPlaceholder}
+                    autoCorrect={false}
+                    returnKeyType="search"
+                />
+                {searchQuery.length > 0 && Platform.OS === 'android' && (
+                    <TouchableOpacity onPress={() => changeSearch('')} accessibilityRole="button" accessibilityLabel={copy.clearSearch}>
+                        <Feather name="x-circle" size={20} color="#888" />
+                    </TouchableOpacity>
+                )}
+            </View>
             <View style={styles.toolbar}>
-                <Text style={styles.count}>{books.length ? formatBookCopy(copy.availableBooks, { count: books.length }) : copy.sortBy}</Text>
                 <PatternBookSortPicker value={sortOrder} onChange={changeSortOrder} copy={copy} />
             </View>
             <FlatList
                 ref={listRef}
-                data={sortedBooks}
+                data={visibleBooks}
                 extraData={statuses}
                 renderItem={renderBook}
                 keyExtractor={book => book.id}
@@ -72,10 +97,11 @@ export default function PatternBooks() {
                 windowSize={5}
                 refreshing={loading && books.length > 0}
                 onRefresh={refresh}
+                keyboardShouldPersistTaps="handled"
                 ListEmptyComponent={(
                     <View style={styles.empty}>
                         {loading ? <ActivityIndicator color="#d35400" /> : null}
-                        <Text style={styles.description}>{loading ? copy.loading : error ? copy.loadError : copy.empty}</Text>
+                        <Text style={styles.description}>{loading ? copy.loading : error && !books.length ? copy.loadError : searchQuery.trim() && books.length ? copy.noSearchResults : copy.empty}</Text>
                         {!loading && error ? <TouchableOpacity style={styles.cta} onPress={refresh} accessibilityRole="button"><Text style={styles.ctaText}>{copy.retry}</Text></TouchableOpacity> : null}
                     </View>
                 )}
@@ -86,8 +112,10 @@ export default function PatternBooks() {
 
 const styles = StyleSheet.create({
     screen: { flex: 1, backgroundColor: '#f8f9fa' },
-    toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingHorizontal: 20, paddingTop: 16 },
-    count: { fontFamily: fonts.regular, fontSize: 12, color: '#666', flexShrink: 1 },
+    searchBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#f0f0f0', borderRadius: 12, paddingHorizontal: 12, height: 48, marginHorizontal: 20, marginTop: 16 },
+    searchIcon: { marginRight: 8 },
+    searchInput: { flex: 1, fontFamily: fonts.regular, fontSize: 15, color: '#333', height: '100%' },
+    toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 12, paddingHorizontal: 20, paddingTop: 16, paddingBottom: 16 },
     empty: { paddingVertical: 40, alignItems: 'center', gap: 12 },
     content: { padding: 20, gap: 16 },
     description: { fontFamily: fonts.regular, fontSize: 14, lineHeight: 22, color: '#666', marginBottom: 4 },

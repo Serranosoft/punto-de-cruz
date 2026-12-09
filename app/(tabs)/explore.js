@@ -52,7 +52,7 @@ const PatternCard = React.memo(({ item, onPress }) => {
 });
 
 const ALL_CATEGORY = 'all_patterns';
-const FEATURED_CATEGORY_ORDER = ['Conjuntos', 'Marcapaginas'];
+const FEATURED_CATEGORY_ORDER = ['Navidad', 'Conjuntos', 'Marcapaginas'];
 
 export default function Explore() {
     const insets = useSafeAreaInsets();

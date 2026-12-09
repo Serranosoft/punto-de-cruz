@@ -15,14 +15,30 @@ const BLOG = 'https://revistasgratisdemanualidades.blogspot.com';
 const SITE = 'https://wordpress.example';
 const postHtml = (title, slug, labels = 'punto de cruz') => `<div class="post"><h3 class="post-title"><a href="${BLOG}/${slug}.html">${title}</a></h3><div class="post-labels">${labels}</div></div>`;
 
-test('October preference uses Madrid, supports overrides and validates CLI arguments', () => {
+test('October and December preferences use Madrid, support overrides and validate CLI arguments', () => {
     assert.equal(preferredTheme('auto', new Date('2026-09-30T22:30:00Z')), 'halloween');
     assert.equal(preferredTheme('auto', new Date('2026-10-31T23:30:00Z')), 'all');
     assert.equal(preferredTheme('auto', new Date('2026-09-14T12:00:00Z')), 'all');
+    assert.equal(preferredTheme('auto', new Date('2026-11-30T23:30:00Z')), 'christmas');
+    assert.equal(preferredTheme('auto', new Date('2026-12-31T23:30:00Z')), 'all');
     assert.equal(preferredTheme('all', new Date('2026-10-14')), 'all');
     assert.equal(preferredTheme('halloween', new Date('2026-09-14')), 'halloween');
     assert.deepEqual(parseOptions(['--limit', '3', '--theme', 'halloween', '--dry-run']), { limit: 3, theme: 'halloween', dryRun: true });
-    for (const args of [['--limit', '0'], ['--limit'], ['--theme'], ['--theme', 'christmas'], ['--unknown']]) assert.throws(() => parseOptions(args));
+    assert.equal(parseOptions(['--theme', 'christmas']).theme, 'christmas');
+    for (const args of [['--limit', '0'], ['--limit'], ['--theme'], ['--theme', 'unknown'], ['--unknown']]) assert.throws(() => parseOptions(args));
+});
+
+test('Christmas first excludes unrelated crafts and falls back to general cross stitch', async () => {
+    const calls = [];
+    const books = await discoverBooks(2, { theme: 'christmas', requestHtml: async url => {
+        const query = new URL(url).searchParams.get('q');
+        calls.push(query);
+        return query === 'navidad'
+            ? postHtml('Navidad bordada', 'christmas', 'punto de cruz') + postHtml('Navidad en foami', 'foam', 'foami navidad')
+            : postHtml('Flores', 'flowers');
+    } });
+    assert.deepEqual(books.map(book => book.title), ['Navidad bordada', 'Flores']);
+    assert.deepEqual(calls, ['navidad', 'punto de cruz']);
 });
 
 test('Halloween first, pagination, general fallback, published series excluded, no unrelated crafts', async () => {

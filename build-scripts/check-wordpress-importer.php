@@ -96,6 +96,12 @@ function check($condition, $message) { if (!$condition) throw new RuntimeExcepti
 
 check(PDCR_Weekly_Importer::theme(strtotime('2026-09-30T22:30:00Z')) === 'halloween', 'October Madrid boundary');
 check(PDCR_Weekly_Importer::theme(strtotime('2026-10-31T23:30:00Z')) === 'all', 'November Madrid boundary');
+check(PDCR_Weekly_Importer::theme(strtotime('2026-11-30T23:30:00Z')) === 'christmas', 'December Madrid boundary');
+check(PDCR_Weekly_Importer::theme(strtotime('2026-12-31T23:30:00Z')) === 'all', 'January Madrid boundary');
+$christmasHtml = '<div class="post"><h3 class="post-title"><a href="/christmas.html">Punto de Cruz Navidad</a></h3></div>'
+    . '<div class="post"><h3 class="post-title"><a href="/foam.html">Navidad en foami</a></h3></div>'
+    . '<div class="post"><h3 class="post-title"><a href="/flowers.html">Punto de Cruz Flores</a></h3></div>';
+check(count(PDCR_Weekly_Importer::parse_search($christmasHtml, PDCR_Weekly_Importer::BLOG, 'christmas')['posts']) === 1, 'Christmas search excludes other crafts and themes');
 check(PDCR_Weekly_Importer::next_thursday(new DateTimeImmutable('2026-10-22T10:01:00+02:00')) === strtotime('2026-10-29T09:00:00Z'), 'Weekly time must follow Madrid DST');
 check(PDCR_Weekly_Importer::next_thursday(new DateTimeImmutable('2026-10-22T09:59:00+02:00')) === strtotime('2026-10-22T08:00:00Z'), 'Thursday before target');
 check(!PDCR_Weekly_Importer::is_blog_url('https://user@revistasgratisdemanualidades.blogspot.com/a'), 'URL credentials');

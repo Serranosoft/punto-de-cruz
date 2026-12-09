@@ -55,6 +55,10 @@ yarn-error.*
 /tmp/ump-export/
 /tmp/build-android-*.ps1
 /tmp/build-v*-backup/
+/tmp/christmas-tutorials/
+/tmp/inspect-christmas-sources.js
+/tmp/make-christmas-tutorials.py
+/tmp/upload-christmas-tutorials.js
 
 # Local mobile build outputs and Firebase administrative credentials
 *.aab

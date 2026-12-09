@@ -1,7 +1,7 @@
 param(
     [ValidateRange(1, 100)]
     [int]$Limit = 2,
-    [ValidateSet('auto', 'halloween', 'all')]
+    [ValidateSet('auto', 'halloween', 'christmas', 'all')]
     [string]$Theme = 'auto',
     [switch]$DryRun
 )

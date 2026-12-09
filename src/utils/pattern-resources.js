@@ -1,4 +1,12 @@
 const CLOUDINARY_IMAGE_BASE_URL = 'https://res.cloudinary.com/dvuvk6yrw/image/upload';
+const CHRISTMAS_TUTORIAL_BASE_URL = 'https://mollydigital.manu-scholz.com/wp-content/uploads/2026/12';
+const CHRISTMAS_TUTORIALS = {
+    'navidad-santa-claus-christmas': 'santa-claus-christmas',
+    'navidad-nativity-star-silhouette': 'nativity-star-silhouette',
+    'navidad-christmas-tree-star': 'christmas-tree-star',
+    'navidad-christmas-wreath-bow': 'christmas-wreath-bow',
+    'navidad-gingerbread-cottage': 'gingerbread-cottage',
+};
 
 const PATTERN_PUBLIC_IDS = {
     'halloween-too-cute-to-spook': [
@@ -239,6 +247,12 @@ const PATTERN_PUBLIC_IDS = {
 };
 
 export function getPatternImages(patternSlug) {
+    const tutorial = CHRISTMAS_TUTORIALS[patternSlug];
+    if (tutorial) return [
+        `${CHRISTMAS_TUTORIAL_BASE_URL}/patron-navidad-${tutorial}-cover.webp`,
+        `${CHRISTMAS_TUTORIAL_BASE_URL}/patron-navidad-${tutorial}-chart.png`,
+        `${CHRISTMAS_TUTORIAL_BASE_URL}/patron-navidad-${tutorial}-legend.png`,
+    ];
     const publicIds = PATTERN_PUBLIC_IDS[patternSlug];
     return publicIds?.map(publicId => `${CLOUDINARY_IMAGE_BASE_URL}/${publicId}`) || [];
 }
@@ -248,5 +262,16 @@ export function getPatternCover(patternSlug) {
 }
 
 export function getPatternStepCount(patternSlug) {
+    if (CHRISTMAS_TUTORIALS[patternSlug]) return 3;
     return PATTERN_PUBLIC_IDS[patternSlug]?.length || 0;
+}
+
+export function getPatternPdfUrl(patternSlug) {
+    const tutorial = CHRISTMAS_TUTORIALS[patternSlug];
+    return tutorial ? `${CHRISTMAS_TUTORIAL_BASE_URL}/patron-navidad-${tutorial}-pdf.pdf` : null;
+}
+
+export function getPatternAttribution(patternSlug) {
+    const tutorial = CHRISTMAS_TUTORIALS[patternSlug];
+    return tutorial ? { name: 'PatternHoop · CC BY 4.0', url: `https://patternhoop.com/en/gallery/${tutorial}` } : null;
 }

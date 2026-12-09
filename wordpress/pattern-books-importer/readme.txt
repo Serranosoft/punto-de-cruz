@@ -1,12 +1,12 @@
 === Libros de patrones - Importación semanal ===
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 
 Requiere el plugin Libros de patrones (pdcr_book). Importa hasta dos publicaciones
 nuevas por semana desde revistasgratisdemanualidades.blogspot.com. Los jueves a
-las 10:00 Europe/Madrid; Halloween tiene prioridad en octubre y se completa con
+las 10:00 Europe/Madrid; Halloween tiene prioridad en octubre y Navidad en diciembre. Se completa con
 otros temas. Funciona íntegramente en PHP, con una cola reanudable de WP-Cron.
 Si no hay visitas a WordPress, la ejecución puede retrasarse. No necesita Node,
 Codex ni un ordenador local encendido.

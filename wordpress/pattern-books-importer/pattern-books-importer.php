@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Libros de patrones - Importación semanal
- * Description: Importa dos libros por semana en el servidor, con prioridad de Halloween en octubre.
- * Version: 1.1.0
+ * Description: Importa dos libros por semana en el servidor, con prioridad de Halloween en octubre y Navidad en diciembre.
+ * Version: 1.2.0
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * License: GPL-2.0-or-later

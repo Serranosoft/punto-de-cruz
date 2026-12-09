@@ -62,9 +62,9 @@ function imageUrls(html, postUrl) {
 
 async function discoverBooks(limit, { theme = 'auto', date = new Date(), excludedIds = new Set(), requestHtml = request, maxSearchPages = 100 } = {}) {
     const posts = new Map();
-    const seasonal = preferredTheme(theme, date) === 'halloween';
-    // Search Halloween first, then fill the batch with other cross-stitch books.
-    for (const query of seasonal ? ['halloween', 'punto de cruz'] : ['punto de cruz']) {
+    const seasonal = preferredTheme(theme, date);
+    // Search the seasonal theme first, then fill the batch with other cross-stitch books.
+    for (const query of ['halloween', 'christmas'].includes(seasonal) ? [seasonal === 'christmas' ? 'navidad' : seasonal, 'punto de cruz'] : ['punto de cruz']) {
         let url = `${BLOG}/search?${new URLSearchParams({ q: query, 'max-results': '10' })}`;
         const visited = new Set();
         while (url && posts.size < limit) {
@@ -82,6 +82,7 @@ async function discoverBooks(limit, { theme = 'auto', date = new Date(), exclude
                 const text = normalize(`${title} ${labels}`);
                 if (!/punto\s*(?:de\s*)?cruz/.test(text)) return;
                 if (query === 'halloween' && !/halloween|noche\s+de\s+brujas/.test(text)) return;
+                if (query === 'navidad' && !/navidad|naviden|nochebuena|santa\s+claus|papa\s+noel|christmas/.test(text)) return;
                 const href = $(anchor).attr('href');
                 if (!href) return;
                 const parsed = new URL(href, BLOG);

@@ -26,12 +26,22 @@ const preferences = load('src/utils/pattern-books-sort-preference.js', {
     '@react-native-async-storage/async-storage': {}, './pattern-books-sort': sorts,
 });
 const copy = load('src/utils/pattern-books-copy.js');
+const search = load('src/utils/pattern-books-search.js');
 const books = [
     { id: '1', importId: 'first', title: 'Árbol 10', publishedAt: '2026-10-15T10:00:00Z', pageCount: 5 },
     { id: '2', importId: 'second', title: 'Árbol 2', publishedAt: '2026-10-01T10:00:00Z', pageCount: 25 },
     { id: '3', importId: 'third', title: 'Zebra', publishedAt: '2026-10-10T10:00:00Z', pageCount: 10 },
 ];
 const ids = items => items.map(book => book.id);
+
+test('book search ignores accents, case and extra spaces while preserving the chosen order', () => {
+    const ordered = sorts.sortPatternBooks(books, 'title', {}, 'es');
+    assert.deepEqual(ids(search.filterPatternBooks(ordered, '  ARBOL  ')), ['2', '1']);
+    assert.deepEqual(ids(search.filterPatternBooks(ordered, 'árbol 10')), ['1']);
+    assert.deepEqual(ids(search.filterPatternBooks(ordered, 'zEbRa')), ['3']);
+    assert.deepEqual(ids(search.filterPatternBooks(ordered, 'inexistente')), []);
+    assert.equal(search.filterPatternBooks(ordered, '   '), ordered);
+});
 
 test('all six orders, real publication dates, natural titles, stable ties and no mutation', () => {
     const snapshot = structuredClone(books);
@@ -148,6 +158,8 @@ test('collection displays sorted books, updates on access changes and scrolls to
     let picker;
     let scrolled = false;
     let navigated;
+    let searchInput;
+    let searchText = '';
     const events = [];
     const entries = books.map(book => ({ ...book, coverUrl: 'https://example.com/cover.jpg', images: [{ url: 'https://example.com/page.jpg' }] }));
     const statuses = { [access.bookAccessKey(entries[1])]: { isActive: true } };
@@ -158,14 +170,15 @@ test('collection displays sorted books, updates on access changes and scrolls to
     });
     const native = tag => ({ children }) => React.createElement(tag, null, children);
     const Screen = load('app/pattern-books.js', {
+        react: { ...React, useState: () => [searchText, value => { searchText = value; }] },
         '../src/utils/fonts': { fonts: {} },
-        'react-native': { View: native('div'), Text: native('span'), TouchableOpacity: native('button'), ActivityIndicator: () => null,
+        'react-native': { View: native('div'), Text: native('span'), TextInput: props => { searchInput = props; return React.createElement('input'); }, TouchableOpacity: native('button'), ActivityIndicator: () => null, Platform: { OS: 'android' },
             StyleSheet: { create: value => value }, FlatList: props => {
                 displayed = props.data;
                 props.ref.current = { scrollToOffset: options => { scrolled = options.offset === 0; } };
-                return React.createElement('div', null, props.data.map(item => React.createElement(React.Fragment, { key: item.id }, props.renderItem({ item }))));
+                return React.createElement('div', null, props.data.length ? props.data.map(item => React.createElement(React.Fragment, { key: item.id }, props.renderItem({ item }))) : props.ListEmptyComponent);
             } },
-        'expo-image': { Image: () => null }, '@expo/vector-icons': { Ionicons: () => null },
+        'expo-image': { Image: () => null }, '@expo/vector-icons': { Ionicons: () => null, Feather: () => null },
         'expo-router': { Stack: { Screen: () => null }, useRouter: () => ({ push: value => { navigated = value; } }) },
         'react-native-safe-area-context': { useSafeAreaInsets: () => ({ bottom: 0 }) },
         '../src/utils/LangContext': { LangContext: React.createContext({ language: { locale: 'es' } }) },
@@ -173,6 +186,7 @@ test('collection displays sorted books, updates on access changes and scrolls to
         '../src/utils/pattern-books-copy': copy, '../src/utils/pattern-book-access': access,
         '../src/utils/use-pattern-book-access': { usePatternBookAccess: () => ({ statuses }) },
         '../src/utils/use-pattern-book-sort': useSort,
+        '../src/utils/pattern-books-search': search,
         '../src/utils/usage-events': { recordEvent: (...args) => events.push(args) },
         '../src/components/PatternBookSortPicker': { __esModule: true, default: props => { picker = props; return null; } },
     }).default;
@@ -187,4 +201,14 @@ test('collection displays sorted books, updates on access changes and scrolls to
     renderToStaticMarkup(React.createElement(Screen));
     assert.deepEqual(ids(displayed), ['2', '3', '1']);
     assert.equal(navigated, undefined, 'Sorting must not navigate away from the collection');
+    searchInput.onChangeText('  ARBOL ');
+    renderToStaticMarkup(React.createElement(Screen));
+    assert.deepEqual(ids(displayed), ['2', '1']);
+    searchInput.onChangeText('none');
+    const emptySearch = renderToStaticMarkup(React.createElement(Screen));
+    assert.deepEqual(displayed, []);
+    assert.ok(emptySearch.includes(copy.getPatternBooksCopy('es').noSearchResults));
+    searchInput.onChangeText('');
+    renderToStaticMarkup(React.createElement(Screen));
+    assert.deepEqual(ids(displayed), ['2', '3', '1']);
 });
