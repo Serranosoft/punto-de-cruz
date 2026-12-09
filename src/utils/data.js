@@ -30,77 +30,66 @@ export function content(language) {
                     image: getPatternCover("alimentos-tortitas"),
                     steps: getPatternStepCount("alimentos-tortitas"),
                     fetch: "Tortitas",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosCafe"),
                     image: getPatternCover("alimentos-cafe"),
                     steps: getPatternStepCount("alimentos-cafe"),
                     fetch: "Cafe",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosTaco"),
                     image: getPatternCover("alimentos-taco"),
                     steps: getPatternStepCount("alimentos-taco"),
                     fetch: "Taco",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosHuevoFrito"),
                     image: getPatternCover("alimentos-huevo-frito"),
                     steps: getPatternStepCount("alimentos-huevo-frito"),
                     fetch: "Huevo frito",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosPerritoCaliente"),
                     image: getPatternCover("alimentos-perrito-caliente"),
                     steps: getPatternStepCount("alimentos-perrito-caliente"),
                     fetch: "Perrito caliente",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosHelado"),
                     image: getPatternCover("alimentos-helado"),
                     steps: getPatternStepCount("alimentos-helado"),
                     fetch: "Helado",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosTarta"),
                     image: getPatternCover("alimentos-tarta"),
                     steps: getPatternStepCount("alimentos-tarta"),
                     fetch: "Tarta",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosGalleta"),
                     image: getPatternCover("alimentos-galleta"),
                     steps: getPatternStepCount("alimentos-galleta"),
                     fetch: "Galleta",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosQueso"),
                     image: getPatternCover("alimentos-queso"),
                     steps: getPatternStepCount("alimentos-queso"),
                     fetch: "Queso",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosRefresco"),
                     image: getPatternCover("alimentos-refresco"),
                     steps: getPatternStepCount("alimentos-refresco"),
                     fetch: "Refresco",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataAlimentosCruasan"),
                     image: getPatternCover("alimentos-cruasan"),
                     steps: getPatternStepCount("alimentos-cruasan"),
                     fetch: "Cruasan",
-                    isNew: true,
                 },
             ]
         },
@@ -137,7 +126,6 @@ export function content(language) {
                     image: getPatternCover("sencillo-monte-fuji"),
                     steps: getPatternStepCount("sencillo-monte-fuji"),
                     fetch: "Monte Fuji",
-                    isNew: true,
                 },
             ]
         },
@@ -174,21 +162,18 @@ export function content(language) {
                     image: getPatternCover("bebe-chico"),
                     steps: getPatternStepCount("bebe-chico"),
                     fetch: "Chico",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataBebeChica"),
                     image: getPatternCover("bebe-chica"),
                     steps: getPatternStepCount("bebe-chica"),
                     fetch: "Chica",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataBebeRecienNacido"),
                     image: getPatternCover("bebe-recien-nacido"),
                     steps: getPatternStepCount("bebe-recien-nacido"),
                     fetch: "Recien nacido",
-                    isNew: true,
                 }
             ]
         },
@@ -225,21 +210,18 @@ export function content(language) {
                     image: getPatternCover("modernos-noche-estrellada"),
                     steps: getPatternStepCount("modernos-noche-estrellada"),
                     fetch: "Noche estrellada",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataModernosArtDeco"),
                     image: getPatternCover("modernos-art-deco"),
                     steps: getPatternStepCount("modernos-art-deco"),
                     fetch: "Art deco",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataModernosElBeso"),
                     image: getPatternCover("modernos-el-beso"),
                     steps: getPatternStepCount("modernos-el-beso"),
                     fetch: "El beso",
-                    isNew: true,
                 },
             ]
         },
@@ -270,7 +252,6 @@ export function content(language) {
                     image: getPatternCover("perros-jack-russell"),
                     steps: getPatternStepCount("perros-jack-russell"),
                     fetch: "Jack Russell",
-                    isNew: true,
                 },
             ]
         },
@@ -320,7 +301,6 @@ export function content(language) {
                     image: getPatternCover("navidad-gato-con-luces"),
                     steps: getPatternStepCount("navidad-gato-con-luces"),
                     fetch: "Gato con luces",
-                    isNew: true,
                 },
             ]
         },
@@ -351,56 +331,48 @@ export function content(language) {
                     image: getPatternCover("halloween-too-cute-to-spook"),
                     steps: getPatternStepCount("halloween-too-cute-to-spook"),
                     fetch: "Too Cute to Spook",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenOneCoolGhoul"),
                     image: getPatternCover("halloween-one-cool-ghoul"),
                     steps: getPatternStepCount("halloween-one-cool-ghoul"),
                     fetch: "One Cool Ghoul",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenGhoulGang"),
                     image: getPatternCover("halloween-ghoul-gang"),
                     steps: getPatternStepCount("halloween-ghoul-gang"),
                     fetch: "Ghoul Gang",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenCalaveraDeAnimal"),
                     image: getPatternCover("halloween-calavera-de-animal"),
                     steps: getPatternStepCount("halloween-calavera-de-animal"),
                     fetch: "Calavera de animal",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenPitonSilbante"),
                     image: getPatternCover("halloween-piton-silbante"),
                     steps: getPatternStepCount("halloween-piton-silbante"),
                     fetch: "Piton silbante",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenCalaveraConFlores"),
                     image: getPatternCover("halloween-calavera-con-flores"),
                     steps: getPatternStepCount("halloween-calavera-con-flores"),
                     fetch: "Calavera con flores",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenGatoEsqueleto"),
                     image: getPatternCover("halloween-gato-esqueleto"),
                     steps: getPatternStepCount("halloween-gato-esqueleto"),
                     fetch: "Gato esqueleto",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataHalloweenPeace"),
                     image: getPatternCover("halloween-peace"),
                     steps: getPatternStepCount("halloween-peace"),
                     fetch: "Peace",
-                    isNew: true,
                 },
             ]
         },
@@ -431,14 +403,12 @@ export function content(language) {
                     image: getPatternCover("flores-geranio"),
                     steps: getPatternStepCount("flores-geranio"),
                     fetch: "Geranio",
-                    isNew: true,
                 },
                 {
                     name: language.t("_dataFloresTrioDeRosas"),
                     image: getPatternCover("flores-trio-de-rosas"),
                     steps: getPatternStepCount("flores-trio-de-rosas"),
                     fetch: "Trio de rosas",
-                    isNew: true,
                 },
             ]
         },
@@ -487,7 +457,6 @@ export function content(language) {
                     image: getPatternCover("animales-pluma-de-arrendajo"),
                     steps: getPatternStepCount("animales-pluma-de-arrendajo"),
                     fetch: "Pluma de arrendajo",
-                    isNew: true,
                 },
             ]
         },
@@ -530,7 +499,6 @@ export function content(language) {
                     image: getPatternCover("cocina-frutas-y-verduras"),
                     steps: getPatternStepCount("cocina-frutas-y-verduras"),
                     fetch: "Frutas y verduras",
-                    isNew: true,
                 },
             ]
         },
@@ -543,21 +511,18 @@ export function content(language) {
                     image: getPatternCover("conjuntos-naturaleza"),
                     steps: getPatternStepCount("conjuntos-naturaleza"),
                     fetch: "Naturaleza",
-                    isNew: true,
                 }
             ]
         },
         {
             name: language.t("_dataMarcapaginas"),
             fetch: "Marcapaginas",
-            isNew: true,
             subcategories: [
                 {
                     name: language.t("_dataMarcapaginasFloral"),
                     image: getPatternCover("marcapaginas-floral"),
                     steps: getPatternStepCount("marcapaginas-floral"),
                     fetch: "Floral",
-                    isNew: true,
                 }
             ]
         }

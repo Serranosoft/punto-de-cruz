@@ -4,7 +4,7 @@ import { Image } from 'expo-image';
 import { Feather, Ionicons } from '@expo/vector-icons';
 import { ui } from '../../src/utils/styles';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Line, Path } from 'react-native-svg';
 import { useContext, useState, useCallback, useMemo } from 'react';
 import { LangContext } from '../../src/utils/LangContext';
 import { content } from '../../src/utils/data';
@@ -20,6 +20,42 @@ import {
 import { getPatternBooksCopy } from '../../src/utils/pattern-books-copy';
 import ChristmasHome from '../../src/layout/home/christmas-home';
 import { recordEvent } from '../../src/utils/usage-events';
+
+const BOOKS_STITCH_HEART = [
+    '.XX.XX.',
+    'XXXXXXX',
+    'XXXXXXX',
+    '.XXXXX.',
+    '..XXX..',
+    '...X...',
+];
+
+function BooksStitchMotif() {
+    return (
+        <View style={styles.booksEmbroidery} accessible={false} pointerEvents="none">
+            <Svg width={64} height={64} viewBox="0 0 64 64">
+                {Array.from({ length: 8 }, (_, index) => (
+                    <Line key={`vertical-${index}`} x1={4 + index * 8} y1={8} x2={4 + index * 8} y2={56} stroke="#e9ddc9" strokeWidth={0.7} />
+                ))}
+                {Array.from({ length: 7 }, (_, index) => (
+                    <Line key={`horizontal-${index}`} x1={4} y1={8 + index * 8} x2={60} y2={8 + index * 8} stroke="#e9ddc9" strokeWidth={0.7} />
+                ))}
+                {BOOKS_STITCH_HEART.flatMap((row, rowIndex) =>
+                    [...row].map((stitch, columnIndex) => stitch === 'X' ? (
+                        <Path
+                            key={`${rowIndex}-${columnIndex}`}
+                            d={`M ${6 + columnIndex * 8} ${10 + rowIndex * 8} l 4 4 m 0 -4 l -4 4`}
+                            stroke="#b94a36"
+                            strokeWidth={2}
+                            strokeLinecap="round"
+                            fill="none"
+                        />
+                    ) : null)
+                )}
+            </Svg>
+        </View>
+    );
+}
 
 export default function Inicio() {
     const { language } = useContext(LangContext);
@@ -266,18 +302,17 @@ export default function Inicio() {
                 accessibilityRole="button"
                 accessibilityLabel={booksCopy.title}
             >
-                <View style={styles.booksGlowLarge} />
-                <View style={styles.booksGlowSmall} />
                 <View style={styles.booksTopRow}>
                     <View style={styles.booksIcon}>
-                        <Ionicons name="book-outline" size={24} color="#d35400" />
+                        <Ionicons name="book-outline" size={24} color="#a94524" />
                     </View>
+                    <BooksStitchMotif />
                 </View>
                 <Text style={styles.booksTitle}>{booksCopy.homeTitle}</Text>
                 <Text style={styles.booksSubtitle}>{booksCopy.description}</Text>
                 <View style={styles.booksCta}>
                     <Text style={styles.booksCtaText}>{booksCopy.homeCta}</Text>
-                    <Ionicons name="arrow-forward" size={18} color="#d35400" />
+                    <Ionicons name="arrow-forward" size={18} color="#fff" />
                 </View>
             </TouchableOpacity>
 
@@ -405,36 +440,27 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
     },
     booksCard: {
-        overflow: 'hidden',
         minHeight: 238,
         marginHorizontal: 20,
         marginBottom: 26,
         borderRadius: 24,
         padding: 22,
-        backgroundColor: '#d35400',
-        shadowColor: '#d35400',
+        backgroundColor: '#fff9ed',
+        borderWidth: 1,
+        borderColor: '#e7d5b9',
+        shadowColor: '#8b6340',
         shadowOffset: { width: 0, height: 8 },
-        shadowOpacity: 0.2,
+        shadowOpacity: 0.12,
         shadowRadius: 14,
         elevation: 6,
     },
-    booksGlowLarge: {
-        position: 'absolute',
-        width: 180,
-        height: 180,
-        top: -85,
-        right: -40,
-        borderRadius: 90,
-        backgroundColor: 'rgba(255, 255, 255, 0.14)',
-    },
-    booksGlowSmall: {
-        position: 'absolute',
-        width: 100,
-        height: 100,
-        top: 40,
-        right: 45,
-        borderRadius: 50,
-        backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    booksEmbroidery: {
+        padding: 4,
+        borderWidth: 1,
+        borderStyle: 'dashed',
+        borderColor: '#d3b998',
+        borderRadius: 12,
+        backgroundColor: '#fffdf8',
     },
     booksTopRow: {
         flexDirection: 'row',
@@ -449,11 +475,12 @@ const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: '#fff',
-        transform: [{ rotate: '-5deg' }],
+        borderWidth: 1,
+        borderColor: '#e7d5b9',
     },
     booksTitle: {
         maxWidth: 310,
-        color: '#fff',
+        color: '#392e25',
         fontFamily: fonts.bold,
         fontSize: 21,
         lineHeight: 28,
@@ -461,7 +488,7 @@ const styles = StyleSheet.create({
     },
     booksSubtitle: {
         maxWidth: 315,
-        color: '#fff',
+        color: '#6b5b4c',
         fontFamily: fonts.regular,
         fontSize: 12,
         lineHeight: 18,
@@ -476,10 +503,10 @@ const styles = StyleSheet.create({
         paddingHorizontal: 15,
         paddingVertical: 10,
         borderRadius: 16,
-        backgroundColor: '#fff',
+        backgroundColor: '#a94524',
     },
     booksCtaText: {
-        color: '#d35400',
+        color: '#fff',
         fontFamily: fonts.bold,
         fontSize: 12,
     },
