@@ -2,53 +2,39 @@ import { fonts } from "../../src/utils/fonts";
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { View, Text, StyleSheet, TextInput, FlatList, TouchableOpacity, KeyboardAvoidingView, Platform, Alert } from 'react-native';
 import { Feather } from '@expo/vector-icons';
-import { useFocusEffect, useRouter } from 'expo-router';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useFocusEffect } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useContext } from 'react';
 import { LangContext } from '../../src/utils/LangContext';
 import { AchievementsContext } from '../../src/utils/AchievementsContext';
 import { DMC_COLORS } from '../../src/utils/dmc';
+import { BRANDS, getBrandThreads, threadKey } from '../../src/utils/thread-catalog';
+import { changeThreadQuantity, loadThreadStash, toggleThreadShopping } from '../../src/utils/thread-stash';
+import { threadCopy } from '../../src/utils/thread-converter-copy';
 import { recordEvent } from '../../src/utils/usage-events';
 
-// Muestra reducida de colores DMC para el inventario
-// DMC_COLORS is now imported from src/utils/dmc.js
+const catalog = BRANDS.flatMap(brand => getBrandThreads(brand));
+const catalogKeys = new Set(catalog.map(item => threadKey(item.brand, item.code)));
+const threads = [...catalog, ...DMC_COLORS.map(item => ({ ...item, brand: 'DMC', code: item.code.toUpperCase() }))
+    .filter(item => !catalogKeys.has(threadKey(item.brand, item.code)))];
 
 export default function Stash() {
     const insets = useSafeAreaInsets();
-    const router = useRouter();
     const { language } = useContext(LangContext);
+    const t = threadCopy(language.locale);
     const { unlockAchievement } = useContext(AchievementsContext);
-    const [activeTab, setActiveTab] = useState('Hilos'); // Hilos, Compra, Patrones
+    const [activeTab, setActiveTab] = useState('Hilos');
+    const [brandFilter, setBrandFilter] = useState('DMC');
     const [searchQuery, setSearchQuery] = useState('');
 
-    // States for Persistence
-    const [inventory, setInventory] = useState({}); // { '310': 2, '666': 0 }
-    const [shoppingList, setShoppingList] = useState({}); // { '666': true }
+    const [inventory, setInventory] = useState({});
+    const [shoppingList, setShoppingList] = useState({});
 
     const loadData = async () => {
         try {
-            const storedInventory = await AsyncStorage.getItem('stash_inventory');
-            const storedShopping = await AsyncStorage.getItem('stash_shopping');
-
-            if (storedInventory) {
-                try {
-                    const parsed = JSON.parse(storedInventory);
-                    setInventory(parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {});
-                } catch (e) {
-                    console.error("Error parseando inventario", e);
-                    setInventory({});
-                }
-            }
-            if (storedShopping) {
-                try {
-                    const parsed = JSON.parse(storedShopping);
-                    setShoppingList(parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {});
-                } catch (e) {
-                    console.error("Error parseando lista de compra", e);
-                    setShoppingList({});
-                }
-            }
+            const state = await loadThreadStash();
+            setInventory(state.inventory);
+            setShoppingList(state.shopping);
         } catch (e) {
             console.error("Error cargando inventario", e);
         }
@@ -60,45 +46,42 @@ export default function Stash() {
         }, [])
     );
 
-    const updateInventory = async (code, increment) => {
+    const updateInventory = async (item, increment) => {
         recordEvent('ui_action', { screen: 'alijo', action: increment > 0 ? 'inventory_add' : 'inventory_remove' });
-        const newQty = Math.max(0, (inventory[code] || 0) + increment);
-        const newInventory = { ...inventory, [code]: newQty };
-        setInventory(newInventory);
-        await AsyncStorage.setItem('stash_inventory', JSON.stringify(newInventory));
+        try {
+            const state = await changeThreadQuantity(item.brand, item.code, increment);
+            setInventory(state.inventory);
 
         // Logro Coleccionista
-        if (Object.keys(newInventory).filter(k => newInventory[k] > 0).length >= 20) {
-            unlockAchievement('coleccionista');
-        }
+            if (Object.keys(state.inventory).filter(k => state.inventory[k] > 0).length >= 20) unlockAchievement('coleccionista');
+        } catch (e) { console.error('Error guardando inventario', e); Alert.alert(language.t('_stashTitle'), t.saveError); }
     };
 
-    const toggleShoppingList = async (code) => {
-        recordEvent('ui_action', { screen: 'alijo', action: shoppingList[code] ? 'shopping_remove' : 'shopping_add' });
-        const newShopping = { ...shoppingList };
-        if (newShopping[code]) {
-            delete newShopping[code];
-        } else {
-            newShopping[code] = true;
-        }
-        setShoppingList(newShopping);
-        await AsyncStorage.setItem('stash_shopping', JSON.stringify(newShopping));
+    const toggleShoppingList = async (item) => {
+        const key = threadKey(item.brand, item.code);
+        recordEvent('ui_action', { screen: 'alijo', action: shoppingList[key] ? 'shopping_remove' : 'shopping_add' });
+        try {
+            const state = await toggleThreadShopping(item.brand, item.code);
+            setShoppingList(state.shopping);
+        } catch (e) { console.error('Error guardando compras', e); Alert.alert(language.t('_stashTitle'), t.saveError); }
     };
 
     // Filter Logic
     const filteredThreads = useMemo(() => {
-        let list = DMC_COLORS;
+        let list = threads;
+        list = list.filter(item => brandFilter === 'Todas' || item.brand === brandFilter);
         if (searchQuery) {
             list = list.filter(item =>
-                item.code.includes(searchQuery) ||
-                item.name.toLowerCase().includes(searchQuery.toLowerCase())
+                item.code.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                item.brand.toLowerCase().includes(searchQuery.toLowerCase())
             );
         }
         if (activeTab === 'Compra') {
-            list = list.filter(item => shoppingList[item.code]);
+            list = list.filter(item => shoppingList[threadKey(item.brand, item.code)]);
         }
         return list;
-    }, [searchQuery, activeTab, shoppingList]);
+    }, [searchQuery, activeTab, shoppingList, brandFilter]);
 
     useEffect(() => {
         if (!searchQuery.trim()) return;
@@ -110,33 +93,34 @@ export default function Stash() {
     }, [searchQuery, filteredThreads.length]);
 
     const renderThreadItem = ({ item }) => {
-        const qty = inventory[item.code] || 0;
-        const isShopping = shoppingList[item.code] || false;
+        const key = threadKey(item.brand, item.code);
+        const qty = inventory[key] || 0;
+        const isShopping = shoppingList[key] || false;
 
         return (
             <View style={styles.threadCard}>
                 <View style={styles.threadInfo}>
-                    <View style={[styles.colorSwatch, { backgroundColor: item.hex, borderWidth: item.hex === '#FFFFFF' ? 1 : 0, borderColor: '#ddd' }]} />
+                    <View style={[styles.colorSwatch, { backgroundColor: item.hex || '#f0e9e3', borderWidth: 1, borderColor: '#ddd' }]} />
                     <View>
-                        <Text style={styles.threadCode}>{language.t('_stashDmcCode', { code: item.code })}</Text>
-                        <Text style={styles.threadName}>{item.name}</Text>
+                        <Text style={styles.threadCode}>{item.brand} {item.code}</Text>
+                        {item.name ? <Text style={styles.threadName}>{item.name}</Text> : null}
                     </View>
                 </View>
 
                 <View style={styles.threadControls}>
                     <TouchableOpacity
                         style={[styles.shoppingBtn, isShopping && styles.shoppingBtnActive]}
-                        onPress={() => toggleShoppingList(item.code)}
+                        onPress={() => toggleShoppingList(item)}
                     >
                         <Feather name="shopping-cart" size={16} color={isShopping ? "#fff" : "#888"} />
                     </TouchableOpacity>
 
                     <View style={styles.stepper}>
-                        <TouchableOpacity style={styles.stepBtn} onPress={() => updateInventory(item.code, -1)}>
+                        <TouchableOpacity style={styles.stepBtn} onPress={() => updateInventory(item, -1)}>
                             <Feather name="minus" size={16} color="#d35400" />
                         </TouchableOpacity>
                         <Text style={styles.stepVal}>{qty}</Text>
-                        <TouchableOpacity style={styles.stepBtn} onPress={() => updateInventory(item.code, 1)}>
+                        <TouchableOpacity style={styles.stepBtn} onPress={() => updateInventory(item, 1)}>
                             <Feather name="plus" size={16} color="#d35400" />
                         </TouchableOpacity>
                     </View>
@@ -159,11 +143,17 @@ export default function Stash() {
                         <TouchableOpacity
                             key={tab.id}
                             style={[styles.tabBtn, activeTab === tab.id && styles.tabBtnActive]}
-                            onPress={() => { recordEvent('ui_action', { screen: 'alijo', action: tab.id === 'Compra' ? 'shopping_tab' : 'threads_tab' }); setActiveTab(tab.id); setSearchQuery(''); }}
+                            onPress={() => { recordEvent('ui_action', { screen: 'alijo', action: tab.id === 'Compra' ? 'shopping_tab' : 'threads_tab' }); setActiveTab(tab.id); setBrandFilter(tab.id === 'Compra' ? 'Todas' : 'DMC'); setSearchQuery(''); }}
                         >
                             <Text style={[styles.tabText, activeTab === tab.id && styles.tabTextActive]}>{tab.label}</Text>
                         </TouchableOpacity>
                     ))}
+                </View>
+
+                <View style={styles.brandFilters}>
+                    {['Todas', ...BRANDS].map(option => <TouchableOpacity key={option} style={[styles.brandFilter, option === brandFilter && styles.brandFilterActive]} onPress={() => setBrandFilter(option)}>
+                        <Text style={[styles.brandFilterText, option === brandFilter && styles.brandFilterTextActive]}>{option === 'Todas' && !language.locale?.startsWith('es') ? 'All' : option}</Text>
+                    </TouchableOpacity>)}
                 </View>
 
                 {/* Search Bar (Only for Hilos/Compra) */}
@@ -184,7 +174,7 @@ export default function Stash() {
             {/* List Content */}
             <FlatList
                 data={filteredThreads}
-                keyExtractor={(item) => item.code}
+                keyExtractor={(item) => threadKey(item.brand, item.code)}
                 renderItem={renderThreadItem}
                 contentContainerStyle={styles.listContent}
                 ListEmptyComponent={
@@ -249,6 +239,11 @@ const styles = StyleSheet.create({
         color: '#111',
         fontFamily: fonts.bold,
     },
+    brandFilters: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 },
+    brandFilter: { backgroundColor: '#f3f0ed', borderRadius: 16, paddingHorizontal: 10, paddingVertical: 6 },
+    brandFilterActive: { backgroundColor: '#d35400' },
+    brandFilterText: { fontFamily: fonts.medium, fontSize: 11, color: '#666' },
+    brandFilterTextActive: { color: '#fff' },
     searchBar: {
         flexDirection: 'row',
         alignItems: 'center',

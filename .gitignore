@@ -59,6 +59,13 @@ yarn-error.*
 /tmp/inspect-christmas-sources.js
 /tmp/make-christmas-tutorials.py
 /tmp/upload-christmas-tutorials.js
+/tmp/convertfloss-source.json
+/tmp/stitchies-source.json
+/tmp/cosmo-dmc-chart.pdf
+/tmp/madeira-colour-card.pdf
+/tmp/madeira-page2.png
+/tmp/cosmo-rgb-source.csv
+/tmp/thread-converter-export/
 
 # Local mobile build outputs and Firebase administrative credentials
 *.aab

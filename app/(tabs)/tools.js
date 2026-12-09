@@ -33,6 +33,15 @@ export default function ToolsHub() {
             route: '/converter'
         },
         {
+            id: 'threads',
+            title: language.locale?.startsWith('es') ? 'Conversor de hilos' : 'Thread converter',
+            description: language.locale?.startsWith('es') ? 'Equivalencias DMC, Anchor, Madeira y Cosmo.' : 'DMC, Anchor, Madeira and Cosmo conversions.',
+            icon: 'color-palette',
+            color: '#9e493c',
+            bg: '#fbe9e3',
+            route: '/thread-converter'
+        },
+        {
             id: 'stash',
             title: language.t('_toolsStashTitle'),
             description: language.t('_toolsStashDescription'),
@@ -50,8 +59,6 @@ export default function ToolsHub() {
             </View>
 
             <ScrollView contentContainerStyle={styles.scrollContent}>
-                <Text style={styles.introText}>{language.t('_toolsIntro')}</Text>
-
                 <View style={styles.grid}>
                     {tools.map((tool) => (
                         <TouchableOpacity
@@ -99,12 +106,6 @@ const styles = StyleSheet.create({
     scrollContent: {
         padding: 20,
         paddingBottom: 40,
-    },
-    introText: {
-        fontFamily: fonts.regular,
-        fontSize: 14,
-        color: '#666',
-        marginBottom: 24,
     },
     grid: {
         flexDirection: 'row',
