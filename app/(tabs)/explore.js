@@ -118,6 +118,12 @@ export default function Explore() {
 
     useEffect(scrollToActiveCategory, [scrollToActiveCategory]);
 
+    useEffect(() => {
+        if (activeCategory !== ALL_CATEGORY && allCategories.some(item => item.fetch === activeCategory)) {
+            recordEvent('category_view', { category_id: activeCategory });
+        }
+    }, [activeCategory, allCategories]);
+
     // Filter logic
     const filteredPatterns = useMemo(() => {
         let result = allPatterns;
@@ -147,7 +153,7 @@ export default function Explore() {
     }, [searchQuery, filteredPatterns.length]);
 
     const handlePressItem = useCallback((item) => {
-        recordEvent('pattern_open', { source: 'explorar' });
+        recordEvent('pattern_open', { source: 'explorar', category_id: item.parentCategoryFetch });
         router.push({
             pathname: "/item",
             params: {
@@ -214,7 +220,7 @@ export default function Explore() {
                         return (
                             <TouchableOpacity
                                 style={[styles.pill, isActive && styles.pillActive]}
-                                onPress={() => { recordEvent('category_select', { screen: 'explorar' }); setActiveCategory(item.id); }}
+                                onPress={() => { recordEvent('category_select', { screen: 'explorar', category_id: item.id }); setActiveCategory(item.id); }}
                                 accessibilityState={{ selected: isActive }}
                             >
                                 <View style={styles.pillContent}>

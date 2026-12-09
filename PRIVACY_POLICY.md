@@ -20,7 +20,7 @@ Puede consultar la [política de privacidad de Google](https://policies.google.c
 
 ## Estadísticas de uso
 
-En Android, el formulario de AdMob determina el consentimiento para Firebase Analytics cuando se exige. La recopilación permanece desactivada hasta conocer la decisión. Si se concede, registra las pantallas visitadas, el uso de los buscadores, la cantidad de resultados y acciones como abrir patrones o libros y utilizar herramientas. En regiones donde ese consentimiento no se exige, puede estar activada inicialmente. No se envían los términos buscados, fotografías, nombres de patrones ni datos del inventario. La elección se puede cambiar en cualquier momento desde Ajustes o Privacidad y datos; al desactivarlo se detiene la recopilación y se restablecen los datos de Analytics del dispositivo. En iOS, Analytics solo se activa cuando el usuario lo permite en el primer inicio o desde Ajustes o Privacidad y datos.
+En Android, el formulario de AdMob determina el consentimiento para Firebase Analytics cuando se exige. La recopilación permanece desactivada hasta conocer la decisión. Si se concede, registra las pantallas visitadas, los identificadores públicos de las categorías y revistas abiertas, el uso de los buscadores, la cantidad de resultados y acciones como abrir patrones o libros y utilizar herramientas. En regiones donde ese consentimiento no se exige, puede estar activada inicialmente. No se envían los términos buscados, fotografías, nombres de patrones ni datos del inventario. La elección se puede cambiar en cualquier momento desde Ajustes o Privacidad y datos; al desactivarlo se detiene la recopilación y se restablecen los datos de Analytics del dispositivo. En iOS, Analytics solo se activa cuando el usuario lo permite en el primer inicio o desde Ajustes o Privacidad y datos.
 
 ## Informes de errores
 
@@ -71,7 +71,7 @@ See the [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## Usage analytics
 
-On Android, the AdMob form determines consent for Firebase Analytics where consent is required. Collection stays off until that decision is available. If granted, it records visited screens, search use, result counts and actions such as opening patterns or books and using tools. In regions where this consent is not required, it may start enabled. Search terms, photos, pattern names and inventory data are not sent. The choice can be changed at any time in Settings or Privacy and Data; turning it off stops collection and resets Analytics data on the device. On iOS, Analytics is enabled only when the user allows it at first launch or in Settings or Privacy and Data.
+On Android, the AdMob form determines consent for Firebase Analytics where consent is required. Collection stays off until that decision is available. If granted, it records visited screens, public IDs of opened categories and books, search use, result counts and actions such as opening patterns or books and using tools. In regions where this consent is not required, it may start enabled. Search terms, photos, pattern names and inventory data are not sent. The choice can be changed at any time in Settings or Privacy and Data; turning it off stops collection and resets Analytics data on the device. On iOS, Analytics is enabled only when the user allows it at first launch or in Settings or Privacy and Data.
 
 ## Crash reports
 

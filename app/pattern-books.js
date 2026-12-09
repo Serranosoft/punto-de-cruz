@@ -58,7 +58,10 @@ export default function PatternBooks() {
         selectSortOrder(order);
         listRef.current?.scrollToOffset({ offset: 0, animated: true });
     }, [selectSortOrder]);
-    const openBook = useCallback(id => { recordEvent('book_open'); router.push({ pathname: '/pattern-book', params: { id } }); }, [router]);
+    const openBook = useCallback(id => {
+        recordEvent('book_open', { book_id: String(id).slice(0, 100) });
+        router.push({ pathname: '/pattern-book', params: { id } });
+    }, [router]);
     const renderBook = useCallback(({ item }) => <BookCard book={item} copy={copy} onOpen={openBook} access={statuses[bookAccessKey(item)]} locale={language.locale} />, [copy, openBook, statuses, language.locale]);
 
     return (

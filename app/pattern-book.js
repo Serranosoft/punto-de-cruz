@@ -24,6 +24,9 @@ export default function PatternBook() {
     const insets = useSafeAreaInsets();
     const { books, loading, error, refresh } = usePatternBooks();
     const book = books.find(item => item.id === id);
+    useEffect(() => {
+        if (book) recordEvent('book_view', { book_id: book.id.slice(0, 100) });
+    }, [book?.id]);
     const [busy, setBusy] = useState(false);
     const busyRef = useRef(false);
     const [selectedPage, setSelectedPage] = useState(null);
