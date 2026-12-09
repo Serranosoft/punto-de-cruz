@@ -13,14 +13,15 @@ import { getPatternBooksCopy } from '../../src/utils/pattern-books-copy';
 import { recordEvent } from '../../src/utils/usage-events';
 
 const PatternCard = React.memo(({ item, onPress }) => {
-    // Determine difficulty badge roughly by steps
+    // Use the pattern's difficulty when available; otherwise estimate from tutorial steps.
     const { language } = useContext(LangContext);
+    const difficultyLevel = item.difficulty ?? (item.steps > 8 ? 'hard' : item.steps > 5 ? 'medium' : 'easy');
     let difficulty = language.t('_difficultyEasy');
     let badgeColor = "#2ecc71";
-    if (item.steps > 5 && item.steps <= 8) {
+    if (difficultyLevel === 'medium') {
         difficulty = language.t('_difficultyMedium');
         badgeColor = "#f39c12";
-    } else if (item.steps > 8) {
+    } else if (difficultyLevel === 'hard') {
         difficulty = language.t('_difficultyHard');
         badgeColor = "#e74c3c";
     }

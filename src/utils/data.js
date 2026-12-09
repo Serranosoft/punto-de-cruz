@@ -260,15 +260,16 @@ export function content(language) {
             fetch: "Navidad",
             subcategories: [
                 ...[
-                    ['santa-claus-christmas', 'Papá Noel sonriente', 'Smiling Santa Claus'],
+                    ['santa-claus-christmas', 'Papá Noel sonriente', 'Smiling Santa Claus', 'medium'],
                     ['nativity-star-silhouette', 'Belén bajo la estrella', 'Nativity under the star'],
                     ['christmas-tree-star', 'Árbol de Navidad con estrella', 'Christmas tree with a star'],
                     ['christmas-wreath-bow', 'Corona de Navidad con lazo', 'Christmas wreath with a bow'],
                     ['gingerbread-cottage', 'Casita de jengibre', 'Gingerbread cottage'],
-                ].map(([slug, nameEs, nameEn]) => ({
+                ].map(([slug, nameEs, nameEn, difficulty]) => ({
                     name: language.locale?.startsWith('es') ? nameEs : nameEn,
                     image: getPatternCover(`navidad-${slug}`),
                     steps: getPatternStepCount(`navidad-${slug}`),
+                    difficulty,
                     fetch: slug,
                     isNew: true,
                 })),
