@@ -67,6 +67,7 @@ export default function Explore() {
 
     const allCategories = useMemo(() => content(language), [language, language.locale]);
     const [searchQuery, setSearchQuery] = useState("");
+    const [showFilters, setShowFilters] = useState(true);
     const [activeCategory, setActiveCategory] = useState(() =>
         allCategories.some(item => item.fetch === requestedCategory) ? requestedCategory : ALL_CATEGORY
     );
@@ -75,9 +76,19 @@ export default function Explore() {
         if (!requestedCategory) return;
 
         setActiveCategory(allCategories.some(item => item.fetch === requestedCategory) ? requestedCategory : ALL_CATEGORY);
+        setShowFilters(true);
         setSearchQuery('');
         router.setParams({ category: undefined });
     }, [requestedCategory, allCategories, router]);
+
+    const toggleFilters = () => {
+        if (showFilters) setActiveCategory(ALL_CATEGORY);
+        setShowFilters(!showFilters);
+    };
+
+    const filterButtonLabel = language.locale?.startsWith('es')
+        ? (showFilters ? 'Ocultar filtros' : 'Mostrar filtros')
+        : (showFilters ? 'Hide filters' : 'Show filters');
 
     // Flatten all patterns
     const allPatterns = useMemo(() => {
@@ -215,26 +226,37 @@ export default function Explore() {
         <View style={styles.container}>
             <View style={[styles.header, { paddingTop: insets.top + 2 }]}>
                 <Text style={styles.headerTitle}>{language.t('_exploreTitle')}</Text>
-                <View style={styles.searchBar}>
-                    <Feather name="search" size={20} color="#888" style={styles.searchIcon} />
-                    <TextInput
-                        style={styles.searchInput}
-                        placeholder={language.t('_exploreSearchPlaceholder')}
-                        placeholderTextColor="#aaa"
-                        value={searchQuery}
-                        onChangeText={setSearchQuery}
-                        clearButtonMode="while-editing"
-                        accessibilityLabel={language.t('_accessibilitySearch')}
-                    />
-                    {searchQuery.length > 0 && Platform.OS === 'android' && (
-                        <TouchableOpacity onPress={() => setSearchQuery('')}>
-                            <Feather name="x-circle" size={20} color="#888" />
-                        </TouchableOpacity>
-                    )}
+                <View style={styles.searchRow}>
+                    <View style={styles.searchBar}>
+                        <Feather name="search" size={20} color="#888" style={styles.searchIcon} />
+                        <TextInput
+                            style={styles.searchInput}
+                            placeholder={language.t('_exploreSearchPlaceholder')}
+                            placeholderTextColor="#aaa"
+                            value={searchQuery}
+                            onChangeText={setSearchQuery}
+                            clearButtonMode="while-editing"
+                            accessibilityLabel={language.t('_accessibilitySearch')}
+                        />
+                        {searchQuery.length > 0 && Platform.OS === 'android' && (
+                            <TouchableOpacity onPress={() => setSearchQuery('')}>
+                                <Feather name="x-circle" size={20} color="#888" />
+                            </TouchableOpacity>
+                        )}
+                    </View>
+                    <TouchableOpacity
+                        style={[styles.filterButton, showFilters && styles.filterButtonActive]}
+                        onPress={toggleFilters}
+                        accessibilityRole="button"
+                        accessibilityLabel={filterButtonLabel}
+                        accessibilityState={{ expanded: showFilters }}
+                    >
+                        <Feather name="sliders" size={20} color={showFilters ? '#fff' : '#555'} />
+                    </TouchableOpacity>
                 </View>
             </View>
 
-            <View style={styles.pillsContainer}>
+            {showFilters && <View style={styles.pillsContainer}>
                 <FlatList
                     ref={categoryListRef}
                     horizontal
@@ -267,7 +289,7 @@ export default function Explore() {
                         );
                     }}
                 />
-            </View>
+            </View>}
 
             <View style={styles.booksLinkContainer}>
                 <TouchableOpacity
@@ -336,13 +358,30 @@ const styles = StyleSheet.create({
         color: '#111',
         marginBottom: 16,
     },
+    searchRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 8,
+    },
     searchBar: {
+        flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
         backgroundColor: '#f0f0f0',
         borderRadius: 12,
         paddingHorizontal: 12,
         height: 48,
+    },
+    filterButton: {
+        width: 48,
+        height: 48,
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#f0f0f0',
+        borderRadius: 12,
+    },
+    filterButtonActive: {
+        backgroundColor: '#d35400',
     },
     searchIcon: {
         marginRight: 8,
