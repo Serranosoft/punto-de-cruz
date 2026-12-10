@@ -36,7 +36,7 @@ const PatternCard = React.memo(({ item, onPress }) => {
             />
             {item.isNew && (
                 <View style={styles.cardNewBadge}>
-                    <Text style={styles.cardNewBadgeText}>✨ {language.t("_labelNew")}</Text>
+                    <Text style={styles.cardNewBadgeText}>{language.t("_labelNew")}</Text>
                 </View>
             )}
             <View style={styles.cardInfo}>
@@ -139,6 +139,13 @@ export default function Explore() {
                 p.name.toLowerCase().includes(lowerQuery) ||
                 p.parentCategory.toLowerCase().includes(lowerQuery)
             );
+        }
+
+        if (activeCategory === ALL_CATEGORY) {
+            result = [
+                ...result.filter(p => p.isNew),
+                ...result.filter(p => !p.isNew),
+            ];
         }
 
         return result;
@@ -339,7 +346,7 @@ const styles = StyleSheet.create({
     pill: {
         paddingHorizontal: 16,
         paddingVertical: 8,
-        borderRadius: 20,
+        borderRadius: 8,
         backgroundColor: '#f0f0f0',
         marginRight: 8,
     },

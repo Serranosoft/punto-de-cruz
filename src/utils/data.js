@@ -253,6 +253,14 @@ export function content(language) {
                     steps: getPatternStepCount("perros-jack-russell"),
                     fetch: "Jack Russell",
                 },
+                {
+                    name: language.locale?.startsWith('es') ? 'Cachorro de yorkshire' : 'Yorkie Puppy',
+                    image: getPatternCover('perros-yorkie-puppy'),
+                    steps: getPatternStepCount('perros-yorkie-puppy'),
+                    difficulty: 'medium',
+                    fetch: 'yorkie-puppy',
+                    isNew: true,
+                },
             ]
         },
         {
@@ -265,6 +273,11 @@ export function content(language) {
                     ['christmas-tree-star', 'Árbol de Navidad con estrella', 'Christmas tree with a star'],
                     ['christmas-wreath-bow', 'Corona de Navidad con lazo', 'Christmas wreath with a bow'],
                     ['gingerbread-cottage', 'Casita de jengibre', 'Gingerbread cottage'],
+                    ['penguin-red-scarf', 'Pingüino con bufanda roja', 'Penguin in a red scarf', 'easy'],
+                    ['christmas-reindeer-bell', 'Reno con cascabel', 'Reindeer with a bell collar', 'easy'],
+                    ['goose-red-bow-bell', 'Ganso con lazo y cascabel', 'White goose with a red bow and bell', 'medium'],
+                    ['mini-christmas-mitten', 'Manopla navideña', 'Little red mitten', 'easy'],
+                    ['piglet-santa-hat', 'Cerdito con gorro de Papá Noel', 'Piglet in a Santa hat', 'medium'],
                 ].map(([slug, nameEs, nameEn, difficulty]) => ({
                     name: language.locale?.startsWith('es') ? nameEs : nameEn,
                     image: getPatternCover(`navidad-${slug}`),
@@ -411,6 +424,14 @@ export function content(language) {
                     steps: getPatternStepCount("flores-trio-de-rosas"),
                     fetch: "Trio de rosas",
                 },
+                {
+                    name: language.locale?.startsWith('es') ? 'Flor de Pascua' : 'Poinsettia flower',
+                    image: getPatternCover('flores-poinsettia-christmas-flower'),
+                    steps: getPatternStepCount('flores-poinsettia-christmas-flower'),
+                    difficulty: 'easy',
+                    fetch: 'poinsettia-christmas-flower',
+                    isNew: true,
+                },
             ]
         },
         {
@@ -459,6 +480,18 @@ export function content(language) {
                     steps: getPatternStepCount("animales-pluma-de-arrendajo"),
                     fetch: "Pluma de arrendajo",
                 },
+                ...[
+                    ['bullfinch-rowan', 'Camachuelo sobre serbal', 'Bullfinch on a rowan branch', 'medium'],
+                    ['cardinal-holly', 'Cardenal con acebo', 'Red cardinal on holly', 'medium'],
+                    ['sheep-holly-bell', 'Oveja con acebo y cascabel', 'Fluffy sheep with holly and a bell', 'medium'],
+                ].map(([slug, nameEs, nameEn, difficulty]) => ({
+                    name: language.locale?.startsWith('es') ? nameEs : nameEn,
+                    image: getPatternCover(`animales-${slug}`),
+                    steps: getPatternStepCount(`animales-${slug}`),
+                    difficulty,
+                    fetch: slug,
+                    isNew: true,
+                })),
             ]
         },
         {

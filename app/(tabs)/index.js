@@ -287,7 +287,7 @@ export default function Inicio() {
                             <Image source={isProjectActive ? lastProject?.image : dailyInspiration[0]?.image} style={styles.projectImage} contentFit="cover" transition={300} />
                             {!isProjectActive && dailyInspiration[0]?.isNew && (
                                 <View style={styles.designNewBadge}>
-                                    <Text style={styles.designNewBadgeText}>✨ {language.t('_labelNew')}</Text>
+                                    <Text style={styles.designNewBadgeText}>{language.t('_labelNew')}</Text>
                                 </View>
                             )}
                         </View>
@@ -342,7 +342,7 @@ export default function Inicio() {
                         <Image source={item.image} style={styles.categoryImage} contentFit="cover" transition={200} />
                         {item.isNew && (
                             <View style={styles.designNewBadge}>
-                                <Text style={styles.designNewBadgeText}>✨ {language.t('_labelNew')}</Text>
+                                <Text style={styles.designNewBadgeText}>{language.t('_labelNew')}</Text>
                             </View>
                         )}
                         <View style={styles.categoryOverlay}>
