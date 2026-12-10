@@ -228,6 +228,8 @@ async function main() {
         '../src/utils/use-pattern-book-access': { usePatternBookAccess: () => ({ statuses: { [access.bookAccessKey(bookA)]: uiAccess }, loading: false, error: false, refresh: async () => {} }) },
         '../src/utils/use-pattern-book-reward': { usePatternBookReward: () => ({ phase: 'ready', unlock() {} }) },
         '../src/utils/pattern-book-download': downloader,
+        '../src/components/header': { __esModule: true, default: () => null },
+        '../src/utils/usage-events': { recordEvent() {} },
         '../src/components/PatternBookImageViewer': { __esModule: true, default: props => {
             viewerProps = props;
             return React.createElement('div', { 'data-viewer': props.index }, React.createElement('img', { src: props.book.images[props.index].url }));

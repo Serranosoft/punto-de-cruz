@@ -42,6 +42,15 @@ export default function ToolsHub() {
             route: '/thread-converter'
         },
         {
+            id: 'thread_usage',
+            title: language.locale?.startsWith('es') ? 'Calculadora de hilo' : 'Thread calculator',
+            description: language.locale?.startsWith('es') ? 'Calcula metros, madejas y coste.' : 'Estimate metres, skeins and cost.',
+            icon: 'cut',
+            color: '#9e493c',
+            bg: '#fbe9e3',
+            route: '/thread-usage'
+        },
+        {
             id: 'stash',
             title: language.t('_toolsStashTitle'),
             description: language.t('_toolsStashDescription'),

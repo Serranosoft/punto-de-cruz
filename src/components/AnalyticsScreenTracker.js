@@ -13,7 +13,9 @@ const SCREEN_NAMES = {
     '/pattern-books': 'libros_de_patrones',
     '/pattern-book': 'libro_de_patrones',
     '/converter': 'conversor',
+    '/thread-converter': 'conversor_hilos',
     '/calculator': 'calculadora',
+    '/thread-usage': 'calculadora_hilo',
     '/settings': 'ajustes',
     '/privacy': 'privacidad',
 };

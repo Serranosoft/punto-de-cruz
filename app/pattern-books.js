@@ -12,6 +12,7 @@ import { bookAccessKey, formatBookExpiry } from '../src/utils/pattern-book-acces
 import { usePatternBookAccess } from '../src/utils/use-pattern-book-access';
 import { usePatternBookSort } from '../src/utils/use-pattern-book-sort';
 import PatternBookSortPicker from '../src/components/PatternBookSortPicker';
+import Header from '../src/components/header';
 import { filterPatternBooks } from '../src/utils/pattern-books-search';
 import { recordEvent } from '../src/utils/usage-events';
 
@@ -66,7 +67,7 @@ export default function PatternBooks() {
 
     return (
         <View style={styles.screen}>
-            <Stack.Screen options={{ title: copy.title, headerBackTitle: '', headerTintColor: '#d35400' }} />
+            <Stack.Screen options={{ header: () => <Header title={copy.title} /> }} />
             <View style={styles.searchBar}>
                 <Feather name="search" size={20} color="#888" style={styles.searchIcon} />
                 <TextInput

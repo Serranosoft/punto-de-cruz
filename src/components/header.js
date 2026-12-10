@@ -43,7 +43,7 @@ export default function Header({ isHome, title }) {
                         <Image source={require("../../assets/back.png")} style={styles.img} />
                     </TouchableWithoutFeedback>
             }
-            <Text style={[ui.muted, ui.bold, { marginBottom: -4, color: "#000" }]}>{title || language.t("_headerTitle")}</Text>
+            <Text style={[ui.muted, ui.bold, styles.title]} numberOfLines={1}>{title || language.t("_headerTitle")}</Text>
         </View>
     )
 }
@@ -65,5 +65,12 @@ const styles = StyleSheet.create({
     img: {
         width: 23,
         height: 23,
+    },
+    title: {
+        flexShrink: 1,
+        marginLeft: 12,
+        marginBottom: -4,
+        color: '#000',
+        textAlign: 'right',
     },
 })

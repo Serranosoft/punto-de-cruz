@@ -4,7 +4,7 @@ Proyecto: `punto-de-cruz-molly-2026`. Android e iOS usan el identificador `com.p
 
 ## Qué se mide
 
-Cada cambio real de pantalla registra `screen_view` con un `screen_name` estable: `inicio`, `explorar`, `herramientas`, `alijo`, `perfil`, `patron`, `libros_de_patrones`, `libro_de_patrones`, `conversor`, `calculadora`, `ajustes` o `privacidad`. La antigua ruta VIP registra `vip_patrones` antes de redirigir a los libros. La pantalla de un patrón cuenta como `patron` independientemente del patrón concreto.
+Cada cambio real de pantalla registra `screen_view` con un `screen_name` estable: `inicio`, `explorar`, `herramientas`, `alijo`, `perfil`, `patron`, `libros_de_patrones`, `libro_de_patrones`, `conversor`, `conversor_hilos`, `calculadora`, `calculadora_hilo`, `ajustes` o `privacidad`. La antigua ruta VIP registra `vip_patrones` antes de redirigir a los libros. La pantalla de un patrón cuenta como `patron` independientemente del patrón concreto.
 
 Eventos adicionales: `search_used` (pantalla y cantidad de resultados, tras 800 ms sin teclear), `category_select` y `category_view` (con `category_id` estable), `pattern_open`, `book_open` y `book_view` (con `book_id` del catálogo público), `tool_used` (con `tool`: `calc`, `conv` o `stash`) y `ui_action` con una acción fija. Las acciones cubren navegación hacia libros y ajustes, pestañas e inventario del alijo, selección de tela, pasos y PDF de patrones, orden y páginas de libros, desbloqueo, y conversión, vista, reinicio y exportación del conversor. No se envían términos de búsqueda, parámetros de navegación, nombres de patrones o revistas, fotografías, códigos de hilos ni cantidades del inventario.
 

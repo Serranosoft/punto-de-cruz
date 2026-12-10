@@ -14,6 +14,7 @@ import { usePatternBookAccess } from '../src/utils/use-pattern-book-access';
 import { usePatternBookReward } from '../src/utils/use-pattern-book-reward';
 import { downloadBookPdf } from '../src/utils/pattern-book-download';
 import PatternBookImageViewer from '../src/components/PatternBookImageViewer';
+import Header from '../src/components/header';
 import { recordEvent } from '../src/utils/usage-events';
 
 export default function PatternBook() {
@@ -100,7 +101,7 @@ export default function PatternBook() {
 
     return (
         <View style={styles.screen}>
-            <Stack.Screen options={{ title: book?.title || copy.title, headerBackTitle: '', headerTintColor: '#d35400' }} />
+            <Stack.Screen options={{ header: () => <Header title={book?.title || copy.title} /> }} />
             {book && isUnlocked ? (
                 <FlatList
                     data={book.images}
