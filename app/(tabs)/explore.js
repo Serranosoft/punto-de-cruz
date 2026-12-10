@@ -151,6 +151,18 @@ export default function Explore() {
         return result;
     }, [allPatterns, activeCategory, searchQuery]);
 
+    const listRows = useMemo(() => {
+        const rows = [];
+        for (let index = 0; index < filteredPatterns.length; index += 2) {
+            const rowNumber = index / 2 + 1;
+            rows.push({ type: 'patterns', key: `patterns-${rowNumber}`, patterns: filteredPatterns.slice(index, index + 2) });
+            if (rowNumber % 3 === 0) {
+                rows.push({ type: 'ad', key: `ad-${rowNumber / 3}` });
+            }
+        }
+        return rows;
+    }, [filteredPatterns]);
+
     useEffect(() => {
         if (!searchQuery.trim()) return;
         const timer = setTimeout(() => recordEvent('search_used', {
@@ -175,9 +187,21 @@ export default function Explore() {
         });
     }, [router]);
 
-    const renderItem = useCallback(({ item }) => (
-        <PatternCard item={item} onPress={handlePressItem} />
-    ), [handlePressItem]);
+    const renderRow = useCallback(({ item }) => {
+        if (item.type === 'ad') return <AdBanner placement="explore" embedded />;
+
+        return (
+            <View style={styles.rowWrapper}>
+                {item.patterns.map(pattern => (
+                    <PatternCard
+                        key={`${pattern.parentCategoryFetch}-${pattern.fetch}`}
+                        item={pattern}
+                        onPress={handlePressItem}
+                    />
+                ))}
+            </View>
+        );
+    }, [handlePressItem]);
 
     const listEmptyComponent = () => (
         <View style={styles.emptyContainer}>
@@ -258,18 +282,15 @@ export default function Explore() {
             </View>
 
             <FlatList
-                data={filteredPatterns}
-                keyExtractor={(item) => `${item.parentCategoryFetch}-${item.fetch}`}
-                renderItem={renderItem}
-                numColumns={2}
+                data={listRows}
+                keyExtractor={(item) => item.key}
+                renderItem={renderRow}
                 contentContainerStyle={styles.gridContent}
-                columnWrapperStyle={styles.rowWrapper}
                 ListEmptyComponent={listEmptyComponent}
-                initialNumToRender={10}
-                maxToRenderPerBatch={10}
+                initialNumToRender={5}
+                maxToRenderPerBatch={5}
                 windowSize={5}
             />
-            <AdBanner placement="explore" />
 
         </View>
     );
@@ -379,11 +400,13 @@ const styles = StyleSheet.create({
         textTransform: 'uppercase',
     },
     gridContent: {
-        padding: 16,
+        paddingTop: 16,
         paddingBottom: 40,
     },
     rowWrapper: {
+        marginHorizontal: 16,
         justifyContent: 'space-between',
+        flexDirection: 'row',
         marginBottom: 16,
     },
     cardContainer: {
