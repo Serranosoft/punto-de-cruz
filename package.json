@@ -19,6 +19,7 @@
     "check:stitching-time": "node --test ./build-scripts/check-stitching-time.test.js",
     "check:needle-advisor": "node --test ./build-scripts/check-needle-advisor.test.js",
     "check:palette-creator": "node --test ./build-scripts/check-palette-creator.test.js",
+    "check:text-pattern": "node --test ./build-scripts/check-text-pattern.test.js",
     "check:firebase": "node --test ./build-scripts/check-firebase-consent.test.js ./build-scripts/check-firebase-config.test.js",
     "eas-build-pre-install": "node ./build-scripts/prepare-eas-dependencies.js",
     "start": "expo start",

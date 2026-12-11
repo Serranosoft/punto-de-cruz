@@ -42,6 +42,15 @@ export default function ToolsHub() {
             route: '/palette-creator'
         },
         {
+            id: 'text_pattern',
+            title: language.locale?.startsWith('es') ? 'Nombres y textos' : 'Names and text',
+            description: language.locale?.startsWith('es') ? 'Convierte palabras en patrones bordables.' : 'Turn words into stitchable patterns.',
+            icon: 'text-outline',
+            color: '#4f5f91',
+            bg: '#eef0f8',
+            route: '/text-pattern'
+        },
+        {
             id: 'threads',
             title: language.locale?.startsWith('es') ? 'Conversor de hilos' : 'Thread converter',
             description: language.locale?.startsWith('es') ? 'Equivalencias DMC, Anchor, Madeira y Cosmo.' : 'DMC, Anchor, Madeira and Cosmo conversions.',
@@ -93,7 +102,7 @@ export default function ToolsHub() {
         {
             id: 'patterns',
             title: isSpanish ? 'Crea tus patrones' : 'Create your patterns',
-            toolIds: ['conv', 'palettes'],
+            toolIds: ['conv', 'palettes', 'text_pattern'],
         },
         {
             id: 'calculators',

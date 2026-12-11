@@ -18,6 +18,7 @@ const SCREEN_NAMES = {
     '/thread-usage': 'calculadora_hilo',
     '/stitching-time': 'calculadora_tiempo',
     '/needle-advisor': 'asistente_agujas',
+    '/text-pattern': 'generador_textos',
     '/settings': 'ajustes',
     '/privacy': 'privacidad',
 };
