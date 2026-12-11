@@ -33,6 +33,15 @@ export default function ToolsHub() {
             route: '/converter'
         },
         {
+            id: 'palettes',
+            title: language.locale?.startsWith('es') ? 'Crear paletas' : 'Create palettes',
+            description: language.locale?.startsWith('es') ? 'Combina colores para tus bordados.' : 'Combine colors for your stitching.',
+            icon: 'color-palette-outline',
+            color: '#a04768',
+            bg: '#fbf0f5',
+            route: '/palette-creator'
+        },
+        {
             id: 'threads',
             title: language.locale?.startsWith('es') ? 'Conversor de hilos' : 'Thread converter',
             description: language.locale?.startsWith('es') ? 'Equivalencias DMC, Anchor, Madeira y Cosmo.' : 'DMC, Anchor, Madeira and Cosmo conversions.',
@@ -84,7 +93,7 @@ export default function ToolsHub() {
         {
             id: 'patterns',
             title: isSpanish ? 'Crea tus patrones' : 'Create your patterns',
-            toolIds: ['conv'],
+            toolIds: ['conv', 'palettes'],
         },
         {
             id: 'calculators',

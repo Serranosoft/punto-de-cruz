@@ -179,7 +179,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Permite a la aplicación elegir una foto para comenzar con la conversión.",
+          "photosPermission": "Permite a la aplicación elegir una foto para crear una paleta o convertirla en patrón.",
           "cameraPermission": "Permite a la aplicación capturar una foto para comenzar con la conversión.",
           "microphonePermission": false
         }
