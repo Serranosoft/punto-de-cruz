@@ -78,6 +78,25 @@ export default function ToolsHub() {
             route: '/stash'
         }
     ];
+    const toolsById = Object.fromEntries(tools.map(tool => [tool.id, tool]));
+    const isSpanish = language.locale?.startsWith('es');
+    const sections = [
+        {
+            id: 'patterns',
+            title: isSpanish ? 'Crea tus patrones' : 'Create your patterns',
+            toolIds: ['conv'],
+        },
+        {
+            id: 'calculators',
+            title: isSpanish ? 'Calculadoras' : 'Calculators',
+            toolIds: ['calc', 'thread_usage', 'stitching_time'],
+        },
+        {
+            id: 'materials',
+            title: isSpanish ? 'Hilos y materiales' : 'Threads and materials',
+            toolIds: ['stash', 'threads', 'needle_advisor'],
+        },
+    ];
 
     return (
         <View style={styles.container}>
@@ -86,24 +105,31 @@ export default function ToolsHub() {
             </View>
 
             <ScrollView contentContainerStyle={styles.scrollContent}>
-                <View style={styles.grid}>
-                    {tools.map((tool) => (
-                        <TouchableOpacity
-                            key={tool.id}
-                            style={styles.toolCard}
-                            activeOpacity={0.7}
-                            onPress={() => { recordEvent('tool_used', { tool: tool.id }); if (tool.route) router.push(tool.route); }}
-                        >
-                            <View style={[styles.iconContainer, { backgroundColor: tool.bg }]}>
-                                <Ionicons name={tool.icon} size={28} color={tool.color} />
-                            </View>
-                            <Text style={styles.toolTitle}>{tool.title}</Text>
-                            <Text style={styles.toolDescription}>{tool.description}</Text>
+                <View style={styles.sections}>
+                    {sections.map(section => (
+                        <View key={section.id} style={styles.section}>
+                            <Text style={styles.sectionTitle}>{section.title}</Text>
+                            <View style={styles.grid}>
+                                {section.toolIds.map(id => toolsById[id]).filter(Boolean).map(tool => (
+                                    <TouchableOpacity
+                                        key={tool.id}
+                                        style={styles.toolCard}
+                                        activeOpacity={0.7}
+                                        onPress={() => { recordEvent('tool_used', { tool: tool.id }); if (tool.route) router.push(tool.route); }}
+                                    >
+                                        <View style={[styles.iconContainer, { backgroundColor: tool.bg }]}>
+                                            <Ionicons name={tool.icon} size={28} color={tool.color} />
+                                        </View>
+                                        <Text style={styles.toolTitle}>{tool.title}</Text>
+                                        <Text style={styles.toolDescription}>{tool.description}</Text>
 
-                            <View style={styles.arrowContainer}>
-                                <Ionicons name="chevron-forward" size={18} color="#ccc" />
+                                        <View style={styles.arrowContainer}>
+                                            <Ionicons name="chevron-forward" size={18} color="#ccc" />
+                                        </View>
+                                    </TouchableOpacity>
+                                ))}
                             </View>
-                        </TouchableOpacity>
+                        </View>
                     ))}
                 </View>
             </ScrollView>
@@ -133,6 +159,17 @@ const styles = StyleSheet.create({
     scrollContent: {
         padding: 20,
         paddingBottom: 40,
+    },
+    sections: {
+        gap: 24,
+    },
+    section: {
+        gap: 12,
+    },
+    sectionTitle: {
+        fontFamily: fonts.bold,
+        fontSize: 14,
+        color: '#666',
     },
     grid: {
         flexDirection: 'row',
