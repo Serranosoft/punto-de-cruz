@@ -1,0 +1,46 @@
+const copy = {
+    es: {
+        title: 'Agujas y hebras',
+        details: 'Elige tu tela',
+        fabric: 'Tipo de tela',
+        count: 'Count de la tela',
+        aida: 'Aida',
+        linen: 'Lino',
+        evenweave: 'Evenweave',
+        overTwo: 'En lino y Evenweave, la recomendación es para punto de cruz sobre 2 hilos de la tela.',
+        results: 'Materiales recomendados',
+        needleSize: 'Tamaño de aguja',
+        needleType: 'Tipo de aguja',
+        tapestry: 'Tapicería de punta roma',
+        strands: 'Hebras de mouliné',
+        stitchCount: 'Puntadas por pulgada',
+        coverage: 'Consejo de cobertura',
+        coverageWide: 'Si se ve mucha tela entre las cruces, prueba una hebra más en una pequeña muestra. Evita forzar el hilo al pasar por el agujero.',
+        coverageMedium: 'Empieza con 2 hebras. En telas oscuras o con hilo claro, prueba una muestra y añade una hebra si quieres más cobertura.',
+        coverageFine: 'Prueba 1 hebra para un acabado ligero o 2 para cubrir más. Si la aguja abre los agujeros, usa una más fina.',
+    },
+    en: {
+        title: 'Needles and strands',
+        details: 'Choose your fabric',
+        fabric: 'Fabric type',
+        count: 'Fabric count',
+        aida: 'Aida',
+        linen: 'Linen',
+        evenweave: 'Evenweave',
+        overTwo: 'For linen and evenweave, this recommendation assumes stitching over 2 fabric threads.',
+        results: 'Recommended materials',
+        needleSize: 'Needle size',
+        needleType: 'Needle type',
+        tapestry: 'Blunt tapestry needle',
+        strands: 'Strands of embroidery floss',
+        stitchCount: 'Stitches per inch',
+        coverage: 'Coverage tip',
+        coverageWide: 'If too much fabric shows between crosses, try one more strand in a small sample. Do not force the thread through the hole.',
+        coverageMedium: 'Start with 2 strands. On dark fabric or with light thread, test a sample and add a strand if you want fuller coverage.',
+        coverageFine: 'Try 1 strand for lighter coverage or 2 for fuller coverage. If the needle stretches the holes, use a finer one.',
+    },
+};
+
+export function needleAdvisorCopy(locale) {
+    return copy[String(locale || '').startsWith('es') ? 'es' : 'en'];
+}

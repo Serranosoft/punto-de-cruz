@@ -60,6 +60,15 @@ export default function ToolsHub() {
             route: '/stitching-time'
         },
         {
+            id: 'needle_advisor',
+            title: language.locale?.startsWith('es') ? 'Agujas y hebras' : 'Needles and strands',
+            description: language.locale?.startsWith('es') ? 'Elige aguja y hebras según tu tela.' : 'Choose a needle and strands for your fabric.',
+            icon: 'eyedrop-outline',
+            color: '#8c5a36',
+            bg: '#f8efe5',
+            route: '/needle-advisor'
+        },
+        {
             id: 'stash',
             title: language.t('_toolsStashTitle'),
             description: language.t('_toolsStashDescription'),

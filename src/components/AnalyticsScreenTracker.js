@@ -17,6 +17,7 @@ const SCREEN_NAMES = {
     '/calculator': 'calculadora',
     '/thread-usage': 'calculadora_hilo',
     '/stitching-time': 'calculadora_tiempo',
+    '/needle-advisor': 'asistente_agujas',
     '/settings': 'ajustes',
     '/privacy': 'privacidad',
 };
