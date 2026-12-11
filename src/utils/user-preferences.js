@@ -7,5 +7,6 @@ export const userPreferences = {
 
 }
 export const APP = {
-    currentVersion: "3.0.1"
+    currentVersion: "3.0.1",
+    changelogVersion: "christmas-2026",
 }
