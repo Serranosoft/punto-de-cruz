@@ -1,6 +1,6 @@
 const copy = {
     es: {
-        title: 'Creador de paletas', setup: 'Crea tu paleta', method: 'Tipo de combinación', automatic: 'Automática',
+        title: 'Creador de paletas', method: 'Tipo de combinación', automatic: 'Automática',
         complementary: 'Complementaria', analogous: 'Análoga', themes: 'Colecciones', photo: 'Desde una foto',
         theme: 'Colección', christmas: 'Navidad', autumn: 'Otoño', vintage: 'Vintage', pastel: 'Pastel', nature: 'Naturaleza',
         count: 'Número de colores', stashOnly: 'Solo hilos de mi alijo',
@@ -14,7 +14,7 @@ const copy = {
         photoError: 'No se pudieron extraer los colores de la fotografía.', noPhoto: 'Elige una fotografía para empezar.',
     },
     en: {
-        title: 'Palette creator', setup: 'Create your palette', method: 'Color combination', automatic: 'Automatic',
+        title: 'Palette creator', method: 'Color combination', automatic: 'Automatic',
         complementary: 'Complementary', analogous: 'Analogous', themes: 'Collections', photo: 'From a photo',
         theme: 'Collection', christmas: 'Christmas', autumn: 'Autumn', vintage: 'Vintage', pastel: 'Pastel', nature: 'Nature',
         count: 'Number of colors', stashOnly: 'Only threads in my stash',

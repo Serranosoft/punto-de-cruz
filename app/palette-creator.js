@@ -126,7 +126,6 @@ export default function PaletteCreatorScreen() {
         <Stack.Screen options={{ header: () => <Header title={t.title} /> }} />
         <ScrollView contentContainerStyle={[styles.content, { paddingBottom: Math.max(insets.bottom, 20) + 32 }]}>
             <View style={styles.card}>
-                <Text style={styles.sectionTitle}>{t.setup}</Text>
                 <Text style={styles.fieldLabel}>{t.method}</Text>
                 <View style={styles.modeRows}>{MODE_ROWS.map((row, index) =>
                     <View key={index} style={styles.modeRow}>{row.map(value =>
