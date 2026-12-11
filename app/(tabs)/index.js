@@ -312,6 +312,8 @@ export default function Inicio() {
                 </View>
             </TouchableOpacity>
 
+            <AdBanner placement="home" embedded />
+
             {/* Daily Inspiration / Sugeridas */}
             <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitleInHeader}>{language.t('_homeDailyInspiration')}</Text>
