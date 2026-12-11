@@ -16,6 +16,7 @@ const SCREEN_NAMES = {
     '/thread-converter': 'conversor_hilos',
     '/calculator': 'calculadora',
     '/thread-usage': 'calculadora_hilo',
+    '/stitching-time': 'calculadora_tiempo',
     '/settings': 'ajustes',
     '/privacy': 'privacidad',
 };

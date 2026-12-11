@@ -51,6 +51,15 @@ export default function ToolsHub() {
             route: '/thread-usage'
         },
         {
+            id: 'stitching_time',
+            title: language.locale?.startsWith('es') ? 'Tiempo de bordado' : 'Stitching time',
+            description: language.locale?.startsWith('es') ? 'Estima las horas y cuándo terminarás.' : 'Estimate hours and your finish date.',
+            icon: 'time-outline',
+            color: '#1f7477',
+            bg: '#e7f4f2',
+            route: '/stitching-time'
+        },
+        {
             id: 'stash',
             title: language.t('_toolsStashTitle'),
             description: language.t('_toolsStashDescription'),
